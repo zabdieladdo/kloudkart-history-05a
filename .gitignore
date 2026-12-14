@@ -4,3 +4,4 @@ __pycache__/
 
 # Private incident evidence
 evidence/incidents/
+work/incidents/
