@@ -1,3 +1,7 @@
 .env
 __pycache__/
 .ipynb_checkpoints/
+
+# Private incident evidence
+evidence/incidents/
+work/incidents/
