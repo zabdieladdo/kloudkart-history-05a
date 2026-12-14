@@ -1,10 +1,52 @@
 # Kloud Kart — Batch Pipeline Recovery Runbook
 
-**Version:** 1.2  
-**Status:** Pre-drill — recovery procedures tested on practice table  
+**Version:** 1.4  
+**Status:** Pre-drill — scratch-table rehearsal passed; production dependencies pending  
 **Owner:** Data Engineering  
 **Scope:** Lab 05A historical batch pipeline  
 **Last updated:** 14 December 2026
+
+## Quick reference — both drills
+
+Run from the repository root. Commands containing placeholders or marked pending must be adapted before execution. Do not start Spark SQL alongside another Spark application.
+
+### Drill 05A-1 — Interrupted write
+
+```bash
+date -u
+git rev-parse HEAD
+docker compose ps
+docker compose top spark
+# Only after all writers and other Spark sessions stop:
+docker compose exec spark spark-sql
+```
+
+```sql
+SELECT * FROM lake.kk.curated_orders.history ORDER BY made_current_at DESC;
+SELECT * FROM lake.kk.curated_orders.snapshots ORDER BY committed_at DESC;
+SELECT * FROM lake.kk.curated_orders.refs;
+SELECT COUNT(*) FROM lake.kk.curated_orders;
+CALL lake.system.remove_orphan_files(table => 'lake.kk.curated_orders', dry_run => true);
+```
+
+Repeat for all affected tables. Record reader visibility, reconcile against the last verified run (or fallback evidence), and follow Section 4 for rollback only if necessary. Exit SQL before reprocessing. Monthly job and publication controls are **[To be built]**. Never delete files by hand.
+
+### Drill 05A-2 — Unexpected schema
+
+```bash
+date -u
+docker compose top spark
+docker compose exec -T spark python -c 'import pyarrow; print(pyarrow.__version__)'
+```
+
+In the environment containing the source, set SOURCE_FILE to the actual affected file, then run:
+
+```bash
+sha256sum "$SOURCE_FILE"
+python -c 'import sys, pyarrow.parquet as pq; print(pq.read_schema(sys.argv[1]))' "$SOURCE_FILE"
+```
+
+Compare against the tracked contract, preserve the raw file, quarantine and block affected publication. Approve the mapping, test old and new formats, reprocess and reconcile using Section 5. Contract, quarantine and reprocessing jobs are **[To be built]**. If unavailable, record the failure and keep publication blocked.
 
 ## 1. Purpose
 
@@ -187,6 +229,10 @@ A failed or interrupted run must not be recorded as successfully verified.
 
 The ledger must retain the snapshot IDs needed for recovery and Finance audits.
 
+#### Fallback when the ledger is unavailable
+
+Inspect `.history`, `.snapshots` (including summaries) and `.refs` for every affected table. Identify candidate snapshots from the last successful job output, recorded snapshot IDs and dated reconciliation evidence. Query each candidate using `VERSION AS OF` and compare business keys, counts, financial totals and corrections for the same scope. A timestamp or successful commit alone does not establish correctness. Record the verified snapshot set, run scope and supporting evidence in a sanitized incident record. If no consistent verified set can be established, block publication and rebuild from preserved raw exports using approved contracts. Do not invent ledger entries; backfill only after the ledger exists and evidence is validated.
+
 ## 4. Drill 05A-1 — Job Stopped Mid-Write
 
 ### Step 1 — Establish the affected table state
@@ -300,6 +346,10 @@ Physical file counts are diagnostic information. They do not replace logical row
 
 Repeat these checks for every affected curated and downstream table.
 
+#### Reader visibility — could Adwoa have seen a half-written result?
+
+Compare the failure interval in UTC with `committed_at`, `made_current_at`, current references and the last verified publication record for every affected table. Record the snapshot IDs visible before, during and after the incident. If no new snapshot became current, a reader using the committed table could not see uncommitted files. If a new snapshot became current, inspect its logical contents and reconciliation; a complete commit can still contain incomplete business results. Multiple commits or tables can expose intermediate or inconsistent results unless publication is gated. Check query logs or recorded reader observations if available; otherwise report possible visibility, not actual access. Record a yes/no/unknown conclusion, evidence and affected period. In the scratch rehearsal, no new snapshot became current and the baseline remained readable; actual Adwoa access was not tested.
+
 **[Verify]** Production table names remain provisional until Stage 3.
 
 ### Step 2 — Reconcile logical records against raw exports
@@ -335,6 +385,8 @@ source_rows = sum(
 print("Source files:", len(source_files))
 print("Source rows:", source_rows)
 ```
+
+**[Verified]** PyArrow 24.0.0 is installed in the Spark container.
 
 **[Verify]** Replace `SOURCE_DIRECTORY` with the actual raw export path and select files belonging to the affected processing scope.
 
@@ -388,7 +440,7 @@ Roll back only after establishing that doing so is safe.
 
 Block publication.
 
-Inspect the run ledger and every affected table.
+Inspect the run ledger (or fallback evidence) and every affected table.
 
 Restore or rebuild the affected tables until they represent the same verified processing run.
 
@@ -621,13 +673,15 @@ Different snapshot IDs or physical file layouts are acceptable if the logical re
 
 Verify that unaffected months remain unchanged.
 
-Append successful verification records to the run ledger only after all required checks pass.
+Append successful verification records to the run ledger only after all required checks pass; use the documented fallback if unavailable.
 
-### Step 8 — Clean up failed-write files
+### Step 8 — Identify and safely remove orphan files
 
-Never manually delete files from the Iceberg warehouse.
+Orphan cleanup is storage maintenance, not a prerequisite for restoring verified data. Never use `rm`, a file browser or ad hoc filesystem deletion against warehouse files.
 
-After confirming that no relevant writer is running, inspect potential orphan files:
+#### Routine discovery
+
+With all writers stopped and new writes prevented, run:
 
 ```sql
 CALL lake.system.remove_orphan_files(
@@ -636,34 +690,32 @@ CALL lake.system.remove_orphan_files(
 );
 ```
 
-Review candidate paths and preserve sanitized evidence.
+The default retention is three days. Iceberg 1.11.0 rejects SQL intervals below 24 hours, even for dry runs. An empty result does not establish that no orphans exist. Record the failed writer's stop time and repeat after the approved retention interval. Preserve sanitized candidate evidence. Do not shorten retention to force routine cleanup.
 
-The default orphan-file retention threshold is three days.
+#### Approved removal and exceptional immediate recovery
 
-An empty dry run immediately after a failed write is expected because recent files are skipped by default.
+**[To be built]** Tracked utility: `runbooks/tools/orphan_cleanup.py`. It must accept table, UTC cutoff, mode (`discover` or `remove`), approved-candidates file and expected current snapshot ID. No executable production command is available yet. Until the utility is implemented, reviewed and tested, defer deletion; record the maintenance obligation. The scratch rehearsal used a practice-specific Action API callback, not a reusable production utility.
 
-It does not prove that no orphan files exist.
+Procedure for the reviewed utility:
 
-Record the failed run's timestamp and repeat the dry run after the retention interval.
-
-Only execute orphan removal after confirming that the candidate files are unreferenced and safe to remove.
-
-After the approved retention interval and safety checks, the cleanup command is:
-
-```sql
-CALL lake.system.remove_orphan_files(
-    table => 'lake.kk.curated_orders',
-    dry_run => false
-);
-```
-
-Do not shorten the retention interval merely to force immediate cleanup.
+1. Establish exclusive access and prevent new writers, including notebook sessions and maintenance jobs.
+2. Record writer termination time, table location, current snapshot and retained references; reconcile the visible data.
+3. For routine cleanup use the approved retention cutoff. For exceptional immediate cleanup obtain explicit approval and use a UTC cutoff just after the failed writer stopped. The cutoff alone does not identify ownership.
+4. Discover using the Iceberg Action API with a non-deleting callback. Check all retained metadata, not only current files. Record exact canonical candidate paths, sizes, cutoff, table and snapshot in a manifest.
+5. Review each candidate for failed-run ownership and approve the exact list. Stop on unexpected paths, ambiguous ownership or changed metadata.
+6. Rediscover without deletion and require an exact match with the approved manifest. Verify the expected snapshot and retained references again. Remove only approved paths through the reviewed utility's Iceberg FileIO callback. No unrestricted deletion or manual file removal is permitted.
+7. Verify snapshot, retained references, visible business records and reconciliation; repeat non-deleting discovery under the same cutoff. Record actual reclaimed bytes and remaining candidates.
+8. If deletion fails partway, stop and inspect remaining files; do not blindly rerun. If exclusive access or ownership cannot be established, defer cleanup.
 
 Do not expire snapshots needed for recovery or Finance audits.
 
-Practice-table evidence: the orphan-file dry run returned no rows. This establishes that no eligible orphan files were identified at the time of the test, not that no orphan files existed.
+#### Verified rehearsal evidence
 
-**[Verify]** Confirm the installed Iceberg runtime's procedure support and the production retention policy.
+On 14 December 2026, a deliberately interrupted scratch-table append left four unreferenced Parquet files (362,432,167 bytes). SQL default discovery returned no eligible files; a short-cutoff SQL dry run was rejected. Action API discovery independently identified all four without deleting them. Controlled allowlisted removal reclaimed all four; physical files fell from five to one, visible rows remained one, and snapshot `6971722433511694755` was unchanged. No rollback was needed.
+
+Rehearsal postmortem: `postmortems/2026-12-14-interrupted-write-rehearsal.md` **[To be saved in repository]**. This is not one of the two required production-pipeline drill postmortems.
+
+**Result:** Scratch rehearsal PASS. Generic utility, production retention policy and production recovery validation remain pending.
 
 ### Step 9 — Expected recovery time
 
@@ -701,7 +753,13 @@ Do not use schema inference or automatic schema merging to conceal incompatible 
 
 The expected schema must be version-controlled and defined independently of the incoming file.
 
-Example Parquet schema validation:
+**[Verified]** PyArrow 24.0.0 is available in the Spark container.
+
+Schema policy: accept top-level Parquet column-order changes only when names, types and nullability match the approved contract. Reject duplicate names, missing or unexpected fields, incompatible types and nullability changes pending review. Nested type structure remains strict. Ignore Arrow metadata in this structural comparison, but review business meaning and units separately. CSV header order remains part of its positional contract. Required values must also be validated at row level; schema nullability alone is insufficient.
+
+`schema.equals(..., check_metadata=False)` is order-sensitive and checks field types and nullability. Normalize top-level order before comparing so that harmless Parquet reordering does not trigger rejection.
+
+Example Parquet schema validation (proposed; not yet pipeline-tested):
 
 ```python
 import pyarrow.parquet as pq
@@ -709,9 +767,15 @@ import pyarrow.parquet as pq
 def check_schema(path, expected_schema):
     actual_schema = pq.read_schema(path)
 
-    if not actual_schema.equals(
-        expected_schema,
-        check_metadata=False
+    import pyarrow as pa
+
+    def normalized(schema):
+        if len(schema.names) != len(set(schema.names)):
+            raise ValueError("SCHEMA_CONTRACT_VIOLATION: duplicate names")
+        return pa.schema(sorted(schema, key=lambda field: field.name))
+
+    if not normalized(actual_schema).equals(
+        normalized(expected_schema), check_metadata=False
     ):
         raise ValueError(
             "SCHEMA_CONTRACT_VIOLATION\n"
@@ -859,7 +923,7 @@ Confirm that:
 
 Mark the quarantine incident as resolved while retaining its original evidence and rejection reason.
 
-Append verified snapshot records to the run ledger after successful reconciliation.
+Append verified snapshot records to the run ledger after successful reconciliation, or preserve fallback evidence if unavailable.
 
 ### Step 7 — Client impact during the incident
 
@@ -925,7 +989,7 @@ Never:
 
 - Edit, move or delete original raw exports.
 - Run `docker compose down -v` during recovery.
-- Delete Iceberg warehouse files manually.
+- Use `rm`, file browsers or ad hoc filesystem deletion on Iceberg warehouse files. Only the reviewed Iceberg cleanup utility may remove explicitly approved orphan candidates; until it is built and validated, defer removal.
 - Drop or purge production tables to resolve an incident.
 - Blindly rerun an append operation.
 - Perform monthly replacement using separate DELETE and INSERT commits.
@@ -953,18 +1017,18 @@ Close an incident only when:
 - Financial totals and promotion metrics are validated.
 - Repeat processing is proven safe.
 - Unaffected months remain unchanged.
-- Successful verification is recorded in the run ledger.
+- Successful verification is recorded in the run ledger, or in the documented fallback evidence while the ledger is unavailable.
 - Failed-write artifacts are cleaned up or scheduled for safe cleanup.
 - Stakeholders have received a recovery update.
 
-Within one day, create a blameless post-mortem under `postmortems/`.
+Within one day, create a blameless post-mortem under repository-root `postmortems/`. Label scratch rehearsals separately; complete distinct postmortems for both required pipeline drills.
 
 Record:
 
 - Incident timeline with timestamps.
 - Detection method.
 - Actual recovery duration.
-- Impact on Nana's numbers.
+- Impact on Nana's numbers and explicit reader-visibility assessment for Adwoa.
 - Contributing factors.
 - What the runbook got right and wrong.
 - Follow-up actions with owners.
@@ -984,6 +1048,9 @@ Update this runbook using the lessons from the drill.
 - [x] Logical row-count restoration.
 - [x] Orphan-file dry-run procedure.
 - [x] Practice-table recovery timings recorded.
+- [x] PyArrow 24.0.0 available in Spark container.
+- [x] SQL orphan cleanup rejects intervals below 24 hours.
+- [x] Immediate orphan discovery and cleanup via Action API on a scratch table; four files removed, baseline preserved.
 
 ### Outstanding pipeline dependencies
 
@@ -998,7 +1065,11 @@ Update this runbook using the lessons from the drill.
 - [ ] Implement reconciliation queries and business-key checks.
 - [ ] Implement last-verified publication mechanism.
 - [ ] Verify production snapshot rollback and restoration.
-- [ ] Verify orphan-file retention and cleanup policy.
+- [ ] Verify production orphan-file retention and cleanup policy.
+- [ ] Build, track, review and test parameterised orphan cleanup utility.
+- [ ] Save rehearsal postmortem under repository-root `postmortems/`.
+- [ ] Test schema normalization and reader-visibility checks on the completed pipeline.
+- [ ] Complete both required pipeline drills and their separate postmortems.
 - [ ] Verify fully qualified identifiers across all required procedures.
 - [ ] Measure production recovery duration.
 - [ ] Verify incident evidence exclusion from Git.
@@ -1014,3 +1085,5 @@ All estimated recovery times must be replaced or supplemented with actual drill 
 | 1.0 | 2026-12-14 | Initial pre-drill recovery procedures |
 | 1.1 | 2026-12-14 | Secret protection, atomic commit explanation, single-writer policy, run ledger, direct source reconciliation, schema rename detection and Spark session resource checks |
 | 1.2 | 2026-12-14 | Fully qualified procedure identifiers, rollback undo, snapshot ancestry checks, history interpretation, orphan-file retention clarification and measured practice-table recovery evidence |
+| 1.3 | 2026-12-14 | Intermediate draft: immediate cleanup proposal and scratch rehearsal safeguards; SQL short-cutoff assumption subsequently disproved |
+| 1.4 | 2026-12-14 | Corrected retention policy, scratch Action API evidence, pending tracked utility, root rehearsal postmortem path, quick reference, ledger fallback, reader visibility and schema policy |
