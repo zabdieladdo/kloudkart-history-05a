@@ -36,6 +36,9 @@ def raw_events(spark, lo=None, hi=None):
 
 def curate_events(run, lo=None, hi=None):
     spark = run.spark
+    C.ensure_table(spark, "curated.events")
+    if C.partition_fields(spark, "curated.events") != ["months(event_ts)"]:      # events are written by month only, never by day
+        raise RuntimeError(f"{C.table('curated.events')} is partitioned by {C.partition_fields(spark, 'curated.events')}: drop the extra field first")
     raw = raw_events(spark, lo, hi).drop("run_id")
     mapping = F.create_map(*[F.lit(x) for kv in C.EVENT_TYPE_MAP.items() for x in kv])
     tagged = (raw.withColumn("canonical", mapping[F.col("event_type")])
@@ -63,7 +66,7 @@ def curate_events(run, lo=None, hi=None):
     run.rows_in += n_in
     # raw.events files hold one folder month each, and a broadcast anti join leaves rows where they are, so a task meets one to three event
     # months. Sorting inside the task is enough; a shuffle by month moved 7.3 GB, spilled 5.4 GB and peaked at 5.95 of 6 GiB.
-    a = C.write(spark, out.sortWithinPartitions("event_ts", "event_id") if small else out, "curated.events", run.run_id, where, as_is=small)
+    a = C.write(spark, out.sortWithinPartitions("event_ts", "event_id") if small else out, "curated.events", run.run_id, where, as_is=small, time_sorted=small)
     q = bad.unionByName(losers).drop("canonical")
     b = C.write(spark, quarantine_cols(q, run.run_id), "quarantine.events", run.run_id, where)
     run.wrote("curated.events", a)
@@ -152,8 +155,8 @@ def unrecorded_discounts(spark, buys):
 
 
 def apply_corrections(df, corr):
-    """Replace the discount, keep the original. Running it on its own output changes nothing."""
-    c = F.broadcast(corr.select(*KEY, "correct_discount_ghs", F.lit(True).alias("has_correction")))
+    """Replace the discount, keep the original, say why. Running it on its own output changes nothing."""
+    c = F.broadcast(corr.select(*KEY, "correct_discount_ghs", F.col("reason").alias("correction_reason"), F.lit(True).alias("has_correction")))
     return (df.join(c, KEY, "left").withColumn("discount_ghs", F.coalesce("correct_discount_ghs", "discount_ghs"))
             .drop("correct_discount_ghs"))
 

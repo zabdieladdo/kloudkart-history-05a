@@ -32,6 +32,10 @@ BULK_LINE_QTY = 50
 BULK_MIN_LINES = 100
 PRICE_TOL_GHS = 0.02                               # event price vs promised price, same tolerance as X6 (D-14)
 PESEWAS_PER_CEDI = 100
+# Promotion table, D-16 and ADR-005 decision 6.
+BASELINE_OFFSETS = (-28, -21, -14, -7, 7, 14, 21, 28)   # comparison days: same weekday, same hours
+BASELINE_MIN_DAYS = 4                              # fewer valid days than this: baseline_insufficient
+COVERAGE_GAP_MIN_S = 12 * 3600                     # [Assumption] silence that counts as a gap. Longest normal silence: 41 min in full orders, 8.4 h in the 2% dev copy
 BROADCAST_MAX_ROWS = 2_000_000                     # only broadcast a duplicate list below this size
 INGEST_TASK_BYTES = 64 * 1024 * 1024               # raw events: most input one task reads
 INGEST_OPEN_COST_BYTES = 256 * 1024                # raw events: files average about 160 KB, so the 4 MB default would make far too many tasks
@@ -87,6 +91,20 @@ _RAW_CORR = f"order_id string!; line_no int!; correct_discount_ghs decimal(12,2)
 _RAW_PROMO = "promo_code string!; promo_name string; category string!; hero_product_id int; discount_pct int!; starts_at_local string!; ends_at_local string!"
 _PRODUCTS = "product_id int!; product_name string; category string!; subcategory string; brand string; list_price_ghs decimal(12,2); launched_on date"
 
+# Every metric below also has a baseline_ (mean per valid comparison day) and a lift_ (window / baseline - 1) column.
+PROMO_COUNTS = ("views_all", "views_paid", "cart_adds_all", "cart_adds_paid", "purchases_all", "purchases_paid", "orders", "orders_paid")
+PROMO_MONEY = tuple(m + x for m in ("revenue_ghs_provisional", "revenue_delivered_only", "revenue_excl_returned") for x in ("", "_ex_bulk"))
+PROMO_RATIOS = ("view_to_buy_all", "view_to_buy_paid")
+PROMO_REPORT = "\n".join(
+    ["promo_code string!; promo_name string; category string!; hero_product_id int; discount_pct int!; starts_at timestamp!; ends_at timestamp!; overlapping_promotions int!"]
+    + [f"{m} bigint!" for m in PROMO_COUNTS] + [f"{m} decimal(18,2)!" for m in PROMO_MONEY] + [f"{m} double" for m in PROMO_RATIOS]
+    + ["revenue_ghs_before_corrections decimal(18,2)!; gift_list_value_ghs decimal(18,2)!; suspect_unrecorded_discount_lines bigint!",
+       "suspect_unrecorded_discount_ghs decimal(18,2)!; suspect_unrecorded_discount_ghs_excl_cancelled decimal(18,2)!",
+       "coverage_flag string!; baseline_status string!; baseline_valid_days int!; baseline_skipped_days string"]
+    + [f"baseline_{m} double" for m in PROMO_COUNTS] + [f"baseline_{m} decimal(18,2)" for m in PROMO_MONEY] + [f"baseline_{m} double" for m in PROMO_RATIOS]
+    + [f"lift_{m} double" for m in PROMO_COUNTS + PROMO_MONEY + PROMO_RATIOS] + ["events_snapshot_id bigint; order_lines_snapshot_id bigint"])
+RUN_COLS = ("run_id", "quarantined_at", "events_snapshot_id", "order_lines_snapshot_id")   # say which run wrote a row, not what it holds: left out of content hashes
+
 TABLES = {   # name: (contract, partition clause, local sort clause)
     "raw.orders": (_c(_RAW_ORDERS + "; run_id string!"), "export_date", "order_ts"),
     "raw.events": (_c(_RAW_EVENTS + "; run_id string!"), "layout, src_month", "ingest_date"),
@@ -99,7 +117,7 @@ TABLES = {   # name: (contract, partition clause, local sort clause)
         promo_code string; order_ts timestamp!; order_ts_raw timestamp!; clock_corrected boolean!; clock_unverified boolean!
         channel string!; city string; status string!; is_gift_line boolean!; is_bulk_customer boolean!; before_launch boolean!
         suspect_unrecorded_discount boolean!; suspect_unrecorded_discount_ghs decimal(18,2)!
-        exported_at timestamp!; export_date date!; src_file string!"""), "months(order_ts)", "order_ts, order_id, line_no"),
+        exported_at timestamp!; export_date date!; src_file string!; correction_reason string"""), "months(order_ts)", "order_ts, order_id, line_no"),
     "curated.events": (_c("""
         event_id string!; session_id string; customer_id bigint; product_id int; event_type string!; event_ts timestamp!
         price_ghs decimal(12,2); is_gift_event boolean!; device string; city string; referrer string; order_id string
@@ -111,13 +129,20 @@ TABLES = {   # name: (contract, partition clause, local sort clause)
     "curated.promotions": (_c("""promo_code string!; promo_name string; category string!; hero_product_id int; discount_pct int!
         starts_at timestamp!; ends_at timestamp!"""), None, None),
     "curated.products": (_c(_PRODUCTS), None, None),
+    "curated.promo_report": (_c(PROMO_REPORT), None, None),
     "quarantine.orders": (_c(_RAW_ORDERS + "; assigned_ts timestamp!; " + _Q), "months(assigned_ts)", "order_id, line_no"),
     "quarantine.events": (_c(_RAW_EVENTS + "; " + _Q), "months(event_ts)", "event_id"),
     "quarantine.corrections": (_c(_RAW_CORR.replace("reason string", "correction_reason string") + "; " + _Q), None, None),
     "quarantine.source_files": (_c("src_file string!; contract string!; detail string!; " + _Q), None, None),
     "quarantine.reference_lines": (_c("src_file string!; raw_line string; " + _Q), None, None),
+    "ops.coverage_gaps": (_c("source_table string!; gap_start timestamp!; gap_end timestamp!; hours decimal(9,2)!; status string!; note string"), None, None),
     "ops.run_ledger": (_c("""run_id string!; job string!; args string; started_at timestamp!; ended_at timestamp; status string!
         rows_in bigint; rows_out bigint; rows_quarantined bigint; snapshot_ids string; error string"""), None, None),
+}
+
+
+NOTES = {   # table comments
+    "quarantine.source_files": "Source files whose schema broke the contract. Written by schema_contract.check_files, which then stops the ingest. Empty means no file has drifted.",
 }
 
 
@@ -148,6 +173,7 @@ def ensure_table(spark, name):
         return
     body = ", ".join(f"{n} {t}{'' if nullable else ' NOT NULL'}" for n, t, nullable in cols)
     spark.sql(f"CREATE TABLE {table(name)} ({body}) USING iceberg" + (f" PARTITIONED BY ({part})" if part else "")
+              + (f" COMMENT '{NOTES[name]}'" if name in NOTES else "")
               + " TBLPROPERTIES ('format-version'='2')")
     if order:
         dist = "DISTRIBUTED BY PARTITION " if part else ""
@@ -192,7 +218,7 @@ def rel_path(root_marker):
     return F.expr(f"substring(_metadata.file_path, locate('{m}', _metadata.file_path) + {len(m)})")
 
 
-def content_hash(df: DataFrame, exclude=("run_id", "quarantined_at")):
+def content_hash(df: DataFrame, exclude=RUN_COLS):
     """Order-independent fingerprint: (rows, sum of row hashes, xor of row hashes)."""
     h = F.xxhash64(*[F.coalesce(F.col(c).cast("string"), F.lit("\x00")) if t == "string" else F.struct(F.col(c))
                      for c, t in df.dtypes if c not in exclude])
@@ -207,16 +233,22 @@ def snapshot(spark, name):
     return (None, {}) if r is None else (r[0], r[1])
 
 
-def write(spark, df, name, run_id, where=None, as_is=False):
+def partition_fields(spark, name):
+    """The transforms new writes use, for example ['months(order_ts)', 'days(order_ts)']. Older files may have another layout."""
+    return [r[1] for r in spark.sql(f"DESCRIBE TABLE {table(name)}").collect() if r[0].startswith("Part ")]
+
+
+def write(spark, df, name, run_id, where=None, as_is=False, time_sorted=False):
     """Check the contract, then replace `where` (default: everything) in ONE commit. Returns (snapshot_id, rows added).
 
     as_is=True writes the rows where they already are: no shuffle by partition and no sort. Only for input whose tasks each hold
-    one or very few table partitions, because every task then keeps one file open per partition it meets."""
+    one or very few table partitions, because every task then keeps one file open per partition it meets.
+    time_sorted=True: the rows of each task are already in partition time order, so one open file at a time is enough (matters with daily partitions)."""
     from schema_contract import check_frame
     ensure_table(spark, name)
     w = check_frame(df, name).writeTo(table(name)).option("snapshot-property.kk-run-id", run_id)
     if as_is:
-        w = w.option("use-table-distribution-and-ordering", "false").option("fanout-enabled", "true")
+        w = w.option("use-table-distribution-and-ordering", "false").option("fanout-enabled", str(not time_sorted).lower())
     w.overwrite(F.lit(True) if where is None else where)
     sid, s = snapshot(spark, name)
     added = int(s.get("added-records", 0))

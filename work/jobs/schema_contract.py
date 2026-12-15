@@ -39,11 +39,11 @@ def file_problem(path, contract):
 
 def check_files(spark, files, contract, run_id):
     """`files` = list of paths. Returns the rows they hold, or raises SchemaDrift after recording the bad files."""
+    C.ensure_table(spark, "quarantine.source_files")           # always there, so "empty" means "checked, nothing drifted"
     with ThreadPoolExecutor(8) as ex:
         seen = list(zip(files, ex.map(lambda f: file_problem(f, contract), files)))
     bad = [(f, p) for f, (p, _) in seen if p]
     if bad:
-        C.ensure_table(spark, "quarantine.source_files")
         rows = [(os.path.relpath(f, C.DATA), contract, p, "schema_drift", run_id) for f, p in bad]
         (spark.createDataFrame(rows, "src_file string, contract string, detail string, reason string, run_id string")
          .withColumn("quarantined_at", F.current_timestamp()).writeTo(C.table("quarantine.source_files")).append())

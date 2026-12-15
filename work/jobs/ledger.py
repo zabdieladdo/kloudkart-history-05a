@@ -27,6 +27,11 @@ class WriterBusy(Exception):
     pass
 
 
+class PromoStale(Exception):
+    """The curated tables were written but the promotion table was not refreshed. The job fails with this status in the ledger."""
+    ledger_status = "PROMO_STALE"
+
+
 def _start_ticks(pid):
     try:
         with open(f"/proc/{pid}/stat") as f:
@@ -87,7 +92,7 @@ class Run:
 
 @contextmanager
 def job(name, args=""):
-    """Lock, session, ledger row, and a FAILED row with the error if anything raises."""
+    """Lock, session, ledger row, and a FAILED (or PROMO_STALE) row with the error if anything raises."""
     run_id = C.new_run_id(name)
     outer = acquire(run_id)
     t0 = time.time()
@@ -105,7 +110,7 @@ def job(name, args=""):
         try:
             yield run
         except BaseException as e:
-            close("FAILED", f"{type(e).__name__}: {str(e)[:500]}")
+            close(getattr(e, "ledger_status", "FAILED"), f"{type(e).__name__}: {str(e)[:500]}")
             raise
         print(f"[TIME] {'outer' if outer else 'inner'} {name} work_seconds={time.time() - t1:.1f}", flush=True)
         close("SUCCEEDED")
