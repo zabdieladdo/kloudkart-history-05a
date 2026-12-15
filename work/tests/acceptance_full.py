@@ -134,8 +134,6 @@ for layout in ("old", "new"):
         raw_n -= k
         rows.append((f"clickstream {layout}: after {reason}", raw_n, -k, reason))
     check("REC", L["curated.events"], f"rows, {layout} layout = raw minus quarantined", lay[layout], raw_n)
-with open(f"{C.OUT}/reconciliation.csv", "w", newline="") as f:
-    csv.writer(f).writerows([("Stage", "Rows", "Delta", "Reason")] + rows)
 for x in rows:
     info("reconciliation | " + " | ".join(f"{v:,}" if isinstance(v, int) else v for v in x))
 
