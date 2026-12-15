@@ -1,0 +1,13 @@
+before: lake.curated.events new writes use ['months(event_ts)', 'days(event_ts)']; 2026-03: 91 files, 91 of them by day, 69,270,568 bytes, 4,951,418 rows
+PASS | lake.curated.events 2026-03, run 1: content hash 4951418:-437065597729397511391:6037566882156409325 = before
+PASS | lake.quarantine.events 2026-03, run 1: content hash = before
+PASS | lake.curated.events: 156 files of other months untouched after run 1
+PASS | lake.quarantine.events: 3 files of other months untouched after run 1
+PASS | lake.curated.events 2026-03, run 2: content hash 4951418:-437065597729397511391:6037566882156409325 = before
+PASS | lake.quarantine.events 2026-03, run 2: content hash = before
+PASS | lake.curated.events: 156 files of other months untouched after run 2
+PASS | lake.quarantine.events: 3 files of other months untouched after run 2
+after: new writes use ['months(event_ts)']; 2026-03: 7 files, 0 of them by day, 69,263,282 bytes, 4,951,418 rows
+PASS | lake.curated.events: files in a day partition, whole table = 0
+PASS | lake.curated.order_lines: snapshot unchanged (8217364197169483576)
+RESULT PASS

@@ -1,0 +1,33 @@
+PASS | CURRENT | lake.curated.promo_report | promo_is_current (built from (5366600483348823396, 785952191453043844); live (5366600483348823396, 785952191453043844)) | expected 1 | observed 1
+PASS | PROMO | lake.curated.promo_report | rows, one per promotion | expected (74, 74) | observed (74, 74)
+PASS | TIE | lake.curated.promo_report vs lake.curated.order_lines | suspect lines | expected 55,371 | observed 55,371
+PASS | TIE | lake.curated.promo_report vs lake.curated.order_lines | suspect GHS | expected 20,620,030.26 | observed 20,620,030.26
+PASS | TIE | lake.curated.promo_report | suspect lines | expected 55,371 | observed 55,371
+PASS | TIE | lake.curated.promo_report | suspect GHS | expected 20,620,030.26 | observed 20,620,030.26
+PASS | A10 | lake.curated.promo_report | sum of views_paid | expected 5,539,653 | observed 5,539,653
+PASS | A10 | lake.curated.promo_report | sum of cart_adds_paid | expected 758,195 | observed 758,195
+PASS | A10 | lake.curated.promo_report | sum of purchases_paid | expected 368,588 | observed 368,588
+PASS | A10 | lake.curated.promo_report | sum of orders_paid | expected 201,860 | observed 201,860
+PASS | A10 | lake.curated.promo_report | sum of revenue_ghs_provisional | expected 462,415,401.78 | observed 462,415,401.78
+PASS | VAR | lake.curated.promo_report vs read_tests6.py X5 | sum of revenue_excl_returned | expected 447,717,219.07 | observed 447,717,219.07
+PASS | VAR | lake.curated.promo_report vs read_tests6.py X5 | sum of revenue_ghs_provisional_ex_bulk | expected 300,452,082.13 | observed 300,452,082.13
+PASS | A10 | lake.curated.promo_report vs d3_report_impact.csv | promotions that differ in any of five columns | expected 0 | observed 0
+PASS | COVER | lake.curated.promo_report | promotions with a comparison day in the gap | expected ['FS2506B', 'FS2506C', 'FS2507A'] | observed ['FS2506B', 'FS2506C', 'FS2507A']
+PASS | COVER | lake.curated.promo_report | promotions with order lines exported twice | expected ['BLACKFRI25', 'FS2511A', 'FS2511B', 'FS2511C'] | observed ['BLACKFRI25', 'FS2511A', 'FS2511B', 'FS2511C']
+PASS | CORR | lake.curated.promo_report | promotions changed by the Finance corrections | expected ['FS2603A'] | observed ['FS2603A']
+PASS | OVERLAP | lake.curated.promotions | pairs of promotions that share any time, whatever the category | expected 0 | observed 0
+PASS | OVERLAP | lake.curated.promo_report | rows with overlapping_promotions above 0 | expected 0 | observed 0
+PASS | OVERLAP | made-up calendar | overlapping_promotions | expected {'WIDE': 1, 'NARROW': 1, 'WEEKLATER': 0} | observed {'WIDE': 1, 'NARROW': 1, 'WEEKLATER': 0}
+PASS | OVERLAP | made-up calendar | comparison day +7 of WIDE, of NARROW (Groceries sale that day) | expected ('promotion', None) | observed ('promotion', None)
+PASS | OVERLAP | made-up lines | each suspect line lands in one promotion, by price | expected [('O1', 'WIDE', '40.00'), ('O2', 'NARROW', '50.00'), ('O3', 'NARROW', '50.00')] | observed [('O1', 'WIDE', '40.00'), ('O2', 'NARROW', '50.00'), ('O3', 'NARROW', '50.00')]
+PASS | LIFT | lake.curated.promo_report vs time ranges on lake.curated.promotions, lake.ops.coverage_gaps | valid comparison days of FS2410A, FS2412A, BLACKFRI24, FS2506C, FS2507A, BLACKFRI25, FS2603A, FS2609C | expected [4, 8, 8, 7, 7, 6, 8, 5] | observed [4, 8, 8, 7, 7, 6, 8, 5]
+PASS | LIFT | lake.curated.promo_report vs lake.curated.events | views_paid: promotions of 8 whose window, baseline or lift differs | expected [] | observed []
+PASS | LIFT | lake.curated.promo_report vs lake.curated.events | cart_adds_all: promotions of 8 whose window, baseline or lift differs | expected [] | observed []
+PASS | LIFT | lake.curated.promo_report vs lake.curated.events | purchases_paid: promotions of 8 whose window, baseline or lift differs | expected [] | observed []
+PASS | LIFT | lake.curated.promo_report vs lake.curated.order_lines | orders: promotions of 8 whose window, baseline or lift differs | expected [] | observed []
+PASS | LIFT | lake.curated.promo_report vs lake.curated.order_lines | revenue_ghs_provisional_ex_bulk: promotions of 8 whose window, baseline or lift differs | expected [] | observed []
+PASS | LIFT | lake.curated.promo_report vs lake.curated.order_lines | revenue_delivered_only: promotions of 8 whose window, baseline or lift differs | expected [] | observed []
+PASS | REC | work/out/reconciliation.csv vs locked decisions section 4 | stages that differ, of 9 | expected [] | observed []
+PASS | RERUN | lake.curated.promo_report | different contents across the last 4 runs of promo_table.py | expected 1 | observed 1
+INFO | lake.curated.promo_report content hash 74:-72583421483413121323:-525904344225346785
+RESULT PASS: 31 passed, 0 failed

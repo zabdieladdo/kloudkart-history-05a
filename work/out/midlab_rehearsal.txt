@@ -1,0 +1,24 @@
+TABLE | lake.quarantine.source_files | rows 0 | note: Source files whose schema broke the contract. Written by schema_contract.check_files, which then stops the ingest. Empty means no file has drifted.
+STEP | lake.curated.order_lines | ADD COLUMNS correction_reason | 0.08 s | data files 24 -> 24 | snapshot 4753276339547141750 -> 4753276339547141750
+PASS | lake.curated.order_lines: data files removed or changed on disk | expected 0 | observed 0
+PASS | lake.curated.order_lines: new data files | expected 0 | observed 0
+PASS | lake.curated.order_lines: new snapshots | expected 0 | observed 0
+PASS | lake.curated.order_lines: lines with a reason before the fill | expected 0 | observed 0
+STEP | lake.curated.order_lines | fill correction_reason (MERGE, merge-on-read) | 3.71 s | data files 24 -> 25 | snapshot 4753276339547141750 -> 2696344991974387847
+PASS | lake.curated.order_lines: data files removed or changed on disk | expected 0 | observed 0
+PASS | lake.curated.order_lines: lines with a reason = rows of lake.curated.corrections_applied | expected 1,884 | observed 1,884
+PASS | lake.curated.order_lines with a reason ANTI lake.curated.corrections_applied | expected 0 | observed 0
+PASS | lake.curated.corrections_applied ANTI lake.curated.order_lines with a reason | expected 0 | observed 0
+PASS | lake.curated.order_lines: all other columns changed (1 = yes) | expected 0 | observed 0
+STEP | lake.curated.order_lines | ADD PARTITION FIELD day(order_ts) | 0.08 s | data files 25 -> 25 | snapshot 2696344991974387847 -> 2696344991974387847
+PASS | lake.curated.order_lines: data files removed or changed on disk | expected 0 | observed 0
+PASS | lake.curated.order_lines: new data files | expected 0 | observed 0
+PASS | lake.curated.order_lines: new snapshots | expected 0 | observed 0
+STEP | lake.curated.events | ADD PARTITION FIELD day(event_ts) | 0.03 s | data files 163 -> 163 | snapshot 2085814910662276181 -> 2085814910662276181
+PASS | lake.curated.events: data files removed or changed on disk | expected 0 | observed 0
+PASS | lake.curated.events: new data files | expected 0 | observed 0
+PASS | lake.curated.events: new snapshots | expected 0 | observed 0
+LAYOUT | lake.curated.order_lines | month only | data files 25 | rows 5,091,363 | 114.84 MB | months 24: 2024-10 to 2026-09
+LAYOUT | lake.curated.order_lines | month only | delete files 1 | rows 1,884 | 0.00 MB | months 1: 2026-03 to 2026-03
+LAYOUT | lake.curated.events | month only | data files 163 | rows 107,493,310 | 1,462.20 MB | months 24: 2024-10 to 2026-09
+RESULT PASS

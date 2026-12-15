@@ -1,0 +1,9 @@
+before: new writes use ['months(order_ts)', 'days(order_ts)']
+after: new writes use ['months(order_ts)']; 0.10 s
+PASS | new writes use months only
+PASS | lake.curated.order_lines: content hash 5089479:-20289778295863036976209:-1740822664592664007 -> 5089479:-20289778295863036976209:-1740822664592664007
+PASS | 90-day query: 360 rows -> 360 rows, all values equal; 719,474 lines, 874,948,223.83 GHS
+PASS | 54 data files -> 54, none changed on disk; snapshot 785952191453043844 -> 785952191453043844
+files still split by day (March 2026, until that month is next rewritten): 31
+PASS | promo_is_current: built from (5366600483348823396, 785952191453043844); live (5366600483348823396, 785952191453043844)
+RESULT PASS
