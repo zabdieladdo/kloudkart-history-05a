@@ -1,0 +1,257 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/15 08:01:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/15 08:01:25 INFO SparkContext: Running Spark version 4.1.2
+26/12/15 08:01:25 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/15 08:01:25 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/15 08:01:25 INFO ResourceUtils: ==============================================================
+26/12/15 08:01:25 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/15 08:01:25 INFO ResourceUtils: ==============================================================
+26/12/15 08:01:25 INFO SparkContext: Submitted application: read_tests5
+26/12/15 08:01:25 INFO SecurityManager: Changing view acls to: jovyan
+26/12/15 08:01:25 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/15 08:01:25 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/15 08:01:25 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/15 08:01:25 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/15 08:01:25 INFO Utils: Successfully started service 'sparkDriver' on port 43837.
+26/12/15 08:01:25 INFO SparkEnv: Registering MapOutputTracker
+26/12/15 08:01:25 INFO SparkEnv: Registering BlockManagerMaster
+26/12/15 08:01:25 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/15 08:01:25 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/15 08:01:25 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/15 08:01:26 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-2e1918d4-c398-4868-ba1c-615965d0c016
+26/12/15 08:01:26 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/15 08:01:26 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/15 08:01:26 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/15 08:01:26 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://d1cda63c072c:43837/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797321685492
+26/12/15 08:01:26 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/15 08:01:26 INFO ResourceProfile: Limiting resource is cpu
+26/12/15 08:01:26 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/15 08:01:26 INFO SecurityManager: Changing view acls to: jovyan
+26/12/15 08:01:26 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/15 08:01:26 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/15 08:01:26 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/15 08:01:26 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/15 08:01:26 INFO Executor: Starting executor ID driver on host d1cda63c072c
+26/12/15 08:01:26 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/15 08:01:26 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/15 08:01:26 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/15 08:01:26 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@1eea06d8 for default.
+26/12/15 08:01:26 INFO Executor: Fetching spark://d1cda63c072c:43837/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797321685492
+26/12/15 08:01:26 INFO TransportClientFactory: Successfully created connection to d1cda63c072c/172.20.0.2:43837 after 37 ms (0 ms spent in bootstraps)
+26/12/15 08:01:26 INFO Utils: Fetching spark://d1cda63c072c:43837/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-610d6417-f11d-42d2-b33f-651641a1c77e/userFiles-bd9eb4af-73b3-46da-b149-9d13a566101a/fetchFileTemp6898605669413169136.tmp
+26/12/15 08:01:27 INFO Executor: Adding file:/tmp/spark-610d6417-f11d-42d2-b33f-651641a1c77e/userFiles-bd9eb4af-73b3-46da-b149-9d13a566101a/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/15 08:01:27 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36625.
+26/12/15 08:01:27 INFO NettyBlockTransferService: Server created on d1cda63c072c:36625
+26/12/15 08:01:27 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/15 08:01:27 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d1cda63c072c, 36625, None)
+26/12/15 08:01:27 INFO BlockManagerMasterEndpoint: Registering block manager d1cda63c072c:36625 with 2.2 GiB RAM, BlockManagerId(driver, d1cda63c072c, 36625, None)
+26/12/15 08:01:27 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d1cda63c072c, 36625, None)
+26/12/15 08:01:27 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d1cda63c072c, 36625, None)
+26/12/15 08:01:27 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797321686501/events_1_local-1797321686501.zstd
+   old folders=11 new folders=448
+   order files=25 order cols=['channel', 'city', 'customer_id', 'discount_ghs', 'era', 'exported_at', 'line_no', 'order_id', 'order_ts', 'product_id', 'promo_code', 'quantity', 'src', 'status', 'unit_price_ghs']
+   clickstream cols old=['city', 'customer_id', 'device', 'event_id', 'event_ts', 'event_type', 'order_id', 'price_ghs', 'product_id', 'referrer', 'session_id'] new=['app_version', 'city', 'customer_id', 'device', 'event_id', 'event_ts', 'event_type', 'order_id', 'price_pesewas', 'product_id', 'referrer', 'session_id']
+[OK]   T1 duplicates event_id (old, new, combined):
+   old: rows=35,338,244 distinct event_id=35,338,244 dup_rows=0
+   new: rows=72,585,144 distinct event_id=72,155,649 dup_rows=429,495
+   old+new: rows=107,923,388 distinct=107,493,893 dup_rows=429,495
+   generator log said 107,493,893 events; raw total 107,923,388; gap 429,495
+[OK]   T2 purchase events vs order lines by month:
+   events carrying order_id, by layout and event_type:
+   layout | event_type | count
+   new | purchase | 3437401
+   old | purchase | 1672489
+   m | purchase_events | ev_orders | order_lines | orders | lines_minus_events
+   2024-10 | 152022 | 86521 | 152021 | 86520 | -1
+   2024-11 | 162996 | 92355 | 162997 | 92356 | 1
+   2024-12 | 237264 | 134788 | 237261 | 134786 | -3
+   2025-01 | 156541 | 89210 | 156542 | 89210 | 1
+   2025-02 | 156372 | 89124 | 156374 | 89125 | 2
+   2025-03 | 178108 | 101200 | 178030 | 101155 | -78
+   2025-04 | 177483 | 101029 | 177486 | 101033 | 3
+   2025-05 | 188637 | 107219 | 188627 | 107203 | -10
+   2025-06 | 185349 | 105294 | 185357 | 105311 | 8
+   2025-07 | 184918 | 105401 | 184914 | 105394 | -4
+   2025-08 | 203608 | 115654 | 203619 | 115663 | 11
+   2025-09 | 198932 | 113124 | 198933 | 113117 | 1
+   2025-10 | 211853 | 120414 | 211833 | 120405 | -20
+   2025-11 | 220809 | 125186 | 441589 | 125207 | 220780
+   2025-12 | 321352 | 182566 | 321402 | 182557 | 50
+   2026-01 | 212317 | 120625 | 212265 | 120595 | -52
+   2026-02 | 229579 | 119157 | 209204 | 119174 | -20375
+   2026-03 | 233851 | 133064 | 233863 | 133073 | 12
+   2026-04 | 234763 | 133593 | 234758 | 133592 | -5
+   2026-05 | 247535 | 140615 | 247614 | 140659 | 79
+   2026-06 | 240917 | 137345 | 240917 | 137345 | 0
+   2026-07 | 256796 | 145835 | 256796 | 145835 | 0
+   2026-08 | 261216 | 148776 | 261216 | 148776 | 0
+   2026-09 | 256672 | 146119 | 256672 | 146119 | 0
+[OK]   T3 migration gap: events/orders per day 07-08..07-17:
+   d | all_events | purchase_events | orders
+   2025-07-08 | 119379 | 5679 | 3249
+   2025-07-09 | 205246 | 9674 | 5470
+   2025-07-10 | 122314 | 5779 | 3284
+   2025-07-11 | 233231 | 10468 | 5925
+   2025-07-12 | 258 | None | 36
+   2025-07-13 | 87 | 3 | None
+   2025-07-14 | 120246 | 5874 | 3300
+   2025-07-15 | 119469 | 5563 | 3174
+   2025-07-16 | 122287 | 5774 | 3312
+   2025-07-17 | 123454 | 5925 | 3403
+[OK]   T4 orders<->clickstream both directions + customer_id mapping:
+   orders distinct order_id=2,894,210; purchase-side distinct order_id=2,894,210
+   orders with NO clickstream order_id: 0
+   clickstream order_id with NO order: 0
+   era | joined | match_strip_C_zeros | cs_null | cs_zero
+   string | 1987471 | 1987471 | 0 | 0
+   bigint | 906739 | 906739 | 0 | 0
+   examples where mapping rule does not match:
+   order_id | customer_id | mapped | cs_cust
+   anonymous encoding in clickstream (null vs 0) by layout:
+   layout | null_cust | zero_cust | rows
+   old | 11048623 | 0 | 35338244
+   new | 0 | 22725749 | 72585144
+[OK]   T5 zero prices: orders side and event side:
+   orders lines with unit_price_ghs == 0, by promo_code/status:
+   zero-priced order lines: 11,637 of 5,310,290
+   promo_code | status | count
+   FREEGIFT | delivered | 9115
+   FREEGIFT | pending | 1552
+   FREEGIFT | cancelled | 634
+   FREEGIFT | returned | 336
+   layout | event_type | zero_price_events | with_order_id
+   old | purchase | 3918 | 3918
+   old | cart_add | 3918 | 0
+   old | page_view | 10117 | 0
+   new | view | 17725 | 0
+   new | add_to_cart | 6855 | 0
+   new | purchase | 6855 | 6855
+   zero-price purchase events joined to order line (unit_price, promo_code):
+   unit_price_ghs | promo_code | count
+   0.00 | FREEGIFT | 11637
+   14.20 | FS2602A | 2
+   190.99 | None | 1
+   18.50 | None | 1
+   265.99 | FS2508A | 1
+   23.99 | FS2506C | 1
+   17.50 | FS2508A | 1
+   40.99 | FS2504C | 1
+   44.99 | FS2607B | 1
+   8.70 | FS2603B | 1
+[OK]   T6 event_type vocab per layout, report-counted rows:
+   layout | event_type | count
+   new | add_to_cart | 7415279
+   new | purchase | 3437401
+   new | search | 4541088
+   new | view | 54353439
+   new | wishlist | 2837937
+   old | cart_add | 3610649
+   old | page_view | 26462803
+   old | purchase | 1672489
+   old | search | 2210237
+   old | wishlist | 1382066
+   layout | count | counted_by_report
+   old | 35338244 | 31745941
+   new | 72585144 | 3437401
+[OK]   T7 orders export duplicates and Dec/Jan relation:
+   duplicate key = ['order_id', 'line_no']
+   keys with n>1: 220,811; extra rows: 220811
+   src_set | count
+   export_date=2025-12-02 + export_date=2026-01-05 | 220811
+   dup_keys | differs_quantity | differs_unit_price_ghs | differs_discount_ghs | differs_status
+   220811 | 0 | 0 | 0 | 31012
+   rows per export file (+ exported_at range if present):
+   src | rows | min_order_ts | max_order_ts | min_exp | max_exp
+   export_date=2024-11-02 | 152021 | 2024-10-01 00:01:57 | 2024-10-31 23:58:36 | 2024-11-02 02:15:00 | 2024-11-02 02:15:00
+   export_date=2024-12-02 | 162997 | 2024-11-01 00:00:09 | 2024-11-30 23:58:51 | 2024-12-02 02:15:00 | 2024-12-02 02:15:00
+   export_date=2025-01-02 | 237261 | 2024-12-01 00:01:48 | 2024-12-31 23:58:18 | 2025-01-02 02:15:00 | 2025-01-02 02:15:00
+   export_date=2025-02-02 | 156542 | 2025-01-01 00:00:04 | 2025-01-31 23:59:00 | 2025-02-02 02:15:00 | 2025-02-02 02:15:00
+   export_date=2025-03-02 | 156374 | 2025-02-01 00:00:05 | 2025-02-28 23:59:09 | 2025-03-02 02:15:00 | 2025-03-02 02:15:00
+   export_date=2025-04-02 | 178108 | 2025-03-01 00:01:08 | 2025-04-01 00:58:03 | 2025-04-02 02:15:00 | 2025-04-02 02:15:00
+   export_date=2025-05-02 | 177483 | 2025-04-01 00:04:44 | 2025-05-01 00:58:30 | 2025-05-02 02:15:00 | 2025-05-02 02:15:00
+   export_date=2025-06-02 | 188637 | 2025-05-01 00:01:35 | 2025-06-01 00:55:17 | 2025-06-02 02:15:00 | 2025-06-02 02:15:00
+   export_date=2025-07-02 | 185349 | 2025-06-01 00:02:59 | 2025-07-01 00:58:31 | 2025-07-02 02:15:00 | 2025-07-02 02:15:00
+   export_date=2025-08-02 | 184916 | 2025-07-01 00:03:39 | 2025-08-01 00:58:47 | 2025-08-02 02:15:00 | 2025-08-02 02:15:00
+   export_date=2025-09-02 | 203609 | 2025-08-01 00:01:08 | 2025-09-01 00:59:56 | 2025-09-02 02:15:00 | 2025-09-02 02:15:00
+   export_date=2025-10-02 | 198930 | 2025-09-01 00:01:52 | 2025-10-01 00:58:19 | 2025-10-02 02:15:00 | 2025-10-02 02:15:00
+   export_date=2025-11-02 | 211854 | 2025-10-01 00:00:18 | 2025-11-01 00:58:36 | 2025-11-02 02:15:00 | 2025-11-02 02:15:00
+   export_date=2025-12-02 | 220811 | 2025-11-01 00:00:26 | 2025-12-01 00:59:11 | 2025-12-02 02:15:00 | 2025-12-02 02:15:00
+   export_date=2026-01-02 | 321352 | 2025-12-01 00:02:41 | 2026-01-01 00:58:52 | 2026-01-02 02:15:00 | 2026-01-02 02:15:00
+   export_date=2026-01-05 | 220811 | 2025-11-01 00:00:26 | 2025-12-01 00:59:11 | 2026-01-05 02:15:00 | 2026-01-05 02:15:00
+   export_date=2026-02-02 | 212315 | 2026-01-01 00:02:23 | 2026-02-01 00:59:34 | 2026-02-02 02:15:00 | 2026-02-02 02:15:00
+   export_date=2026-03-02 | 209168 | 2026-02-01 00:00:13 | 2026-03-01 00:58:19 | 2026-03-02 02:15:00 | 2026-03-02 02:15:00
+   export_date=2026-04-02 | 233853 | 2026-03-01 00:00:02 | 2026-04-01 00:59:20 | 2026-04-02 02:15:00 | 2026-04-02 02:15:00
+   export_date=2026-05-02 | 234760 | 2026-04-01 00:01:34 | 2026-05-01 00:58:50 | 2026-05-02 02:15:00 | 2026-05-02 02:15:00
+   export_date=2026-06-02 | 247538 | 2026-05-01 00:00:19 | 2026-05-31 23:59:50 | 2026-06-02 02:15:00 | 2026-06-02 02:15:00
+   export_date=2026-07-02 | 240917 | 2026-06-01 00:01:38 | 2026-06-30 23:59:47 | 2026-07-02 02:15:00 | 2026-07-02 02:15:00
+   export_date=2026-08-02 | 256796 | 2026-07-01 00:00:23 | 2026-07-31 23:59:18 | 2026-08-02 02:15:00 | 2026-08-02 02:15:00
+   export_date=2026-09-02 | 261216 | 2026-08-01 00:01:08 | 2026-08-31 23:59:56 | 2026-09-02 02:15:00 | 2026-09-02 02:15:00
+   export_date=2026-10-02 | 256672 | 2026-09-01 00:00:59 | 2026-09-30 23:59:42 | 2026-10-02 02:15:00 | 2026-10-02 02:15:00
+   2025-12-02 vs 2026-01-05: only_in_first=0 only_in_second=0 shared=220,811
+[OK]   T8 orders value vocab/ranges across int->string boundary:
+   status by era:
+   era | status | count
+   bigint | delivered | 1279387
+   bigint | pending | 180785
+   bigint | cancelled | 85310
+   bigint | returned | 49290
+   string | delivered | 2997032
+   string | pending | 404319
+   string | cancelled | 198493
+   string | returned | 115674
+   channel by era:
+   era | channel | count
+   bigint | web | 748137
+   bigint | app | 686033
+   bigint | whatsapp | 160602
+   string | web | 1746021
+   string | app | 1596767
+   string | whatsapp | 372730
+   city by era:
+   era | city | count
+   bigint | Accra | 609812
+   bigint | Kumasi | 265275
+   bigint | Tema | 159944
+   bigint | Takoradi | 111201
+   bigint | Tamale | 92371
+   bigint | Lagos | 79586
+   bigint | Cape Coast | 77112
+   bigint | Ho | 73130
+   bigint | Sunyani | 63623
+   bigint | Koforidua | 62718
+   string | Accra | 1424354
+   string | Kumasi | 619542
+   string | Tema | 369913
+   string | Takoradi | 256305
+   string | Tamale | 215553
+   string | Lagos | 186359
+   string | Cape Coast | 180519
+   string | Ho | 171704
+   string | Sunyani | 146527
+   string | Koforidua | 144742
+   era | min_quantity | max_quantity | avg_quantity | min_unit_price_ghs | max_unit_price_ghs | avg_unit_price_ghs | min_discount_ghs | max_discount_ghs | avg_discount_ghs
+   bigint | 1 | 200 | 2.15 | 0.00 | 9349.99 | 588.71 | 0.00 | 320230.00 | 12.71
+   string | 1 | 200 | 2.15 | 0.00 | 9349.99 | 599.90 | 0.00 | 482491.81 | 27.86
+   status | lines | revenue_ghs
+   cancelled | 283803 | 362646345.96
+   delivered | 4276419 | 5345200066.92
+   pending | 585104 | 733492540.04
+   returned | 164964 | 193604805.19
+   discount larger than line value (discount per line vs per unit?):
+   0
+[OK]   T9 window edges, late folders, promo exposure:
+   new ingest folders after 2026-09-30: ['ingest_date=2026-10-01', 'ingest_date=2026-10-02', 'ingest_date=2026-10-03']
+   event_ts min=2024-09-30 23:19:26 max=2026-10-01 00:25:20
+   layout | side | count
+   old | before_window | 113
+   new | after_window | 470
+   promo columns: ['promo_code', 'promo_name', 'category', 'hero_product_id', 'discount_pct', 'starts_at_local', 'ends_at_local']
+   promos | first_start | last_end
+   74 | 2024-10-07 20:00:00 | 2026-09-20 14:00:00
+   promos starting before 2024-10-04 or ending after 2026-09-28 (edge exposure):
+   promo_code | promo_name | category | hero_product_id | discount_pct | starts_at_local | ends_at_local
+   promos with ends <= starts, or duplicate promo_code:
+   promo_code | promo_name | category | hero_product_id | discount_pct | starts_at_local | ends_at_local
+   promo_code | count
+   summary: T1=ok 251s; T2=ok 60s; T3=ok 9s; T4=ok 74s; T5=ok 21s; T6=ok 37s; T7=ok 66s; T8=ok 8s; T9=ok 17s
