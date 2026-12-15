@@ -1,6 +1,6 @@
 # Data findings: Kloud Kart (DRAFT for owner to edit; Lab 05A)
 
-All figures [Observed] from the diagnosis runs (read_tests.py to read_tests7.py, outputs in work/diagnosis/out/). Diagnosis counts, not benchmarks. Data: 2.1 GB, 107,923,388 clickstream rows, 5,310,290 order lines.
+All figures [Observed] from the diagnosis runs (read_tests.py to read_tests8.py, outputs in work/diagnosis/out/). Diagnosis counts, not benchmarks. Data: 2.1 GB, 107,923,388 clickstream rows, 5,310,290 order lines.
 
 ## Summary
 
@@ -65,10 +65,10 @@ Several problems change the numbers in the promotion report (F-01 to F-08) and t
 - **Residual risk:** the true final statuses are unknown.
 
 ### F-06: Promo price shown, no discount on the order line; Severity: Medium
-- **What it is:** 43,550 purchase events inside promo windows are priced at the promised price while the order line has no code or discount.
-- **How I detected it:** event price against line price (X4, X6).
-- **Scale:** 11.8% of the 369,913 purchases shown at a promo price; separate from 1,884 FS2603A lines.
-- **Effect:** revenue may be overstated; GHS exposure computed in the pipeline.
+- **What it is:** 55,371 order lines inside promo windows have a purchase event at the promised promo price while the line has no code and no discount.
+- **How I detected it:** event price against line price (X4, X6). The first count (43,550 events) skipped products that had a coded sibling line; corrected in Stage 3 and confirmed by a second method on the raw files (`read_tests8.py`).
+- **Scale:** 15.0% of the 369,913 purchases; separate from the 1,884 FS2603A lines. A product counts once one of its clicks is inside the window; requiring all clicks gives 55,318 [Assumption].
+- **Effect:** revenue may be overstated by up to 20,620,030.26 GHS across all statuses (quantity x (unit price - event price)).
 - **What I did about it:** flagged, not changed (ADR-005).
 - **Residual risk:** needs Finance to say what customers paid.
 
@@ -136,6 +136,6 @@ Several problems change the numbers in the promotion report (F-01 to F-08) and t
 
 - Why 2025-07-12 to 07-13 is empty (platform owner).
 - Which statuses are revenue, and refreshed statuses for 554,092 lines (Finance).
-- Whether the 43,550 promo-price purchases were charged the promo price (Finance).
+- Whether the customers on the 55,371 promo-price lines were charged the promo price (Finance).
 - Whether customer 100001 is a reseller and promotion-driven (Sales).
 - Source of the quoted 107,493,893 events (no log on disk).
