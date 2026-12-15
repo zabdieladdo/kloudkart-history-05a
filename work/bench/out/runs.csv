@@ -16,3 +16,16 @@ one_month_2025-11_final,cold,2026-12-15T14:03:48Z,77.2,0,5112169,4891358,220811,
 one_month_2025-11_final,warm,2026-12-15T14:05:06Z,77.9,0,5112169,4891358,220811,77675509,72855538,205261704,0,328,404,4714,40,jobs/reprocess_month.py --month 2025-11,66.0,11.9,False,reprocess_month=66.0
 one_month_2025-11_final,warm,2026-12-15T14:06:27Z,75.8,0,5112169,4891358,220811,77679445,72855534,205261855,0,333,405,4258,38,jobs/reprocess_month.py --month 2025-11,64.1,11.7,False,reprocess_month=64.1
 one_month_2025-11_final,warm,2026-12-15T14:07:43Z,81.3,0,5112169,4891358,220811,77683393,72855541,205261990,0,342,414,3812,41,jobs/reprocess_month.py --month 2025-11,70.0,11.3,False,reprocess_month=70.0
+promo_table,cold,2026-12-15T14:43:34Z,79.9,0,112582789,74,0,46231871,52776,116752611,0,334,404,3626,41,jobs/promo_table.py,67.1,12.8,False,promo_table=67.1
+promo_table,warm,2026-12-15T14:44:55Z,70.3,0,112582789,74,0,46238051,54530,116821601,0,334,396,3835,36,jobs/promo_table.py,58.9,11.4,False,promo_table=58.9
+promo_table,warm,2026-12-15T14:46:08Z,76.1,0,112582789,74,0,46241241,54530,116739959,0,336,407,3927,39,jobs/promo_table.py,64.8,11.3,False,promo_table=64.8
+promo_table,warm,2026-12-15T14:47:26Z,70.4,0,112582789,74,0,46244431,54529,116756301,0,332,394,3940,36,jobs/promo_table.py,59.5,10.9,False,promo_table=59.5
+reconcile,cold,2026-12-15T14:48:44Z,299.2,0,113235569,11,0,31603162,6214,3537581865,1786618750,356,443,5863,150,jobs/reconcile.py,286.6,12.6,False,reconcile=286.6
+hot_window_month,cold,2026-12-15T15:31:26Z,19.8,0,,,,1326195,0,13299442,0,234,364,1673,11,tests/hot_window.py query month,9.6,10.2,False,hot_window_month=9.6
+hot_window_month,warm,2026-12-15T15:31:47Z,20.4,0,,,,1326195,0,13299442,0,224,402,1563,11,tests/hot_window.py query month,9.3,11.1,False,hot_window_month=9.34
+hot_window_month,warm,2026-12-15T15:32:09Z,18.2,0,,,,1326195,0,13299442,0,231,380,1645,10,tests/hot_window.py query month,8.3,9.9,False,hot_window_month=8.33
+hot_window_month,warm,2026-12-15T15:32:29Z,17.7,0,,,,1326195,0,13299442,0,225,366,1539,9,tests/hot_window.py query month,8.5,9.1,False,hot_window_month=8.52
+hot_window_hot,cold,2026-12-15T15:32:55Z,19.8,0,,,,2289576,0,14288880,0,252,388,1853,11,tests/hot_window.py query hot,10.0,9.8,False,hot_window_hot=10.02
+hot_window_hot,warm,2026-12-15T15:33:16Z,20.9,0,,,,2289576,0,14288880,0,260,408,2103,11,tests/hot_window.py query hot,10.9,10.1,False,hot_window_hot=10.87
+hot_window_hot,warm,2026-12-15T15:33:38Z,24.1,0,,,,2289576,0,14288880,0,256,393,1953,13,tests/hot_window.py query hot,11.6,12.5,False,hot_window_hot=11.56
+hot_window_hot,warm,2026-12-15T15:34:04Z,22.1,0,,,,2289576,0,14288880,0,252,388,1758,12,tests/hot_window.py query hot,10.9,11.2,False,hot_window_hot=10.89
