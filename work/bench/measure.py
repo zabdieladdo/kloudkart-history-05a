@@ -20,12 +20,14 @@ import time
 COMPOSE = ["docker", "compose", "exec", "-T", "spark"]
 OUT = "work/bench/out"
 FIELDS = ["case", "kind", "started_utc", "seconds", "exit", "rows_in", "rows_out", "rows_quarantined", "bytes_read", "bytes_written",
-          "shuffle_write", "disk_spill", "cpu_mean_pct", "cpu_peak_pct", "mem_peak_mib", "samples", "command"]
+          "shuffle_write", "disk_spill", "cpu_mean_pct", "cpu_peak_pct", "mem_peak_mib", "samples", "command", "work_s", "overhead_s", "other_spark", "stages"]
 UNIT = {"B": 1 / 1048576, "KiB": 1 / 1024, "MiB": 1, "GiB": 1024}
 
 
-def sampler(cid, stop, cpu, mem):
+def sampler(cid, stop, cpu, mem, jvms):
     while not stop.is_set():
+        top = subprocess.run(["docker", "top", cid], capture_output=True, text=True).stdout
+        jvms.append(top.count("org.apache.spark.deploy.SparkSubmit"))
         r = subprocess.run(["docker", "stats", "--no-stream", "--format", "{{.CPUPerc}};{{.MemUsage}}", cid], capture_output=True, text=True).stdout
         m = re.match(r"([\d.]+)%;([\d.]+)(\w+)", r)
         if m:
@@ -36,8 +38,8 @@ def sampler(cid, stop, cpu, mem):
 def one(case, kind, cmd, cid):
     if kind == "cold":
         subprocess.run(COMPOSE + ["python", "/home/jovyan/work/bench/drop_cache.py"], check=True)
-    cpu, mem, stop = [], [], threading.Event()
-    th = threading.Thread(target=sampler, args=(cid, stop, cpu, mem))
+    cpu, mem, jvms, stop = [], [], [], threading.Event()
+    th = threading.Thread(target=sampler, args=(cid, stop, cpu, mem, jvms))
     th.start()
     started, t0 = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), time.time()
     os.makedirs(f"{OUT}/logs", exist_ok=True)
@@ -48,18 +50,28 @@ def one(case, kind, cmd, cid):
     stop.set()
     th.join()
     text = open(log).read()
-    d = re.search(r"\[DONE\].*rows_in=([\d,]+) rows_out=([\d,]+) rows_quarantined=([\d,]+)", text)
-    n = [int(x.replace(",", "")) for x in d.groups()] if d else ["", "", ""]
+    # Work = the bodies of the jobs. Overhead = everything else: container exec, JVM and session start, lock, ledger rows, shutdown.
+    t = re.findall(r"\[TIME\] (outer|inner) (\S+) work_seconds=([\d.]+)", text)
+    parts = [(k, float(v)) for lvl, k, v in t if lvl == "inner"] or [(k, float(v)) for _, k, v in t]
+    work = sum(v for _, v in parts)
+    d = re.findall(r"\[DONE\].*rows_in=([\d,]+) rows_out=([\d,]+) rows_quarantined=([\d,]+)", text)
+    n = [int(x.replace(",", "")) for x in d[-1]] if d else ["", "", ""]
     b = json.loads(subprocess.run(COMPOSE + ["python", "/home/jovyan/work/bench/bytes_read.py"], capture_output=True, text=True).stdout or "{}")
     row = [case, kind, started, round(secs, 1), code, *n, b.get("read"), b.get("written"), b.get("shuffle_write"), b.get("disk_spill"),
-           round(statistics.mean(cpu)) if cpu else "", round(max(cpu)) if cpu else "", round(max(mem)) if mem else "", len(cpu), " ".join(cmd)]
+           round(statistics.mean(cpu)) if cpu else "", round(max(cpu)) if cpu else "", round(max(mem)) if mem else "", len(cpu), " ".join(cmd),
+           round(work, 1), round(secs - work, 1), max(jvms, default=0) > 1, "; ".join(f"{k}={v}" for k, v in parts)]
     new = not os.path.exists(f"{OUT}/runs.csv")
+    if not new:                                     # rows from before a column was added get blanks
+        old = list(csv.reader(open(f"{OUT}/runs.csv")))
+        if old[0] != FIELDS:
+            with open(f"{OUT}/runs.csv", "w", newline="") as f:
+                csv.writer(f).writerows([FIELDS] + [r + [""] * (len(FIELDS) - len(r)) for r in old[1:]])
     with open(f"{OUT}/runs.csv", "a", newline="") as f:
         w = csv.writer(f)
         if new:
             w.writerow(FIELDS)
         w.writerow(row)
-    print(" | ".join(f"{k}={v}" for k, v in zip(FIELDS[:-1], row)), flush=True)
+    print(" | ".join(f"{k}={v}" for k, v in zip(FIELDS, row)), flush=True)
     if code:
         print("\n".join(text.splitlines()[-15:]))
         raise SystemExit(code)
