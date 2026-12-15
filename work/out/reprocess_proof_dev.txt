@@ -1,6 +1,6 @@
 A13 reprocess twice, month 2026-02, prefix 'dev_'
 PASS curated.events: run 1 88361:62978811211995657947:-7286475986712303887 == run 2 88361:62978811211995657947:-7286475986712303887
-     run 2 snapshot: added-records=88361, deleted-records=88361, total-records=2156785, changed-partition-count=1, total-data-files=24
+     run 2 snapshot: added-records=88361, deleted-records=88361, total-records=2156785, changed-partition-count=1, total-data-files=62
 PASS curated.events: run 2 removed as many rows as it added
 PASS curated.events: month run equals the same month from the earlier build
 PASS quarantine.events: run 1 8242:228891470245235031316:-4014431997176871094 == run 2 8242:228891470245235031316:-4014431997176871094
@@ -23,7 +23,7 @@ PASS quarantine.corrections: run 1 7:-19918067338005074953:-3981489063484457975 
      run 2 snapshot: added-records=7, deleted-records=7, total-records=7, changed-partition-count=1, total-data-files=1
 PASS quarantine.corrections: run 2 removed as many rows as it added
 PASS quarantine.corrections: month run equals the same month from the earlier build
-PASS curated.events: files of other months untouched (23)
+PASS curated.events: files of other months untouched (60)
 PASS quarantine.events: files of other months untouched (1)
 PASS curated.order_lines: files of other months untouched (23)
 PASS quarantine.orders: files of other months untouched (1)

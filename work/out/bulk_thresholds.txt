@@ -1,0 +1,14 @@
+## full history
+   source lake.curated.order_lines: 5,089,479 lines; BULK_LINE_QTY=50, BULK_MIN_LINES=100
+   stored lake.curated.bulk_customers: [(100001, 29668)]
+   BULK_MIN_LINES=1: 1 customer(s) (customer_id, lines of 50+ units) = [(100001, 29668)]
+   BULK_MIN_LINES=100: 1 customer(s) (customer_id, lines of 50+ units) = [(100001, 29668)]
+   BULK_MIN_LINES=1000: 1 customer(s) (customer_id, lines of 50+ units) = [(100001, 29668)]
+   PASS lake.curated.bulk_customers snapshot unchanged: 6258469102422591518 -> 6258469102422591518
+## dev copy
+   source lake.dev_curated.order_lines: 101,727 lines; BULK_LINE_QTY=50, BULK_MIN_LINES=100
+   stored lake.dev_curated.bulk_customers: [(100001, 581)]
+   BULK_MIN_LINES=1: 1 customer(s) (customer_id, lines of 50+ units) = [(100001, 581)]
+   BULK_MIN_LINES=100: 1 customer(s) (customer_id, lines of 50+ units) = [(100001, 581)]
+   BULK_MIN_LINES=1000: 0 customer(s) (customer_id, lines of 50+ units) = []
+   PASS lake.dev_curated.bulk_customers snapshot unchanged: 4070460604482993448 -> 4070460604482993448
