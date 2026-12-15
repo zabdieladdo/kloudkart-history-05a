@@ -11,7 +11,7 @@ Gifts [Observed]: 11,637 zero-price lines, all `FREEGIFT`; 10,773 after dedupe, 
 
 Statuses: same four values in both eras. The script excludes only `cancelled`. After dedupe, 554,092 lines outside November are still pending; in November, 9.3% of pending lines ended cancelled or returned. Revenue in promo windows (after all fixes) falls 14.7M GHS if returned lines are excluded and 82.3M (17.8%) if pending is excluded too.
 
-Bulk buyer: one customer (100001, also seen as C0100001) has 29,668 lines of 50 or more units, about 2.13bn GHS over the two years, 32% of gross line value. Excluding that customer takes corrected promotion revenue from 462.4M to 300.5M GHS (-35.0%).
+Bulk buyer: one customer (100001, also seen as C0100001) has 29,668 lines of 50 or more units, about 2.13bn GHS over the two years, 32% of gross line value. Excluding that customer takes corrected promotion revenue from 462.4M to 300.5M GHS (-35.0%).No other customer has a line of 50 or more units [Observed, Stage 3].
 
 Promo price without a discount: 43,550 purchase events inside promo windows are priced at the promised promo price while their order line has no code and no discount (X6). This is separate from the 1,884 FS2603A promo-coded lines with discount 0, which the corrections cover.
 
@@ -22,7 +22,7 @@ The brief asks for lift against comparable ordinary days; the analyst script doe
 1. Canonical vocabulary: `page_view`, `cart_add`, `purchase`, `search`, `wishlist` (the names the analyst script and Adwoa's queries already use; the mapping is one config table, so Q-09 can flip it with a rebuild); `view` and `add_to_cart` map to the first two; anything else is quarantined `unknown_event_type`. Test: daily counts show no step across the 2025-07 migration.
 2. Gifts are kept and flagged: `is_gift_line` (unit price 0, code FREEGIFT) and `is_gift_event` (price 0 on a non-search event). The promo table reports `_all` and `_paid` versions of views, carts, purchases and conversion. Definitions, so each ratio has a matching numerator and denominator: `views_paid` = page views with price above 0; `cart_adds_paid` = cart adds with price above 0; `purchases_paid` = purchase events with price above 0; `view_to_buy_all` = `purchases_all` / `views_all`; `view_to_buy_paid` = `purchases_paid` / `views_paid`. The ratio is a ratio of event counts, not of sessions, and is labelled that way. `orders` counts distinct orders; `orders_paid` counts distinct orders with at least one non-gift line. Revenue includes gifts at 0; gift list value is a separate column labelled list value, not cost.
 3. Curated keeps every status. The headline column is `revenue_ghs_provisional`: the original script's rule (excludes `cancelled`), kept for comparability and labelled provisional, not Finance-approved recognised revenue (Q-02). Published variants: delivered only; excluding returned; each with an excluding-bulk twin. Finance chooses the recognised set.
-4. Bulk: `is_bulk_customer` is set when a customer has at least a configured number of 50-or-more-unit lines (threshold in config, expected to match exactly customer 100001); rows stay in curated; every revenue column has an ex-bulk twin. The data shows wholesale-style buying; that this is a legitimate reseller account is an inference to confirm with Sales (Q-06), not a finding.
+4. Bulk: `is_bulk_customer` is set when a customer has at least 100 order lines of 50 or more units (`BULK_MIN_LINES` = 100, `BULK_MIN_UNITS` = 50, one place in config), counted over the full deduplicated curated history. The classification is computed once per full rebuild, stored in a small table and only read by a month reprocess, so a month rebuild equals the full rebuild. Rows stay in curated; every revenue column has an ex-bulk twin; headline revenue is unchanged. The data shows wholesale-style buying; that this is a legitimate reseller account is an inference to confirm with Sales (Q-06), not a finding.
 5. Lines where the event price fits the promo percentage but the line has no code or discount are not changed; `suspect_unrecorded_discount = true`, and the promo table publishes `suspect_unrecorded_discount_ghs` (quantity x (unit price - event price)).
 6. Lift compares each promotion window with the same hours on comparable ordinary days: candidate offsets of +/-7, 14, 21 and 28 days; excluded when a promotion overlaps those hours, when the day is in a coverage gap or outside the data; at least 4 valid days else `baseline_insufficient` [Assumption: confirm with Nana and Adwoa; Q-10].
 7. 435 lines dated before the product's `launched_on` (32 products): kept, flagged `before_launch`; the cause could be pre-orders, early releases or wrong reference dates (Q-08).
@@ -43,13 +43,17 @@ The brief asks for lift against comparable ordinary days; the analyst script doe
 - **Why it is attractive:** might recover revenue accuracy.
 - **Why rejected:** no evidence the customers were charged the promo price; Finance has to say.
 
+### Alternative E: identify the bulk buyer by customer id or by share of revenue
+- **Why it is attractive:** an id match is the simplest code; a revenue share needs no unit threshold.
+- **Why rejected:** hardcoding 100001 cannot find a second bulk buyer; a revenue share could flag legitimate customers who buy expensive products.
+
 ## Consequences
 
 - **What this buys:** comparable views, carts and conversion across the migration; a headline Nana can reconcile to the old script plus named, measured changes.
 - **What this costs:** more columns; the reader must pick `_all` or `_paid`, headline or ex-bulk.
 - **What it costs the client if I am wrong:** a wrong revenue variant could shift the promotion verdict; all variants are published to prevent a single wrong number.
-- **What would make me revisit this:** Finance's revenue rule; a product cost column; a new event type; Sales explaining the bulk buyer.
+- **What would make me revisit this:** Finance's revenue rule; a product cost column; a new event type; Sales explaining the bulk buyer (Q-06); a second bulk customer or a materially different purchasing distribution.
 
 ## What this survives
 
-A new event type from the platform (quarantined, not dropped); the original script reproduced on raw data and compared per promotion (D3: 74 of 74 match on the dev copy); a promotion overlapping a gap or a duplicated month (flagged).
+A new event type from the platform (quarantined, not dropped); the original script reproduced on raw data and compared per promotion (D3: 74 of 74 match on the dev copy); a promotion overlapping a gap or a duplicated month (flagged).; the bulk classification at thresholds 1, 100 and 1,000 lines on full history (predicted: customer 100001 only each time [Assumption]; observed result added after the full rebuild).
