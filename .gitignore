@@ -5,3 +5,8 @@ __pycache__/
 # Private incident evidence
 evidence/incidents/
 work/incidents/
+
+# Lab 05A: working material, not part of the submission
+work/docs/_local/
+work/diagnosis/out/RESULTS*.md
+.env
