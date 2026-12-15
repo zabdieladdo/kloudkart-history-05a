@@ -1,0 +1,18 @@
+PASS curated events = distinct event_id in the raw files: got 4670547, expected 4670547
+PASS event_id unique in curated: got 4670547, expected 4670547
+PASS repeats quarantined: got 0, expected 0
+PASS events per canonical type: got {'cart_add': 476046, 'page_view': 3498649, 'purchase': 220809, 'search': 292172, 'wishlist': 182871}, expected {'cart_add': 476046, 'page_view': 3498649, 'purchase': 220809, 'search': 292172, 'wishlist': 182871}
+PASS (order_id, line_no) unique in curated: got 220811, expected 220811
+PASS orders without a purchase event: got 0, expected 0
+PASS orders still outside 5 to 59 s after the clock fix: got 0, expected 0
+INFO orders compared 125,186 of 125,187; clock corrected 53,801; corrected but not app, or app but not corrected 0
+PASS FS2511A vs Stage 2 D3: got {'views': 63314, 'cart_adds': 8518, 'purchases': 4134, 'orders': 2297, 'revenue_ghs': '366521.80'}, expected {'views': 63314, 'cart_adds': 8518, 'purchases': 4134, 'orders': 2297, 'revenue_ghs': '366521.80'}
+PASS FS2511B vs Stage 2 D3: got {'views': 75082, 'cart_adds': 10270, 'purchases': 4832, 'orders': 2623, 'revenue_ghs': '9051297.37'}, expected {'views': 75082, 'cart_adds': 10270, 'purchases': 4832, 'orders': 2623, 'revenue_ghs': '9051297.37'}
+PASS FS2511C vs Stage 2 D3: got {'views': 76709, 'cart_adds': 10537, 'purchases': 5153, 'orders': 2779, 'revenue_ghs': '16173328.30'}, expected {'views': 76709, 'cart_adds': 10537, 'purchases': 5153, 'orders': 2779, 'revenue_ghs': '16173328.30'}
+PASS BLACKFRI25 vs Stage 2 D3: got {'views': 284565, 'cart_adds': 38555, 'purchases': 17745, 'orders': 9458, 'revenue_ghs': '18389318.40'}, expected {'views': 284565, 'cart_adds': 38555, 'purchases': 17745, 'orders': 9458, 'revenue_ghs': '18389318.40'}
+INFO lines flagged: clock_corrected=95,108, is_gift_line=864, is_bulk_customer=1,498, before_launch=32, suspect_unrecorded_discount=4,819, suspect_ghs=1,836,109.16, bulk_customers=1
+INFO quarantine.orders: {'superseded_export': 220811}
+INFO quarantine.events: {}
+INFO quarantine.corrections: {'duplicate_correction_key': 2, 'no_matching_order_line': 5}
+INFO raw data size for this month: raw.events partitions ['2025-11', '2025-12'] = 3 files, 199,383,157 bytes, 11,465,910 rows; raw.orders = 25 files, 84,044,927 bytes, 5,310,290 rows (pruned further by order_ts)
+RESULT PASS
