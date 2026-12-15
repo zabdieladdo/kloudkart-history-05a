@@ -46,6 +46,10 @@ def lock_state():
 
 
 def acquire(run_id):
+    """True if this call took the lock, False if this same process already holds it (a job inside rebuild.py)."""
+    st = lock_state()
+    if st and st[1] and st[0]["pid"] == os.getpid():
+        return False
     me = {"run_id": run_id, "pid": os.getpid(), "start_ticks": _start_ticks(os.getpid()), "since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     tmp = f"{LOCK}.{os.getpid()}"
     with open(tmp, "w") as f:
@@ -57,6 +61,7 @@ def acquire(run_id):
         raise WriterBusy(f"lock held by {d} ({'running' if alive else 'process gone: check the tables, then ledger.py --release-stale'})") from None
     finally:
         os.unlink(tmp)
+    return True
 
 
 def release(run_id):
@@ -84,7 +89,7 @@ class Run:
 def job(name, args=""):
     """Lock, session, ledger row, and a FAILED row with the error if anything raises."""
     run_id = C.new_run_id(name)
-    acquire(run_id)
+    outer = acquire(run_id)
     t0 = time.time()
     try:
         spark = C.get_spark(name)
@@ -96,16 +101,19 @@ def job(name, args=""):
         def close(status, err=None):
             spark.sql(f"UPDATE {led} SET ended_at = current_timestamp(), status = {lit(status)}, rows_in = {run.rows_in}, rows_out = {run.rows_out}, "
                       f"rows_quarantined = {run.rows_quarantined}, snapshot_ids = {lit(json.dumps(run.snapshots))}, error = {lit(err)} WHERE run_id = {lit(run_id)}")
+        t1 = time.time()
         try:
             yield run
         except BaseException as e:
             close("FAILED", f"{type(e).__name__}: {str(e)[:500]}")
             raise
+        print(f"[TIME] {'outer' if outer else 'inner'} {name} work_seconds={time.time() - t1:.1f}", flush=True)
         close("SUCCEEDED")
         print(f"[DONE] {name} {args} run_id={run_id} rows_in={run.rows_in:,} rows_out={run.rows_out:,} "
               f"rows_quarantined={run.rows_quarantined:,} seconds={time.time() - t0:.1f}", flush=True)
     finally:
-        release(run_id)
+        if outer:
+            release(run_id)
 
 
 if __name__ == "__main__":

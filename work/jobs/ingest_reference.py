@@ -39,6 +39,7 @@ def main():
         run.wrote("curated.products", C.write(spark, products, "curated.products", run.run_id), "copy")
         if run.rows_in != run.rows_out + run.rows_quarantined:
             raise AssertionError("reference rows lost between file and table")
+    return run
 
 
 if __name__ == "__main__":
