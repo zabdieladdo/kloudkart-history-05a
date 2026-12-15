@@ -1,0 +1,58 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/15 10:31:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/15 10:31:03 INFO SparkContext: Running Spark version 4.1.2
+26/12/15 10:31:03 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/15 10:31:03 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/15 10:31:03 INFO ResourceUtils: ==============================================================
+26/12/15 10:31:03 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/15 10:31:03 INFO ResourceUtils: ==============================================================
+26/12/15 10:31:03 INFO SparkContext: Submitted application: reprocess_month
+26/12/15 10:31:03 INFO SecurityManager: Changing view acls to: jovyan
+26/12/15 10:31:03 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/15 10:31:03 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/15 10:31:03 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/15 10:31:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/15 10:31:03 INFO Utils: Successfully started service 'sparkDriver' on port 42731.
+26/12/15 10:31:03 INFO SparkEnv: Registering MapOutputTracker
+26/12/15 10:31:03 INFO SparkEnv: Registering BlockManagerMaster
+26/12/15 10:31:03 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/15 10:31:03 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/15 10:31:03 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/15 10:31:03 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-420b351e-a258-479e-b095-9ece4bebc4c1
+26/12/15 10:31:03 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/15 10:31:04 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/15 10:31:04 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/15 10:31:04 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://d1cda63c072c:42731/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797330663459
+26/12/15 10:31:04 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/15 10:31:04 INFO ResourceProfile: Limiting resource is cpu
+26/12/15 10:31:04 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/15 10:31:04 INFO SecurityManager: Changing view acls to: jovyan
+26/12/15 10:31:04 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/15 10:31:04 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/15 10:31:04 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/15 10:31:04 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/15 10:31:04 INFO Executor: Starting executor ID driver on host d1cda63c072c
+26/12/15 10:31:04 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/15 10:31:04 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/15 10:31:04 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/15 10:31:04 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/15 10:31:04 INFO Executor: Fetching spark://d1cda63c072c:42731/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797330663459
+26/12/15 10:31:04 INFO TransportClientFactory: Successfully created connection to d1cda63c072c/172.20.0.2:42731 after 25 ms (0 ms spent in bootstraps)
+26/12/15 10:31:04 INFO Utils: Fetching spark://d1cda63c072c:42731/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-86ae3cbd-13d9-4320-a67c-2a1f8b9dcacb/userFiles-baa2cd52-72aa-4ca7-9a01-bcc870545814/fetchFileTemp4768362810479897865.tmp
+26/12/15 10:31:04 INFO Executor: Adding file:/tmp/spark-86ae3cbd-13d9-4320-a67c-2a1f8b9dcacb/userFiles-baa2cd52-72aa-4ca7-9a01-bcc870545814/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/15 10:31:04 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42887.
+26/12/15 10:31:04 INFO NettyBlockTransferService: Server created on d1cda63c072c:42887
+26/12/15 10:31:04 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/15 10:31:04 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d1cda63c072c, 42887, None)
+26/12/15 10:31:04 INFO BlockManagerMasterEndpoint: Registering block manager d1cda63c072c:42887 with 2.2 GiB RAM, BlockManagerId(driver, d1cda63c072c, 42887, None)
+26/12/15 10:31:04 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d1cda63c072c, 42887, None)
+26/12/15 10:31:04 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d1cda63c072c, 42887, None)
+26/12/15 10:31:04 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797330664330/events_1_local-1797330664330.zstd
+   wrote lake.curated.events: 4,670,547 rows, snapshot 8364104343235176593
+   wrote lake.quarantine.events: 0 rows, snapshot 7101391339461286632
+   wrote lake.curated.order_lines: 220,811 rows, snapshot 5720931558586184815
+   wrote lake.quarantine.orders: 220,811 rows, snapshot 1172832060034301032
+   wrote lake.curated.corrections_applied: 0 rows, snapshot 1998186106509542567
+   wrote lake.quarantine.corrections: 7 rows, snapshot 7997010696586431523
+[DONE] reprocess_month 2025-11 run_id=reprocess_month-20261215T103103Z-fe980f rows_in=5,112,169 rows_out=4,891,358 rows_quarantined=220,811 seconds=94.5

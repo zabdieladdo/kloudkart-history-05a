@@ -1,0 +1,5 @@
+   PASS | A12 | run stopped: 1 file(s) break contract orders_v2; first: orders/export_date=2025-08-02/part-00000.parquet: customer_id: expected string, found bigint
+   PASS | A12 | lake.drift_quarantine.source_files lists it: ('orders/export_date=2025-08-02/part-00000.parquet', 'customer_id: expected string, found bigint', 'schema_drift')
+   PASS | A12 | lake.drift_raw.orders was not written
+   PASS | A12 | lake.drift_ops.run_ledger row: ingest_orders FAILED
+   PASS | A12 | old file read with new names: 93,856 non-search events have no price: a file was probably read with the wrong layout

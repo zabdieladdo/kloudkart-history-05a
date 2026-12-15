@@ -1,0 +1,90 @@
+
+   Inputs, raw files after removing repeats
+   order_lines | purchase_events | events_with_a_line | order_product_groups | groups_where_events_differ_from_lines | promo_groups_with_several_unit_prices
+   5089479 | 5089479 | 5089479 | 4920934 | 0 | 13
+
+   The three counts
+   method_A_lines | method_B_lines | method_B2_lines | method_X_events | method_A_ghs | method_B_ghs | groups_A | groups_B | groups_where_A_and_B_differ | groups_where_A_and_B2_differ
+   55371 | 55318 | 55371 | 43550 | 20620030.26 | 20614437.90 | 54136 | 54092 | 49 | 0
+
+   Not counted by A: blank lines whose purchases are below the unit price, but none is inside a matching window
+   groups | blank_lines | events
+   194 | 197 | 227
+
+   Base for a percentage: purchase events priced at the promised price inside a matching window
+   events_at_promo_price | method_B_pct | in_groups_without_code
+   368545 | 15.01 | 43550
+
+   Paid purchase events inside any matching window, by how their price compares
+   at_promised_price | below_line_price | events
+   False | False | 43
+   True | True | 368545
+
+   Bridge from method X (43,550) to method A (55,371)
+   bridge | has_recorded_line | groups | x_events | a_lines | b_lines | added | a_ghs
+   1 counted by both | False | 42763 | 43546 | 43546 | 43546 | 0 | 15093231.08
+   2 added: another line of the same order and product has a code | False | 2 | 0 | 2 | 2 | 2 | 62.85
+   2 added: another line of the same order and product has a code | True | 11367 | 0 | 11814 | 11766 | 11814 | 5526289.20
+   3 other difference | False | 4 | 4 | 9 | 4 | 5 | 447.13
+
+   CASE 1a, counted by both, one line of the product in the order
+   order_id | line_no | product_id | quantity | unit_price_ghs | discount_ghs | promo_code | counted_in_A | lines | lines_recorded | at_promo | ev_prices | ev_times | promo
+   KK-1631005 | 2 | 10646 | 2 | 238.99 | 0.00 | None | True | 1 | 0 | 1 | 143.39 | 2025-04-11 21:59:31 | FS2504B
+   KK-2594412 | 2 | 11008 | 1 | 3.40 | 0.00 | None | True | 1 | 0 | 1 | 2.04 | 2025-12-17 12:21:06 | FS2512B
+   KK-2594647 | 1 | 11191 | 1 | 12.30 | 0.00 | None | True | 1 | 0 | 1 | 7.38 | 2025-12-17 12:24:21 | FS2512B
+   KK-3510840 | 2 | 11076 | 1 | 338.99 | 0.00 | None | True | 1 | 0 | 1 | 288.14 | 2026-07-12 11:39:14 | FS2607B
+   KK-3766894 | 1 | 10043 | 3 | 899.99 | 0.00 | None | True | 1 | 0 | 1 | 809.99 | 2026-09-04 10:27:07 | FS2609A
+
+   CASE 1b, counted by both, several lines of the product, none with a code
+   order_id | line_no | product_id | quantity | unit_price_ghs | discount_ghs | promo_code | counted_in_A | lines | lines_recorded | at_promo | ev_prices | ev_times | promo
+   KK-1171534 | 1 | 10043 | 2 | 899.99 | 0.00 | None | True | 2 | 0 | 2 | 719.99,719.99 | 2024-11-29 19:51:00,2024-11-29 19:51:02 | BLACKFRI24
+   KK-1171534 | 2 | 10043 | 1 | 899.99 | 0.00 | None | True | 2 | 0 | 2 | 719.99,719.99 | 2024-11-29 19:51:00,2024-11-29 19:51:02 | BLACKFRI24
+   KK-1232244 | 1 | 10846 | 1 | 133.99 | 0.00 | None | True | 2 | 0 | 2 | 120.59,120.59 | 2024-12-11 11:21:40,2024-12-11 11:21:57 | FS2412C
+   KK-1232244 | 3 | 10846 | 2 | 133.99 | 0.00 | None | True | 2 | 0 | 2 | 120.59,120.59 | 2024-12-11 11:21:40,2024-12-11 11:21:57 | FS2412C
+   KK-1767464 | 2 | 10929 | 1 | 16.10 | 0.00 | None | True | 2 | 0 | 2 | 11.27,11.27 | 2025-05-21 10:13:20,2025-05-21 10:14:00 | FS2505C
+
+   CASE 2, added: counted line, its sibling line has the code
+   order_id | line_no | product_id | quantity | unit_price_ghs | discount_ghs | promo_code | counted_in_A | lines | lines_recorded | at_promo | ev_prices | ev_times | promo
+   KK-1396169 | 3 | 10846 | 2 | 133.99 | 0.00 | None | True | 3 | 2 | 3 | 80.39,80.39,80.39 | 2025-01-29 19:55:34,2025-01-29 19:55:41,2025-01-29 19:56:17 | FS2501C
+   KK-1459009 | 1 | 11049 | 1 | 18.50 | 0.00 | None | True | 2 | 1 | 2 | 13.88,13.88 | 2025-02-19 10:59:42,2025-02-19 11:00:12 | FS2502B
+   KK-2245018 | 2 | 10617 | 1 | 9349.99 | 0.00 | None | True | 2 | 1 | 2 | 7479.99,7479.99 | 2025-10-02 11:54:10,2025-10-02 11:54:31 | FS2510A
+   KK-2248016 | 3 | 10617 | 1 | 9349.99 | 0.00 | None | True | 2 | 1 | 2 | 7479.99,7479.99 | 2025-10-02 10:09:48,2025-10-02 10:09:49 | FS2510A
+   KK-2434262 | 1 | 10271 | 4 | 2480.99 | 0.00 | None | True | 2 | 1 | 2 | 1488.59,1488.59 | 2025-11-19 19:38:53,2025-11-19 19:39:02 | FS2511B
+
+   CASE 2, the coded sibling lines of the same orders, not counted
+   order_id | line_no | product_id | quantity | unit_price_ghs | discount_ghs | promo_code | counted_in_A | lines | lines_recorded | at_promo | ev_prices | ev_times | promo
+   KK-1396169 | 1 | 10846 | 1 | 133.99 | 53.60 | FS2501C | False | 3 | 2 | 3 | 80.39,80.39,80.39 | 2025-01-29 19:55:34,2025-01-29 19:55:41,2025-01-29 19:56:17 | FS2501C
+   KK-1396169 | 2 | 10846 | 1 | 133.99 | 53.60 | FS2501C | False | 3 | 2 | 3 | 80.39,80.39,80.39 | 2025-01-29 19:55:34,2025-01-29 19:55:41,2025-01-29 19:56:17 | FS2501C
+   KK-1459009 | 2 | 11049 | 2 | 18.50 | 9.25 | FS2502B | False | 2 | 1 | 2 | 13.88,13.88 | 2025-02-19 10:59:42,2025-02-19 11:00:12 | FS2502B
+   KK-2245018 | 1 | 10617 | 1 | 9349.99 | 1870.00 | FS2510A | False | 2 | 1 | 2 | 7479.99,7479.99 | 2025-10-02 11:54:10,2025-10-02 11:54:31 | FS2510A
+   KK-2248016 | 1 | 10617 | 1 | 9349.99 | 1870.00 | FS2510A | False | 2 | 1 | 2 | 7479.99,7479.99 | 2025-10-02 10:09:48,2025-10-02 10:09:49 | FS2510A
+
+   CASE 3, other differences between X and A, every line
+   order_id | line_no | product_id | quantity | unit_price_ghs | discount_ghs | promo_code | counted_in_A | lines | lines_recorded | at_promo | ev_prices | ev_times | promo
+   KK-1744423 | 1 | 10669 | 2 | 68.99 | 0.00 | None | True | 2 | 0 | 1 | 51.74,51.74 | 2025-05-15 19:59:57,2025-05-15 20:00:09 | FS2505A
+   KK-1744423 | 2 | 10669 | 1 | 68.99 | 0.00 | None | True | 2 | 0 | 1 | 51.74,51.74 | 2025-05-15 19:59:57,2025-05-15 20:00:09 | FS2505A
+   KK-2358547 | 1 | 11109 | 2 | 14.20 | 0.00 | None | True | 2 | 0 | 1 | 9.94,9.94 | 2025-10-31 17:59:56,2025-10-31 18:00:28 | FS2510C
+   KK-2358547 | 2 | 11109 | 3 | 14.20 | 0.00 | None | True | 2 | 0 | 1 | 9.94,9.94 | 2025-10-31 17:59:56,2025-10-31 18:00:28 | FS2510C
+   KK-2478429 | 1 | 10043 | 1 | 899.99 | 0.00 | None | True | 2 | 0 | 1 | 719.99,719.99 | 2025-11-27 23:59:32,2025-11-28 00:00:02 | BLACKFRI25
+   KK-2478429 | 4 | 10043 | 1 | 899.99 | 0.00 | None | True | 2 | 0 | 1 | 719.99,719.99 | 2025-11-27 23:59:32,2025-11-28 00:00:02 | BLACKFRI25
+   KK-2881189 | 1 | 11122 | 1 | 8.80 | 0.00 | None | True | 3 | 0 | 1 | 5.28,5.28,5.28 | 2026-02-22 19:59:44,2026-02-22 19:59:46,2026-02-22 20:00:15 | FS2602B
+   KK-2881189 | 2 | 11122 | 2 | 8.80 | 0.00 | None | True | 3 | 0 | 1 | 5.28,5.28,5.28 | 2026-02-22 19:59:44,2026-02-22 19:59:46,2026-02-22 20:00:15 | FS2602B
+   KK-2881189 | 3 | 11122 | 1 | 8.80 | 0.00 | None | True | 3 | 0 | 1 | 5.28,5.28,5.28 | 2026-02-22 19:59:44,2026-02-22 19:59:46,2026-02-22 20:00:15 | FS2602B
+
+   CASE 4, A and B differ, every line
+   order_id | line_no | product_id | quantity | unit_price_ghs | discount_ghs | promo_code | counted_in_A | lines | lines_recorded | at_promo | ev_prices | ev_times | promo
+   KK-1038970 | 1 | 10929 | 1 | 16.10 | 0.00 | None | True | 2 | 1 | 1 | 13.68,13.68 | 2024-10-14 19:59:35,2024-10-14 20:00:13 | FS2410B
+   KK-1038970 | 2 | 10929 | 4 | 16.10 | 9.66 | FS2410B | False | 2 | 1 | 1 | 13.68,13.68 | 2024-10-14 19:59:35,2024-10-14 20:00:13 | FS2410B
+   KK-1937965 | 1 | 10782 | 2 | 247.99 | 0.00 | None | True | 2 | 1 | 1 | 223.19,223.19 | 2025-07-09 11:59:37,2025-07-09 12:00:05 | FS2507B
+   KK-1937965 | 2 | 10782 | 2 | 247.99 | 49.60 | FS2507B | False | 2 | 1 | 1 | 223.19,223.19 | 2025-07-09 11:59:37,2025-07-09 12:00:05 | FS2507B
+   KK-2881189 | 1 | 11122 | 1 | 8.80 | 0.00 | None | True | 3 | 0 | 1 | 5.28,5.28,5.28 | 2026-02-22 19:59:44,2026-02-22 19:59:46,2026-02-22 20:00:15 | FS2602B
+   KK-2881189 | 2 | 11122 | 2 | 8.80 | 0.00 | None | True | 3 | 0 | 1 | 5.28,5.28,5.28 | 2026-02-22 19:59:44,2026-02-22 19:59:46,2026-02-22 20:00:15 | FS2602B
+   KK-2881189 | 3 | 11122 | 1 | 8.80 | 0.00 | None | True | 3 | 0 | 1 | 5.28,5.28,5.28 | 2026-02-22 19:59:44,2026-02-22 19:59:46,2026-02-22 20:00:15 | FS2602B
+   KK-3424418 | 2 | 10485 | 2 | 314.99 | 126.00 | FS2606C | False | 3 | 2 | 1 | 251.99,251.99,251.99 | 2026-06-24 19:59:17,2026-06-24 19:59:34,2026-06-24 20:00:00 | FS2606C
+   KK-3424418 | 3 | 10485 | 1 | 314.99 | 0.00 | None | True | 3 | 2 | 1 | 251.99,251.99,251.99 | 2026-06-24 19:59:17,2026-06-24 19:59:34,2026-06-24 20:00:00 | FS2606C
+   KK-3424418 | 4 | 10485 | 1 | 314.99 | 63.00 | FS2606C | False | 3 | 2 | 1 | 251.99,251.99,251.99 | 2026-06-24 19:59:17,2026-06-24 19:59:34,2026-06-24 20:00:00 | FS2606C
+   KK-3840620 | 1 | 10669 | 2 | 68.99 | 27.60 | FS2609B | False | 2 | 1 | 1 | 55.19,55.19 | 2026-09-19 20:59:51,2026-09-19 21:00:07 | FS2609B
+   KK-3840620 | 2 | 10669 | 3 | 68.99 | 0.00 | None | True | 2 | 1 | 1 | 55.19,55.19 | 2026-09-19 20:59:51,2026-09-19 21:00:07 | FS2609B
+
+   CASE 5, A and B2 differ, every line
+   order_id | line_no | product_id | quantity | unit_price_ghs | discount_ghs | promo_code | counted_in_A | lines | lines_recorded | at_promo | ev_prices | ev_times | promo

@@ -1,0 +1,83 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/15 09:05:26 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/15 09:05:28 INFO SparkContext: Running Spark version 4.1.2
+26/12/15 09:05:28 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/15 09:05:28 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/15 09:05:28 INFO ResourceUtils: ==============================================================
+26/12/15 09:05:28 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/15 09:05:28 INFO ResourceUtils: ==============================================================
+26/12/15 09:05:28 INFO SparkContext: Submitted application: read_tests7
+26/12/15 09:05:28 INFO SecurityManager: Changing view acls to: jovyan
+26/12/15 09:05:28 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/15 09:05:28 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/15 09:05:28 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/15 09:05:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/15 09:05:28 INFO Utils: Successfully started service 'sparkDriver' on port 44689.
+26/12/15 09:05:28 INFO SparkEnv: Registering MapOutputTracker
+26/12/15 09:05:28 INFO SparkEnv: Registering BlockManagerMaster
+26/12/15 09:05:28 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/15 09:05:28 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/15 09:05:28 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/15 09:05:28 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-13469f93-b0dc-461a-b92c-a4f495973dcf
+26/12/15 09:05:28 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/15 09:05:29 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/15 09:05:29 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/15 09:05:29 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://d1cda63c072c:44689/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797325528421
+26/12/15 09:05:29 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/15 09:05:29 INFO ResourceProfile: Limiting resource is cpu
+26/12/15 09:05:29 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/15 09:05:29 INFO SecurityManager: Changing view acls to: jovyan
+26/12/15 09:05:29 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/15 09:05:29 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/15 09:05:29 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/15 09:05:29 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/15 09:05:29 INFO Executor: Starting executor ID driver on host d1cda63c072c
+26/12/15 09:05:29 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/15 09:05:29 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/15 09:05:29 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/15 09:05:29 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/15 09:05:29 INFO Executor: Fetching spark://d1cda63c072c:44689/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797325528421
+26/12/15 09:05:29 INFO TransportClientFactory: Successfully created connection to d1cda63c072c/172.20.0.2:44689 after 22 ms (0 ms spent in bootstraps)
+26/12/15 09:05:29 INFO Utils: Fetching spark://d1cda63c072c:44689/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-c1d60673-5467-41d1-9db1-19be9079f269/userFiles-30a7899e-36a2-49fb-b873-d44e47f23933/fetchFileTemp9874469587229799040.tmp
+26/12/15 09:05:29 INFO Executor: Adding file:/tmp/spark-c1d60673-5467-41d1-9db1-19be9079f269/userFiles-30a7899e-36a2-49fb-b873-d44e47f23933/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/15 09:05:29 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 32853.
+26/12/15 09:05:29 INFO NettyBlockTransferService: Server created on d1cda63c072c:32853
+26/12/15 09:05:29 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/15 09:05:29 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d1cda63c072c, 32853, None)
+26/12/15 09:05:29 INFO BlockManagerMasterEndpoint: Registering block manager d1cda63c072c:32853 with 2.2 GiB RAM, BlockManagerId(driver, d1cda63c072c, 32853, None)
+26/12/15 09:05:29 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d1cda63c072c, 32853, None)
+26/12/15 09:05:29 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d1cda63c072c, 32853, None)
+26/12/15 09:05:29 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797325529251/events_1_local-1797325529251.zstd
+[OK]   D4 discount semantics by era:
+   fits_line: |discount - pct*price*qty| <= 0.01; fits_unit: |discount - pct*price| <= 0.01
+   era | qty | lines | fits_line | fits_unit | avg_disc_over_line | avg_disc_over_unit | avg_pct
+   1_int64 | 1 | 69065 | 69065 | 69065 | 0.2341 | 0.2341 | 0.234
+   1_int64 | 2-5 | 27171 | 27171 | 0 | 0.2337 | 0.5510 | 0.2337
+   1_int64 | 50+ | 528 | 528 | 0 | 0.2462 | 30.8170 | 0.2462
+   1_int64 | 6-49 | 274 | 274 | 0 | 0.2316 | 4.2317 | 0.2316
+   2_string | 1 | 154081 | 154081 | 154081 | 0.2236 | 0.2236 | 0.2235
+   2_string | 2-5 | 59518 | 59518 | 0 | 0.2237 | 0.5289 | 0.2237
+   2_string | 50+ | 1374 | 1374 | 0 | 0.2245 | 28.4520 | 0.2245
+   2_string | 6-49 | 629 | 629 | 0 | 0.2327 | 3.9582 | 0.2327
+   discount > 0 with null promo_code: 0
+   why does the mean discount per line rise across the boundary (Q4)?
+   era | lines | mean_discount | promo_line_pct | mean_discount_no_100001 | discount_100001 | discount_others
+   1_int64 | 1594772 | 12.71 | 6.08 | 8.49 | 6824120.82 | 13452446.90
+   2_string | 3494707 | 26.63 | 6.22 | 17.32 | 32958148.14 | 60094407.83
+   same, customer 100001 removed, promo-coded lines only:
+   era | lines | mean_discount | mean_line_value
+   1_int64 | 96401 | 139.55 | 565.95
+   2_string | 215844 | 278.42 | 1283.82
+   same again by product category (is it the mix of what was promoted?), then mix-adjusted:
+   era | category | lines | share_pct | mean_discount | mean_line_value | mean_unit_price
+   1_int64 | Appliances | 13,619 | 14.1 | 434.63 | 1654.20 | 1199.34
+   1_int64 | Fashion | 25,539 | 26.5 | 48.81 | 207.84 | 149.09
+   1_int64 | Groceries | 30,567 | 31.7 | 15.40 | 75.31 | 54.31
+   1_int64 | Phones and Accessories | 26,676 | 27.7 | 218.01 | 915.41 | 655.14
+   2_string | Appliances | 62,566 | 29.0 | 694.04 | 3321.37 | 2386.82
+   2_string | Fashion | 52,729 | 24.4 | 49.89 | 243.67 | 175.64
+   2_string | Groceries | 57,680 | 26.7 | 17.60 | 65.58 | 47.63
+   2_string | Phones and Accessories | 42,869 | 19.9 | 303.83 | 1228.59 | 887.11
+   era 2 mean discount at era 1 category shares: 200.92
+   summary: D4=ok 61s

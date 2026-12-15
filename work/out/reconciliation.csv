@@ -1,0 +1,12 @@
+Stage,Rows,Delta,Reason
+orders: raw,5310290,,25 export files
+orders: curated,5089479,-220811,superseded_export
+corrections: raw,1891,,parsed rows
+corrections: deduped,1889,-2,duplicate_correction_key
+corrections: applied,1884,-5,no_matching_order_line
+clickstream old: raw,35338244,,source files
+clickstream old: after outside_window,35338131,-113,outside_window
+clickstream old: after duplicate_event_id,35338131,0,duplicate_event_id
+clickstream new: raw,72585144,,source files
+clickstream new: after outside_window,72584674,-470,outside_window
+clickstream new: after duplicate_event_id,72155179,-429495,duplicate_event_id

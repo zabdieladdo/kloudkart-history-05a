@@ -1,0 +1,25 @@
+A13 reprocess twice, month 2025-11, prefix ''
+PASS curated.events: run 1 4670547:-12066732067812646588610:-5519237834067310462 == run 2 4670547:-12066732067812646588610:-5519237834067310462
+     run 2 snapshot: added-records=4670547, deleted-records=4670547, total-records=4670547, changed-partition-count=1, total-data-files=1
+PASS curated.events: run 2 removed as many rows as it added
+PASS quarantine.events: run 1 0:None:None == run 2 0:None:None
+     run 2 snapshot: added-records=None, deleted-records=None, total-records=0, changed-partition-count=0, total-data-files=0
+PASS quarantine.events: run 2 removed as many rows as it added
+PASS curated.order_lines: run 1 220811:1066564743613969027570:-8883232735657372652 == run 2 220811:1066564743613969027570:-8883232735657372652
+     run 2 snapshot: added-records=220811, deleted-records=220811, total-records=220811, changed-partition-count=1, total-data-files=1
+PASS curated.order_lines: run 2 removed as many rows as it added
+PASS quarantine.orders: run 1 220811:2172402397084855401078:-9060605124792115792 == run 2 220811:2172402397084855401078:-9060605124792115792
+     run 2 snapshot: added-records=220811, deleted-records=220811, total-records=220811, changed-partition-count=1, total-data-files=1
+PASS quarantine.orders: run 2 removed as many rows as it added
+PASS curated.corrections_applied: run 1 0:None:None == run 2 0:None:None
+     run 2 snapshot: added-records=None, deleted-records=None, total-records=0, changed-partition-count=0, total-data-files=0
+PASS curated.corrections_applied: run 2 removed as many rows as it added
+PASS quarantine.corrections: run 1 7:-2208544818358950989:3333950911711639283 == run 2 7:-2208544818358950989:3333950911711639283
+     run 2 snapshot: added-records=7, deleted-records=7, total-records=7, changed-partition-count=1, total-data-files=4
+PASS quarantine.corrections: run 2 removed as many rows as it added
+PASS curated.events: files of other months untouched (0)
+PASS quarantine.events: files of other months untouched (0)
+PASS curated.order_lines: files of other months untouched (0)
+PASS quarantine.orders: files of other months untouched (0)
+PASS curated.corrections_applied: files of other months untouched (0)
+RESULT PASS

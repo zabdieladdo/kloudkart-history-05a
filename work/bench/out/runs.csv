@@ -1,0 +1,31 @@
+case,kind,started_utc,seconds,exit,rows_in,rows_out,rows_quarantined,bytes_read,bytes_written,shuffle_write,disk_spill,cpu_mean_pct,cpu_peak_pct,mem_peak_mib,samples,command,work_s,overhead_s,other_spark,stages
+ingest_reference,cold,2026-12-15T10:18:30Z,17.2,0,3165,3165,0,389244,70470,980,0,203,331,1105,10,jobs/ingest_reference.py,,,,
+ingest_orders,cold,2026-12-15T10:18:53Z,54.6,0,5310290,5310290,0,103839,84051476,230340809,0,319,389,4433,28,jobs/ingest_orders.py,,,,
+ingest_events,cold,2026-12-15T10:19:52Z,442.5,0,107923388,107923388,0,23715793,1874626948,9075042414,7550126433,349,472,5903,219,jobs/ingest_events.py,,,,
+one_month_2025-11,cold,2026-12-15T10:27:36Z,104.2,0,5112169,4891358,220811,74969633,70221250,549731145,0,279,413,4068,53,jobs/reprocess_month.py --month 2025-11,,,,
+one_month_2025-11,warm,2026-12-15T10:29:22Z,96.6,0,5112169,4891358,220811,74973557,70221249,549730186,0,272,401,4143,49,jobs/reprocess_month.py --month 2025-11,,,,
+one_month_2025-11,warm,2026-12-15T10:31:00Z,97.7,0,5112169,4891358,220811,74977477,70221262,549730105,0,270,398,4036,49,jobs/reprocess_month.py --month 2025-11,,,,
+one_month_2025-11,warm,2026-12-15T10:32:38Z,92.9,0,5112169,4891358,220811,74981423,70221262,549730130,0,272,402,4166,47,jobs/reprocess_month.py --month 2025-11,,,,
+ingest_events_by_month,cold,2026-12-15T10:55:55Z,385.8,0,107923388,107923388,0,35079063,1836752616,6057,0,372,506,4350,193,jobs/ingest_events.py,373.3,12.5,False,ingest_events=373.3
+full_rebuild,cold,2026-12-15T11:19:23Z,836.7,0,113236843,112582789,650889,1612779006,3510589934,2967387011,141558922,373,472,6103,418,jobs/rebuild.py,822.2,14.5,False,ingest_reference=7.3; ingest_orders=36.9; ingest_events=318.4; curate=459.6
+full_rebuild,warm,2026-12-15T11:33:21Z,809.7,0,113236843,112582789,650889,1612795450,3510589918,2967338985,141558922,374,470,5987,404,jobs/rebuild.py,794.9,14.8,True,ingest_reference=7.3; ingest_orders=33.8; ingest_events=304.9; curate=448.9
+full_rebuild,warm,2026-12-15T11:46:52Z,807.3,0,113236843,112582789,650889,1612811706,3510589895,2967336602,141558922,372,480,6129,403,jobs/rebuild.py,792.0,15.3,False,ingest_reference=7.5; ingest_orders=35.6; ingest_events=293.5; curate=455.4
+full_rebuild,warm,2026-12-15T12:00:21Z,840.6,0,113236843,112582789,650889,1612829622,3510589774,2967340913,141558922,372,467,6081,420,jobs/rebuild.py,824.7,15.9,False,ingest_reference=7.3; ingest_orders=37.0; ingest_events=326.5; curate=453.9
+ingest_events_final,cold,2026-12-15T12:17:17Z,298.6,0,107923388,107923388,0,35094365,1836752616,6058,0,371,471,3793,149,jobs/ingest_events.py,288.8,9.8,False,ingest_events=288.8
+one_month_2025-11_final,cold,2026-12-15T14:03:48Z,77.2,0,5112169,4891358,220811,77671589,72855527,205260934,0,331,400,4375,39,jobs/reprocess_month.py --month 2025-11,65.1,12.1,False,reprocess_month=65.1
+one_month_2025-11_final,warm,2026-12-15T14:05:06Z,77.9,0,5112169,4891358,220811,77675509,72855538,205261704,0,328,404,4714,40,jobs/reprocess_month.py --month 2025-11,66.0,11.9,False,reprocess_month=66.0
+one_month_2025-11_final,warm,2026-12-15T14:06:27Z,75.8,0,5112169,4891358,220811,77679445,72855534,205261855,0,333,405,4258,38,jobs/reprocess_month.py --month 2025-11,64.1,11.7,False,reprocess_month=64.1
+one_month_2025-11_final,warm,2026-12-15T14:07:43Z,81.3,0,5112169,4891358,220811,77683393,72855541,205261990,0,342,414,3812,41,jobs/reprocess_month.py --month 2025-11,70.0,11.3,False,reprocess_month=70.0
+promo_table,cold,2026-12-15T14:43:34Z,79.9,0,112582789,74,0,46231871,52776,116752611,0,334,404,3626,41,jobs/promo_table.py,67.1,12.8,False,promo_table=67.1
+promo_table,warm,2026-12-15T14:44:55Z,70.3,0,112582789,74,0,46238051,54530,116821601,0,334,396,3835,36,jobs/promo_table.py,58.9,11.4,False,promo_table=58.9
+promo_table,warm,2026-12-15T14:46:08Z,76.1,0,112582789,74,0,46241241,54530,116739959,0,336,407,3927,39,jobs/promo_table.py,64.8,11.3,False,promo_table=64.8
+promo_table,warm,2026-12-15T14:47:26Z,70.4,0,112582789,74,0,46244431,54529,116756301,0,332,394,3940,36,jobs/promo_table.py,59.5,10.9,False,promo_table=59.5
+reconcile,cold,2026-12-15T14:48:44Z,299.2,0,113235569,11,0,31603162,6214,3537581865,1786618750,356,443,5863,150,jobs/reconcile.py,286.6,12.6,False,reconcile=286.6
+hot_window_month,cold,2026-12-15T15:31:26Z,19.8,0,,,,1326195,0,13299442,0,234,364,1673,11,tests/hot_window.py query month,9.6,10.2,False,hot_window_month=9.6
+hot_window_month,warm,2026-12-15T15:31:47Z,20.4,0,,,,1326195,0,13299442,0,224,402,1563,11,tests/hot_window.py query month,9.3,11.1,False,hot_window_month=9.34
+hot_window_month,warm,2026-12-15T15:32:09Z,18.2,0,,,,1326195,0,13299442,0,231,380,1645,10,tests/hot_window.py query month,8.3,9.9,False,hot_window_month=8.33
+hot_window_month,warm,2026-12-15T15:32:29Z,17.7,0,,,,1326195,0,13299442,0,225,366,1539,9,tests/hot_window.py query month,8.5,9.1,False,hot_window_month=8.52
+hot_window_hot,cold,2026-12-15T15:32:55Z,19.8,0,,,,2289576,0,14288880,0,252,388,1853,11,tests/hot_window.py query hot,10.0,9.8,False,hot_window_hot=10.02
+hot_window_hot,warm,2026-12-15T15:33:16Z,20.9,0,,,,2289576,0,14288880,0,260,408,2103,11,tests/hot_window.py query hot,10.9,10.1,False,hot_window_hot=10.87
+hot_window_hot,warm,2026-12-15T15:33:38Z,24.1,0,,,,2289576,0,14288880,0,256,393,1953,13,tests/hot_window.py query hot,11.6,12.5,False,hot_window_hot=11.56
+hot_window_hot,warm,2026-12-15T15:34:04Z,22.1,0,,,,2289576,0,14288880,0,252,388,1758,12,tests/hot_window.py query hot,10.9,11.2,False,hot_window_hot=10.89

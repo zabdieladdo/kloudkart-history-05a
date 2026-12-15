@@ -45,4 +45,4 @@ Read each order export folder and each clickstream layout separately with its ow
 
 ## What this survives
 
-An unseen int64-to-string drift (contract test quarantines, does not guess); an old file read with new names (test asserts non-null price); the same job run under a non-UTC session timezone (test asserts identical output); the mapping test re-run on every load (any order whose mapped `customer_id` differs from the clickstream value is quarantined with a reason).
+An unseen int64-to-string drift (contract test quarantines, does not guess); an old file read with new names (test asserts non-null price); the same job run under a non-UTC session timezone (test asserts identical output); the mapping test re-run on every load (any order whose mapped `customer_id` differs from the clickstream value is quarantined with reason `customer_id_mismatch`).

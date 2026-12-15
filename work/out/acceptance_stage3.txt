@@ -1,0 +1,90 @@
+PASS | raw | lake.raw.events | rows | expected 107,923,388 | observed 107,923,388
+PASS | raw | lake.raw.orders | rows | expected 5,310,290 | observed 5,310,290
+PASS | A1 | lake.curated.events | rows | expected 107,493,310 | observed 107,493,310
+PASS | A1 | lake.curated.events | rows, old layout | expected 35,338,131 | observed 35,338,131
+PASS | A1 | lake.curated.events | rows, new layout | expected 72,155,179 | observed 72,155,179
+PASS | A2 | lake.curated.order_lines | rows | expected 5,089,479 | observed 5,089,479
+PASS | A3 | lake.quarantine.events | outside_window | expected 583 | observed 583
+PASS | A3 | lake.quarantine.events | duplicate_event_id | expected 429,495 | observed 429,495
+PASS | A3 | lake.quarantine.events | unknown_event_type | expected 0 | observed 0
+PASS | A3 | lake.quarantine.orders | superseded_export | expected 220,811 | observed 220,811
+PASS | A3 | lake.quarantine.orders | order_ts_inconsistent | expected 0 | observed 0
+PASS | A3 | lake.quarantine.orders | customer_id_mismatch | expected 0 | observed 0
+PASS | A3 | lake.quarantine.orders | outside_window | expected 0 | observed 0
+PASS | A3 | lake.quarantine.corrections | duplicate_correction_key | expected 2 | observed 2
+PASS | A3 | lake.quarantine.corrections | no_matching_order_line | expected 5 | observed 5
+PASS | A3 | lake.quarantine.events | outside_window old / new | expected (113, 470) | observed (113, 470)
+PASS | A3 | all three quarantine tables | reasons not on the expected list | expected [] | observed []
+PASS | A4 | lake.curated.corrections_applied | corrections applied | expected 1,884 | observed 1,884
+PASS | A4 | lake.curated.order_lines | lines changed by applying corrections again | expected 0 | observed 0
+PASS | A4 | lake.curated.order_lines ANTI lake.curated.corrections_applied | changed discounts without a correction | expected 0 | observed 0
+PASS | A5 | lake.curated.order_lines | distinct orders with clock_corrected | expected 724,621 | observed 724,621
+PASS | A5 | lake.curated.order_lines JOIN lake.curated.events | orders outside 5 to 59 s after the fix | expected 0 | observed 0
+PASS | A5 | lake.curated.order_lines JOIN lake.curated.events | first and last purchase time of corrected orders | expected 2025-03-01 00:01:36 to 2026-04-30 23:58:08 | observed 2025-03-01 00:01:36 to 2026-04-30 23:58:08
+PASS | A5 | lake.curated.order_lines ANTI app orders bought 2025-03-01 00:01:36..2026-04-30 23:58:08 | corrected orders outside that set | expected 0 | observed 0
+PASS | A5 | app orders bought 2025-03-01 00:01:36..2026-04-30 23:58:08 ANTI lake.curated.order_lines | orders of that set not corrected | expected 0 | observed 0
+PASS | A5b | app orders by corrected order_ts 2025-03-01..2026-04-30 ANTI lake.curated.order_lines | orders of that set not corrected | expected 0 | observed 0
+PASS | A5b | lake.curated.order_lines ANTI the same set | corrected orders outside that set | expected 0 | observed 0
+PASS | A6 | lake.curated.order_lines ANTI lake.curated.events | orders without a purchase event | expected 0 | observed 0
+PASS | A6 | lake.curated.events ANTI lake.curated.order_lines | purchase events' orders without an order line | expected 0 | observed 0
+PASS | A9 | lake.curated.order_lines JOIN lake.curated.events | orders whose customer_id equals the event's | expected 2,894,210 | observed 2,894,210
+PASS | A7 | lake.curated.order_lines vs lake.curated.events | largest monthly gap, lines minus purchases, 24 months | expected 3 or less | observed 3
+PASS | REC | lake.raw.events ANTI lake.curated.events on event_id | raw rows whose event is not in curated | expected 583 | observed 583
+PASS | REC | that result ANTI lake.quarantine.events on src_file, src_row | rows lost without a reason | expected 0 | observed 0
+PASS | REC | lake.curated.events ANTI lake.raw.events on event_id | curated events with no raw row | expected 0 | observed 0
+PASS | REC | lake.quarantine.events duplicate_event_id ANTI lake.curated.events | repeats without a surviving copy | expected 0 | observed 0
+PASS | REC | lake.quarantine.events | (src_file, src_row) repeated | expected 0 | observed 0
+PASS | REC | lake.raw.events = lake.curated.events + lake.quarantine.events | rows | expected 107,923,388 | observed 107,923,388
+PASS | REC | lake.raw.orders ANTI lake.curated.order_lines on key + src_file | raw lines not kept | expected 220,811 | observed 220,811
+PASS | REC | that result ANTI lake.quarantine.orders on src_file, src_row | lines lost without a reason | expected 0 | observed 0
+PASS | REC | lake.raw.orders ANTI lake.curated.order_lines on order_id, line_no | keys missing from curated | expected 0 | observed 0
+PASS | REC | lake.curated.order_lines ANTI lake.raw.orders on order_id, line_no | curated lines with no raw line | expected 0 | observed 0
+PASS | REC | lake.raw.corrections ANTI lake.curated.corrections_applied | corrections with no applied row | expected 5 | observed 5
+PASS | REC | that result ANTI lake.quarantine.corrections | corrections lost without a reason | expected 0 | observed 0
+PASS | A8 | lake.curated.events | distinct event_id = rows | expected 107,493,310 | observed 107,493,310
+PASS | A8 | lake.curated.order_lines | distinct (order_id, line_no) = rows | expected 5,089,479 | observed 5,089,479
+PASS | REC | lake.curated.events | rows, old layout = raw minus quarantined | expected 35,338,131 | observed 35,338,131
+PASS | REC | lake.curated.events | rows, new layout = raw minus quarantined | expected 72,155,179 | observed 72,155,179
+INFO | reconciliation | orders: raw | 5,310,290 |  | 25 export files
+INFO | reconciliation | orders: curated | 5,089,479 | -220,811 | superseded_export
+INFO | reconciliation | corrections: raw | 1,891 |  | parsed rows
+INFO | reconciliation | corrections: deduped | 1,889 | -2 | duplicate_correction_key
+INFO | reconciliation | corrections: applied | 1,884 | -5 | no_matching_order_line
+INFO | reconciliation | clickstream old: raw | 35,338,244 |  | source files
+INFO | reconciliation | clickstream old: after outside_window | 35,338,131 | -113 | outside_window
+INFO | reconciliation | clickstream old: after duplicate_event_id | 35,338,131 | 0 | duplicate_event_id
+INFO | reconciliation | clickstream new: raw | 72,585,144 |  | source files
+INFO | reconciliation | clickstream new: after outside_window | 72,584,674 | -470 | outside_window
+INFO | reconciliation | clickstream new: after duplicate_event_id | 72,155,179 | -429,495 | duplicate_event_id
+PASS | A10 | lake.curated.events in lake.curated.promotions windows | views_paid | expected 5,539,653 | observed 5,539,653
+PASS | A10 | lake.curated.events in lake.curated.promotions windows | cart_adds_paid | expected 758,195 | observed 758,195
+PASS | A10 | lake.curated.events in lake.curated.promotions windows | purchases_paid | expected 368,588 | observed 368,588
+PASS | A10 | lake.curated.order_lines in lake.curated.promotions windows | orders_paid | expected 201,860 | observed 201,860
+PASS | A10 | lake.curated.order_lines in lake.curated.promotions windows | revenue_ghs_provisional | expected 462,415,401.78 | observed 462,415,401.78
+PASS | A10 | lake.curated.events, lake.curated.order_lines vs d3_report_impact.csv | promotions that differ, of 74 | expected 0 | observed 0
+PASS | A11 | lake.curated.events | cart_add: mean per day after / before the migration, 7 promotion-free weekdays each side | expected 0.8 to 1.25 [Assumption] | observed 0.994
+PASS | A11 | lake.curated.events | page_view: mean per day after / before the migration, 7 promotion-free weekdays each side | expected 0.8 to 1.25 [Assumption] | observed 0.997
+PASS | A11 | lake.curated.events | purchase: mean per day after / before the migration, 7 promotion-free weekdays each side | expected 0.8 to 1.25 [Assumption] | observed 1.005
+PASS | A11 | lake.curated.events | search: mean per day after / before the migration, 7 promotion-free weekdays each side | expected 0.8 to 1.25 [Assumption] | observed 1.000
+PASS | A11 | lake.curated.events | wishlist: mean per day after / before the migration, 7 promotion-free weekdays each side | expected 0.8 to 1.25 [Assumption] | observed 0.984
+PASS | BULK | lake.curated.bulk_customers | stored list | expected [(100001, 29668)] | observed [(100001, 29668)]
+PASS | BULK | find_bulk(lake.curated.order_lines) | recomputed from the finished table = stored | expected [(100001, 29668)] | observed [(100001, 29668)]
+PASS | FLAG | lake.curated.order_lines | is_gift_line | expected 10,773 | observed 10,773
+INFO | lake.curated.order_lines flags: is_gift_line=10,773, is_bulk_customer=35,637, before_launch=403, suspect_unrecorded_discount=55,371, clock_unverified=0, ghs=20,620,030.26
+INFO | rows lake.raw.orders = 5,310,290
+INFO | rows lake.raw.events = 107,923,388
+INFO | rows lake.raw.corrections = 1,891
+INFO | rows lake.raw.promotions = 74
+INFO | rows lake.raw.products = 1,200
+INFO | rows lake.curated.order_lines = 5,089,479
+INFO | rows lake.curated.events = 107,493,310
+INFO | rows lake.curated.bulk_customers = 1
+INFO | rows lake.curated.corrections_applied = 1,884
+INFO | rows lake.curated.promotions = 74
+INFO | rows lake.curated.products = 1,200
+INFO | rows lake.quarantine.orders = 220,811
+INFO | rows lake.quarantine.events = 430,078
+INFO | rows lake.quarantine.corrections = 7
+INFO | rows lake.quarantine.reference_lines = 0
+INFO | rows lake.ops.run_ledger = 36
+RESULT PASS: 61 passed, 0 failed

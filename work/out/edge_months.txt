@@ -1,0 +1,16 @@
+   lake.curated.order_lines orders in a later month than their purchase event in lake.curated.events: 15
+   2024-11 | whatsapp | corrected=False | KK-1088404 | lines 1 | event 2024-10-31 23:59:16 | order 2024-11-01 00:00:09
+   2025-01 | whatsapp | corrected=False | KK-1313922 | lines 2 | event 2024-12-31 23:59:31 | order 2025-01-01 00:00:04
+   2025-01 | web | corrected=False | KK-1314898 | lines 1 | event 2024-12-31 23:59:11 | order 2025-01-01 00:00:06
+   2025-02 | web | corrected=False | KK-1404739 | lines 1 | event 2025-01-31 23:59:06 | order 2025-02-01 00:00:05
+   2025-02 | app | corrected=False | KK-1402984 | lines 3 | event 2025-01-31 23:59:50 | order 2025-02-01 00:00:47
+   2025-08 | app | corrected=True | KK-2015264 | lines 3 | event 2025-07-31 23:59:49 | order 2025-08-01 00:00:21
+   2025-08 | app | corrected=True | KK-2013165 | lines 1 | event 2025-07-31 23:59:52 | order 2025-08-01 00:00:51
+   2025-09 | app | corrected=True | KK-2130001 | lines 2 | event 2025-08-31 23:59:34 | order 2025-09-01 00:00:27
+   2025-10 | app | corrected=True | KK-2243597 | lines 2 | event 2025-09-30 23:59:15 | order 2025-10-01 00:00:05
+   2025-10 | web | corrected=False | KK-2243874 | lines 1 | event 2025-09-30 23:59:30 | order 2025-10-01 00:00:18
+   2025-11 | whatsapp | corrected=False | KK-2362423 | lines 2 | event 2025-10-31 23:59:27 | order 2025-11-01 00:00:26
+   2026-02 | web | corrected=False | KK-2792116 | lines 3 | event 2026-01-31 23:59:33 | order 2026-02-01 00:00:13
+   2026-03 | web | corrected=False | KK-2910346 | lines 2 | event 2026-02-28 23:59:47 | order 2026-03-01 00:00:02
+   2026-05 | app | corrected=False | KK-3180031 | lines 1 | event 2026-04-30 23:59:38 | order 2026-05-01 00:00:19
+   2026-05 | web | corrected=False | KK-3178009 | lines 2 | event 2026-04-30 23:59:25 | order 2026-05-01 00:00:24
