@@ -1,8 +1,7 @@
 """A13: reprocess a month twice and prove nothing changed. Optionally compare with the state before the first run (a full rebuild).
 
-  spark-submit --py-files is not needed: the jobs folder is added below.
   spark-submit /home/jovyan/work/tests/reprocess_twice.py --month 2025-11 [--against-existing]
-Writes work/out/reprocess_proof[_prefix].txt.
+Writes work/out/reprocess_proof_<month>[_prefix].txt.
 """
 import argparse
 import os
@@ -57,17 +56,17 @@ def main():
     reprocess(a.month)
     two, files2 = state(spark, lo, hi), other_files(spark, lo)
     for t in two:
-        check(f"{t}: run 1 {one[t]} == run 2 {two[t]}", one[t] == two[t])
+        check(f"{C.table(t)}: run 1 {one[t]} == run 2 {two[t]}", one[t] == two[t])
         _, s = C.snapshot(spark, t)
         lines.append(f"     run 2 snapshot: " + ", ".join(f"{k}={s.get(k)}" for k in SUMMARY))
-        check(f"{t}: run 2 removed as many rows as it added", s.get("added-records", "0") == s.get("deleted-records", "0"))
+        check(f"{C.table(t)}: run 2 removed as many rows as it added", s.get("added-records", "0") == s.get("deleted-records", "0"))
         if before:
-            check(f"{t}: month run equals the same month from the earlier build", before[t] == one[t])
+            check(f"{C.table(t)}: month run equals the same month from the earlier build", before[t] == one[t])
     for t in files2:
-        check(f"{t}: files of other months untouched ({len(files2[t])})", files1[t] == files2[t] and (files0 is None or files0[t] == files2[t]))
+        check(f"{C.table(t)}: files of other months untouched ({len(files2[t])})", files1[t] == files2[t] and (files0 is None or files0[t] == files2[t]))
     lines.append("RESULT " + ("PASS" if ok else "FAIL"))
     os.makedirs(C.OUT, exist_ok=True)
-    with open(f"{C.OUT}/reprocess_proof{'_' + C.PREFIX.strip('_') if C.PREFIX else ''}.txt", "w") as f:
+    with open(f"{C.OUT}/reprocess_proof_{a.month}{'_' + C.PREFIX.strip('_') if C.PREFIX else ''}.txt", "w") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
     spark.stop()
