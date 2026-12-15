@@ -28,24 +28,34 @@ def _arrow_name(t):
 
 
 def file_problem(path, contract):
+    """(what is wrong or '', row count), from one footer read."""
     want = dict(C.SOURCE[contract])
-    got = {f.name: _arrow_name(f.type) for f in pq.read_schema(path)}
+    meta = pq.read_metadata(path)
+    got = {f.name: _arrow_name(f.type) for f in meta.schema.to_arrow_schema()}
     bits = [f"missing {c}" for c in want if c not in got] + [f"unexpected {c}" for c in got if c not in want]
     bits += [f"{c}: expected {want[c]}, found {got[c]}" for c in want if c in got and got[c] != want[c]]
-    return "; ".join(bits)
+    return "; ".join(bits), meta.num_rows
 
 
 def check_files(spark, files, contract, run_id):
-    """`files` = list of paths. Returns the number checked or raises SchemaDrift after recording the bad files."""
+    """`files` = list of paths. Returns the rows they hold, or raises SchemaDrift after recording the bad files."""
     with ThreadPoolExecutor(8) as ex:
-        bad = [(f, p) for f, p in zip(files, ex.map(lambda f: file_problem(f, contract), files)) if p]
+        seen = list(zip(files, ex.map(lambda f: file_problem(f, contract), files)))
+    bad = [(f, p) for f, (p, _) in seen if p]
     if bad:
         C.ensure_table(spark, "quarantine.source_files")
         rows = [(os.path.relpath(f, C.DATA), contract, p, "schema_drift", run_id) for f, p in bad]
         (spark.createDataFrame(rows, "src_file string, contract string, detail string, reason string, run_id string")
          .withColumn("quarantined_at", F.current_timestamp()).writeTo(C.table("quarantine.source_files")).append())
         raise SchemaDrift(f"{len(bad)} file(s) break contract {contract}; first: {rows[0][0]}: {bad[0][1]}")
-    return len(files)
+    return sum(n for _, (_, n) in seen)
+
+
+def check_prices(df):
+    """Every event except a search has a price. Catches a file read under the wrong layout's names, which gives nulls and no error."""
+    n = df.where("event_type <> 'search' AND price_ghs IS NULL AND price_pesewas IS NULL").count()
+    if n:
+        raise SchemaDrift(f"{n:,} non-search events have no price: a file was probably read with the wrong layout")
 
 
 def check_frame(df, name):

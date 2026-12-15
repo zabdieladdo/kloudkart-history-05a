@@ -26,11 +26,15 @@ NORMAL_MIN_S, NORMAL_MAX_S = 5, 59                 # normal order_ts minus purch
 LATE_DAYS = 7                                      # latest observed ingest lag (X4)
 EDGE_DAYS = 1                                      # margin read either side of a month for the clock step
 GIFT_CODE = "FREEGIFT"                             # D-11
-BULK_LINE_QTY = 50                                 # a bulk line has at least this many units (D-13)
-BULK_MIN_LINES = 100                               # ASSUMPTION, owner to confirm: bulk lines that make a bulk customer
+# Bulk buyer, ADR-005 decision 4: a customer is bulk when at least BULK_MIN_LINES of its curated order lines have BULK_LINE_QTY or more
+# units. These two are the only place the rule is set. Only a full rebuild applies it (curated.bulk_customers); a month run reads the result.
+BULK_LINE_QTY = 50
+BULK_MIN_LINES = 100
 PRICE_TOL_GHS = 0.02                               # event price vs promised price, same tolerance as X6 (D-14)
 PESEWAS_PER_CEDI = 100
 BROADCAST_MAX_ROWS = 2_000_000                     # only broadcast a duplicate list below this size
+INGEST_TASK_BYTES = 64 * 1024 * 1024               # raw events: most input one task reads
+INGEST_OPEN_COST_BYTES = 256 * 1024                # raw events: files average about 160 KB, so the 4 MB default would make far too many tasks
 EVENT_TYPE_MAP = {"page_view": "page_view", "view": "page_view", "cart_add": "cart_add", "add_to_cart": "cart_add",
                   "purchase": "purchase", "search": "search", "wishlist": "wishlist"}   # D-10, the one mapping table
 
@@ -100,6 +104,7 @@ TABLES = {   # name: (contract, partition clause, local sort clause)
         event_id string!; session_id string; customer_id bigint; product_id int; event_type string!; event_ts timestamp!
         price_ghs decimal(12,2); is_gift_event boolean!; device string; city string; referrer string; order_id string
         app_version string; layout string!; ingest_date date"""), "months(event_ts)", "event_ts, event_id"),
+    "curated.bulk_customers": (_c("customer_id bigint!; bulk_lines bigint!; min_qty int!; min_lines int!"), None, None),
     "curated.corrections_applied": (_c("""
         order_id string!; line_no int!; order_ts timestamp!; discount_ghs_original decimal(12,2)!; correct_discount_ghs decimal(12,2)!
         reason string; raised_on date"""), "months(order_ts)", "order_id, line_no"),
@@ -182,7 +187,9 @@ def map_customer_id(raw):
 
 
 def rel_path(root_marker):
-    return F.element_at(F.split(F.col("_metadata.file_path"), f"/{root_marker}/"), -1)
+    """Path below the source folder. Cut by position: a regex split here cost about 3 of every 17 s of the event ingest."""
+    m = f"/{root_marker}/"
+    return F.expr(f"substring(_metadata.file_path, locate('{m}', _metadata.file_path) + {len(m)})")
 
 
 def content_hash(df: DataFrame, exclude=("run_id", "quarantined_at")):
@@ -200,11 +207,17 @@ def snapshot(spark, name):
     return (None, {}) if r is None else (r[0], r[1])
 
 
-def write(spark, df, name, run_id, where=None):
-    """Check the contract, then replace `where` (default: everything) in ONE commit. Returns (snapshot_id, rows added)."""
+def write(spark, df, name, run_id, where=None, as_is=False):
+    """Check the contract, then replace `where` (default: everything) in ONE commit. Returns (snapshot_id, rows added).
+
+    as_is=True writes the rows where they already are: no shuffle by partition and no sort. Only for input whose tasks each hold
+    one or very few table partitions, because every task then keeps one file open per partition it meets."""
     from schema_contract import check_frame
     ensure_table(spark, name)
-    check_frame(df, name).writeTo(table(name)).option("snapshot-property.kk-run-id", run_id).overwrite(F.lit(True) if where is None else where)
+    w = check_frame(df, name).writeTo(table(name)).option("snapshot-property.kk-run-id", run_id)
+    if as_is:
+        w = w.option("use-table-distribution-and-ordering", "false").option("fanout-enabled", "true")
+    w.overwrite(F.lit(True) if where is None else where)
     sid, s = snapshot(spark, name)
     added = int(s.get("added-records", 0))
     print(f"   wrote {table(name)}: {added:,} rows, snapshot {sid}", flush=True)

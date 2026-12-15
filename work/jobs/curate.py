@@ -61,7 +61,9 @@ def curate_events(run, lo=None, hi=None):
     where = None if lo is None else C.between("event_ts", lo, hi)
     n_in = raw.count()
     run.rows_in += n_in
-    a = C.write(spark, out, "curated.events", run.run_id, where)
+    # raw.events files hold one folder month each, and a broadcast anti join leaves rows where they are, so a task meets one to three event
+    # months. Sorting inside the task is enough; a shuffle by month moved 7.3 GB, spilled 5.4 GB and peaked at 5.95 of 6 GiB.
+    a = C.write(spark, out.sortWithinPartitions("event_ts", "event_id") if small else out, "curated.events", run.run_id, where, as_is=small)
     q = bad.unionByName(losers).drop("canonical")
     b = C.write(spark, quarantine_cols(q, run.run_id), "quarantine.events", run.run_id, where)
     run.wrote("curated.events", a)
@@ -85,11 +87,22 @@ def purchases(spark, lo=None, hi=None):
                      F.coalesce(F.col("price_ghs").cast("decimal(12,2)"), (F.col("price_pesewas") / F.lit(C.PESEWAS_PER_CEDI)).cast("decimal(12,2)")).alias("event_price"))
 
 
-def bulk_customers(spark):
-    """Always from the whole raw order history, so a month run and a full rebuild set the same flag."""
-    return (spark.table(C.table("raw.orders")).where(F.col("quantity") >= C.BULK_LINE_QTY)
-            .select(C.map_customer_id("customer_id_raw").alias("customer_id"), *KEY).distinct()
-            .groupBy("customer_id").count().where(F.col("count") >= C.BULK_MIN_LINES).select("customer_id", F.lit(True).alias("bulk")))
+def find_bulk(lines, min_qty=C.BULK_LINE_QTY, min_lines=C.BULK_MIN_LINES):
+    """The bulk rule of ADR-005, applied to curated order lines of the WHOLE history."""
+    return (lines.where(F.col("quantity") >= min_qty).groupBy("customer_id").agg(F.count("*").alias("bulk_lines"))
+            .where(F.col("bulk_lines") >= min_lines).withColumn("min_qty", F.lit(min_qty)).withColumn("min_lines", F.lit(min_lines)))
+
+
+def stored_bulk(spark):
+    """What the last full rebuild stored. A month run only reads it, and stops if it is missing or was built with other constants."""
+    name = C.table("curated.bulk_customers")
+    if not spark.catalog.tableExists(name):
+        raise RuntimeError(f"{name} does not exist: run rebuild.py (or curate.py) once before reprocessing a month")
+    df = spark.table(name)
+    stale = df.where((F.col("min_qty") != C.BULK_LINE_QTY) | (F.col("min_lines") != C.BULK_MIN_LINES)).count()
+    if stale:
+        raise RuntimeError(f"{name} was built with other bulk constants: run a full rebuild")
+    return df.select("customer_id", F.lit(True).alias("bulk"))
 
 
 def classify_orders(spark, buys, lo=None, hi=None):
@@ -158,12 +171,15 @@ def curate_orders(run, lo=None, hi=None):
     if too_big:
         raise AssertionError(f"{too_big} corrected discounts exceed their line value")
 
+    if lo is None:                              # full rebuild: `kept` is exactly the set of rows about to become curated.order_lines
+        run.wrote("curated.bulk_customers", C.write(spark, find_bulk(kept), "curated.bulk_customers", run.run_id), "copy")
+
     promised = F.round(F.col("unit_price_ghs") * (1 - F.col("pct") / F.lit(100)), 4)
     no_discount = F.col("promo_code").isNull() & (F.col("discount_ghs") == 0) & (F.col("unit_price_ghs") > 0)
     fits = F.abs(F.col("event_price") - promised) < C.PRICE_TOL_GHS
     out = (fixed
            .join(unrecorded_discounts(spark, buys), ["order_id", "product_id"], "left")
-           .join(F.broadcast(bulk_customers(spark)), "customer_id", "left")
+           .join(F.broadcast(stored_bulk(spark)), "customer_id", "left")
            .join(F.broadcast(spark.table(C.table("curated.products")).select("product_id", F.col("launched_on").cast("timestamp_ntz").alias("launch"))), "product_id", "left")
            .withColumn("order_ts_raw", F.col("order_ts")).withColumn("order_ts", F.col("assigned_ts"))
            .withColumn("revenue_ghs", (gross - F.col("discount_ghs")).cast("decimal(18,2)"))
@@ -191,7 +207,12 @@ def curate_orders(run, lo=None, hi=None):
         raise AssertionError(f"order lines in {n_in:,} != curated {a[1]:,} + quarantined {b[1]:,}")
 
 
-if __name__ == "__main__":
+def main():
     with job("curate", "full") as r:
         curate_events(r)
         curate_orders(r)
+    return r
+
+
+if __name__ == "__main__":
+    main()
