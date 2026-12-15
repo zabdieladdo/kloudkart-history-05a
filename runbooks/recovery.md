@@ -8,7 +8,21 @@
 
 ## Quick reference — both drills
 
-Run from the repository root. Commands containing placeholders or marked pending must be adapted before execution. Do not start Spark SQL alongside another Spark application.
+Run from the repository root. Commands containing placeholders or marked pending must be adapted before execution.
+
+Do not start Spark SQL alongside another Spark application.
+
+Timestamp every stage (private, git-ignored):
+
+```bash
+mkdir -p evidence/incidents
+mark() { echo "$(date -u +%FT%TZ) $*" | tee -a evidence/incidents/drill_log.txt; }
+mark "detected: <what you saw>"
+mark "recovery started"
+mark "verified clean"
+```
+
+`mark` exists only in the terminal where its definition line was run. In every new terminal, run the `mark() { … }` line again before using it.
 
 ### Drill 05A-1 — Interrupted write
 
@@ -29,7 +43,7 @@ SELECT COUNT(*) FROM lake.kk.curated_orders;
 CALL lake.system.remove_orphan_files(table => 'lake.kk.curated_orders', dry_run => true);
 ```
 
-Repeat for all affected tables. Record reader visibility, reconcile against the last verified run (or fallback evidence), and follow Section 4 for rollback only if necessary. Exit SQL before reprocessing. Monthly job and publication controls are **[To be built]**. Never delete files by hand.
+Repeat for all affected tables. Record reader visibility, reconcile against the last verified run (or fallback evidence), and follow Section 4 for rollback only if necessary. Orphan cleanup: Section 4, Step 8 (`work/tools/orphan_cleanup.py`). Exit SQL before reprocessing. Monthly job and publication controls are **[To be built]**. Never delete files by hand.
 
 ### Drill 05A-2 — Unexpected schema
 
@@ -39,11 +53,12 @@ docker compose top spark
 docker compose exec -T spark python -c 'import pyarrow; print(pyarrow.__version__)'
 ```
 
-In the environment containing the source, set SOURCE_FILE to the actual affected file, then run:
+Set SOURCE_FILE in this terminal to the affected file's container path (under /home/jovyan/data/), then run:
 
 ```bash
-sha256sum "$SOURCE_FILE"
-python -c 'import sys, pyarrow.parquet as pq; print(pq.read_schema(sys.argv[1]))' "$SOURCE_FILE"
+: "${SOURCE_FILE:?set SOURCE_FILE to the container path under /home/jovyan/data/}"
+docker compose exec spark sha256sum "$SOURCE_FILE"
+docker compose exec spark python -c 'import sys, pyarrow.parquet as pq; print(pq.read_schema(sys.argv[1]))' "$SOURCE_FILE"
 ```
 
 Compare against the tracked contract, preserve the raw file, quarantine and block affected publication. Approve the mapping, test old and new formats, reprocess and reconcile using Section 5. Contract, quarantine and reprocessing jobs are **[To be built]**. If unavailable, record the failure and keep publication blocked.
@@ -694,7 +709,20 @@ The default retention is three days. Iceberg 1.11.0 rejects SQL intervals below 
 
 #### Approved removal and exceptional immediate recovery
 
-**[To be built]** Tracked utility: `runbooks/tools/orphan_cleanup.py`. It must accept table, UTC cutoff, mode (`discover` or `remove`), approved-candidates file and expected current snapshot ID. No executable production command is available yet. Until the utility is implemented, reviewed and tested, defer deletion; record the maintenance obligation. The scratch rehearsal used a practice-specific Action API callback, not a reusable production utility.
+Tracked utility: `work/tools/orphan_cleanup.py` (container path `/home/jovyan/work/tools/orphan_cleanup.py`). Its test script `work/tools/test_orphan_cleanup.sh` passed 13 of 13 checks on a scratch table on 14 December 2026 (copied files standing in for orphans, not a killed write): discovery deletes nothing; removal refuses an unapproved manifest, a wrong snapshot, a future cutoff, a manifest that differs from rediscovery, and a path outside the table location; refusals delete nothing; approved removal deletes only the approved files and leaves the snapshot and visible rows unchanged.
+
+Discover (non-deleting). The cutoff is the UTC time just after the failed writer stopped:
+
+```bash
+docker compose exec -T spark spark-submit /home/jovyan/work/tools/orphan_cleanup.py \
+  --mode discover --table lake.<ns>.<table> \
+  --cutoff-utc <YYYY-MM-DDTHH:MM:SSZ> --expected-snapshot <current snapshot id> \
+  --manifest /home/jovyan/work/incidents/<name>.json
+```
+
+Review the manifest on the host at `work/incidents/<name>.json`. Confirm every path belongs to the failed run, then set `approved_by` to your name. Remove with the same arguments and `--mode remove`.
+
+Exit codes: 0 success, 2 refused, 1 error. After exit 2 or 1, read the message and do not rerun blindly. Manifests live in `work/incidents/` (git-ignored); logs live in `evidence/incidents/`.
 
 Procedure for the reviewed utility:
 
@@ -713,9 +741,9 @@ Do not expire snapshots needed for recovery or Finance audits.
 
 On 14 December 2026, a deliberately interrupted scratch-table append left four unreferenced Parquet files (362,432,167 bytes). SQL default discovery returned no eligible files; a short-cutoff SQL dry run was rejected. Action API discovery independently identified all four without deleting them. Controlled allowlisted removal reclaimed all four; physical files fell from five to one, visible rows remained one, and snapshot `6971722433511694755` was unchanged. No rollback was needed.
 
-Rehearsal postmortem: `postmortems/2026-12-14-interrupted-write-rehearsal.md` **[To be saved in repository]**. This is not one of the two required production-pipeline drill postmortems.
+Rehearsal postmortem: `postmortems/2026-12-14-interrupted-write-rehearsal.md`. This is not one of the two required production-pipeline drill postmortems.
 
-**Result:** Scratch rehearsal PASS. Generic utility, production retention policy and production recovery validation remain pending.
+**Result:** Scratch rehearsal PASS; cleanup utility passed 13 of 13 scratch checks. Production retention policy and production recovery validation remain pending.
 
 ### Step 9 — Expected recovery time
 
@@ -989,7 +1017,7 @@ Never:
 
 - Edit, move or delete original raw exports.
 - Run `docker compose down -v` during recovery.
-- Use `rm`, file browsers or ad hoc filesystem deletion on Iceberg warehouse files. Only the reviewed Iceberg cleanup utility may remove explicitly approved orphan candidates; until it is built and validated, defer removal.
+- Use `rm`, file browsers or ad hoc filesystem deletion on Iceberg warehouse files. Only `work/tools/orphan_cleanup.py` may remove orphan candidates, and only those in an approved manifest.
 - Drop or purge production tables to resolve an incident.
 - Blindly rerun an append operation.
 - Perform monthly replacement using separate DELETE and INSERT commits.
@@ -1051,6 +1079,7 @@ Update this runbook using the lessons from the drill.
 - [x] PyArrow 24.0.0 available in Spark container.
 - [x] SQL orphan cleanup rejects intervals below 24 hours.
 - [x] Immediate orphan discovery and cleanup via Action API on a scratch table; four files removed, baseline preserved.
+- [x] Guarded cleanup utility refuses five unsafe cases and removes only approved files (13/13 scratch checks).
 
 ### Outstanding pipeline dependencies
 
@@ -1066,8 +1095,8 @@ Update this runbook using the lessons from the drill.
 - [ ] Implement last-verified publication mechanism.
 - [ ] Verify production snapshot rollback and restoration.
 - [ ] Verify production orphan-file retention and cleanup policy.
-- [ ] Build, track, review and test parameterised orphan cleanup utility.
-- [ ] Save rehearsal postmortem under repository-root `postmortems/`.
+- [x] Build, track, review and test parameterised orphan cleanup utility (13/13 scratch checks).
+- [x] Save rehearsal postmortem under repository-root `postmortems/`.
 - [ ] Test schema normalization and reader-visibility checks on the completed pipeline.
 - [ ] Complete both required pipeline drills and their separate postmortems.
 - [ ] Verify fully qualified identifiers across all required procedures.
@@ -1087,3 +1116,4 @@ All estimated recovery times must be replaced or supplemented with actual drill 
 | 1.2 | 2026-12-14 | Fully qualified procedure identifiers, rollback undo, snapshot ancestry checks, history interpretation, orphan-file retention clarification and measured practice-table recovery evidence |
 | 1.3 | 2026-12-14 | Intermediate draft: immediate cleanup proposal and scratch rehearsal safeguards; SQL short-cutoff assumption subsequently disproved |
 | 1.4 | 2026-12-14 | Corrected retention policy, scratch Action API evidence, pending tracked utility, root rehearsal postmortem path, quick reference, ledger fallback, reader visibility and schema policy |
+| 1.5 | 2026-12-14 | Tracked, tested orphan cleanup utility (work/tools); manifest approval step; tool and manifest paths |
