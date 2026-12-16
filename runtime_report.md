@@ -2,7 +2,7 @@
 
 Lab 05A only. Facts are marked [Observed], [Inference], [Brief fact] or [Open question]. Table figures are [Observed] unless marked, from `work/bench/out/stage6/summary.md` and `work/bench/out/runs.csv`.
 
-## 1. Setup and what is measured
+## 1. Setup and method: what is measured
 
 - **Spark:** 4.1.2 in the supplied compose file; the module and brief specify 4.1.3. The difference is recorded rather than hidden [Observed]. The measurements apply to the supplied 4.1.2 environment. Performance and behavioural equivalence with 4.1.3 have not been tested.
 - **Iceberg:** 1.11.0, Hadoop catalog `lake`. The Iceberg 1.11.0 release notes list support for Spark 4.1.
@@ -10,6 +10,7 @@ Lab 05A only. Facts are marked [Observed], [Inference], [Brief fact] or [Open qu
 - **Targets:** Full rebuild under 20 minutes; one-month reprocess under three minutes [Brief fact]. Report runtime target is not specified [Open question].
 - **Definition of full rebuild:** Raw data to curated and quarantine tables, followed by promotion-table refresh. This definition was fixed on 15 December 2026, before any Stage 6 figure existed. `reconcile.py` is a separate verification run and is reported separately; Section 2 also gives the sum of both.
 - **Cold and warm:** Each run is a new Spark process (`measure.py`, unchanged for Stage 6). For a cold run, the raw and lake files are first evicted from the operating-system page cache (`drop_cache.py` calls `posix_fadvise` with `POSIX_FADV_DONTNEED` on each file; this is a request to the operating system and the script does not confirm that the files left the cache). Warm runs follow straight after. The full rebuild and the one-month run each have one cold run and three warm runs, and the median of the three warm runs is reported. The container is not restarted, so only the operating-system file cache can carry over between runs. Reconcile, the promo check and the reprocess-twice proof in Stage 6 were single runs. The ingest runs were cold only.
+- **What was timed:** the wall-clock seconds recorded by `measure.py` for one run, which is one new Spark process (`summary.md` lists start, end and seconds for every run). How to reproduce: follow the run order in `docs/final_rebuild_order.md`, one cold run then three warm runs, and compare with `work/bench/out/stage6/summary.md`.
 - **Data size:** 107,923,388 clickstream rows, 5,310,290 order lines and 1,891 raw corrections, totalling 113,235,569 raw rows, plus 74 promotions and 1,200 products; 9,257 raw files, 2,156,991,958 bytes [Observed].
 - **Row counts in the run records:** The ledger and `summary.md` show rows in 113,236,843, rows out 112,582,789 and quarantined 650,889 for the full rebuild. They reconcile with the raw and curated counts: rows in = 113,235,569 raw rows + 1,274 reference rows (74 promotions, 1,200 products); rows out = curated events and order lines only (107,493,310 + 5,089,479); quarantined excludes the 7 corrections removed (2 repeat corrections, 5 with no order line). The 1,884 corrections applied bring the curated total to 112,584,673. The match is exact [Inference from the arithmetic].
 
@@ -66,7 +67,7 @@ The `other_spark` flag in `measure.py` counts how often the text `org.apache.spa
 
 **One month, 3 minutes (180 s), including the promo refresh.** Met in every run. The warm median is 137.3 s (2.3 min), 42.7 s under the target. The slowest run is warm 1 at 147.1 s, 32.9 s under the target.
 
-### Comparison with the 15 December rebuild
+### Before / after: the 15 December rebuild against Stage 6
 
 The Stage 6 full rebuild is slower than the 15 December rebuild, which did not include the promo refresh. Median run against median run, wall seconds and Spark task CPU seconds (task CPU seconds are summed from the saved Spark event logs; driver, garbage-collection and compiler threads are not included):
 
@@ -126,7 +127,7 @@ The narrow Spark memory margin remains an operational risk. A successful run dem
 
 No resource limit was raised. Spark remains at 4 CPU / 6 GB, and the laptop benchmark remains at 2 CPU / 2 GB with no swap. Any future increase must be recorded as a separate architectural decision and must not be silently introduced into the benchmark comparison.
 
-## 5. Single-run labels and what is not claimed
+## 5. Caveats: single-run labels and what is not claimed
 
 - Single runs include the Stage 6 cold runs of each group, the Stage 6 reconcile, promo check and reprocess-twice proof, the Stage 4 baseline kills, the full-history raw-script kill after 22.7 seconds, the 2 CPU / 2 GB global deduplication runs at 1x and 3x, the ingest comparison and the export run.
 - The ingest cases were cold only. Stage 6 has no warm median for reconcile.
