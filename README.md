@@ -119,6 +119,7 @@ Stop the stack with `docker compose down`. `docker compose down -v` also deletes
 
 - **Timings:** 16 December 2026, the supplied container (Spark 4.1.2, Iceberg 1.11.0, 4 CPU / 6 GB). The Stage 6 runs started from commit `d378edd`, and the job code did not change during them. Afterwards the Python files were reformatted with `ruff format` (ruff 0.17.7) and unused imports and comments were removed from tests, probes and diagnosis scripts. The files in `work/jobs` changed in layout and comments only, and their syntax trees were checked identical. The timings were not repeated.
 - **Code under test:** commit `55f77d6` on `main`, the last commit that changed code. Later commits change documents only.
+- **Clean clone:** 16 December 2026, commit `67e2b55` cloned into a new folder: all 363 tracked files present, every file named in this README exists, `docker compose config` validates, every Python file compiles, and the repository scan reports no secret. The full data generation and rebuild were not repeated from the clone; the Stage 6 runs used the same job code in the working copy.
 - **Laptop report:** tested under the laptop's limits (2 CPU / 2 GB), not on Adwoa's own machine.
 
 ## Submission checks
