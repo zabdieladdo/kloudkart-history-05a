@@ -12,9 +12,9 @@ import time
 from functools import reduce
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-import inputs as I  # noqa: E402
-from pyspark.sql import Window, functions as F  # noqa: E402
+import common as C
+import inputs as I
+from pyspark.sql import Window, functions as F
 
 HOUR_US = 3600 * 1_000_000
 NONE = "?"  # category of an event whose product is not in the product list

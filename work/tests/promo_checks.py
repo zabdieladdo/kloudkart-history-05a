@@ -9,9 +9,9 @@ import sys
 from decimal import Decimal as D
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-import promo_table as P  # noqa: E402
-from pyspark.sql import functions as F  # noqa: E402
+import common as C
+import promo_table as P
+from pyspark.sql import functions as F
 
 FULL = C.PREFIX == ""
 spark = C.get_spark("promo_checks")

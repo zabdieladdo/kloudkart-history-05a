@@ -10,8 +10,8 @@ import sys
 from pyspark.sql import functions as F
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-from curate import KEY, apply_corrections, corrections, find_bulk  # noqa: E402
+import common as C
+from curate import KEY, apply_corrections, corrections, find_bulk
 
 spark = C.get_spark("acceptance_full")
 T = {

@@ -1,6 +1,4 @@
-import os
 from pyspark.sql import SparkSession
-from pyspark.sql import types as T
 
 BASE = "/home/jovyan/data/history"
 spark = SparkSession.builder.appName("read_tests").getOrCreate()

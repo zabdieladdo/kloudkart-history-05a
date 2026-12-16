@@ -19,7 +19,7 @@ import os
 import sys
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-from pyspark.sql import SparkSession  # noqa: E402
+from pyspark.sql import SparkSession
 
 DATA = os.environ.get("DATA", "/home/jovyan/data/history")
 NS = os.environ.get("KK_NS_PREFIX", "")

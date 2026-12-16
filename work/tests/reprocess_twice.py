@@ -9,9 +9,9 @@ import os
 import sys
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-from promo_table import promo_is_current  # noqa: E402
-from reprocess_month import reprocess  # noqa: E402
+import common as C
+from promo_table import promo_is_current
+from reprocess_month import reprocess
 
 MONTHLY = {
     "curated.events": "event_ts",
@@ -77,7 +77,7 @@ def main():
         check(f"{C.table(t)}: run 1 {one[t]} == run 2 {two[t]}", one[t] == two[t])
         _, s = C.snapshot(spark, t)
         lines.append(
-            f"     run 2 snapshot: " + ", ".join(f"{k}={s.get(k)}" for k in SUMMARY)
+            "     run 2 snapshot: " + ", ".join(f"{k}={s.get(k)}" for k in SUMMARY)
         )
         check(
             f"{C.table(t)}: run 2 removed as many rows as it added",

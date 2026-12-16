@@ -8,12 +8,12 @@ show     promotion table snapshot and content, promo_is_current, last ledger row
 import sys
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-import promo_table as P  # noqa: E402
-from curate import curate_events, curate_orders  # noqa: E402
-from ledger import job, lock_state  # noqa: E402
-from pyspark.sql import functions as F  # noqa: E402
-from reprocess_month import reprocess  # noqa: E402
+import common as C
+import promo_table as P
+from curate import curate_events, curate_orders
+from ledger import job, lock_state
+from pyspark.sql import functions as F
+from reprocess_month import reprocess
 
 if not C.PREFIX:
     sys.exit("refused: test copy only, set KK_NS_PREFIX")

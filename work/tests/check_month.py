@@ -11,8 +11,8 @@ import sys
 from pyspark.sql import functions as F
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-from ingest_events import read_new, read_old  # noqa: E402
+import common as C
+from ingest_events import read_new, read_old
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--month", required=True)

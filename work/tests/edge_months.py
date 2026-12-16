@@ -3,8 +3,8 @@
 import sys
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-from pyspark.sql import functions as F  # noqa: E402
+import common as C
+from pyspark.sql import functions as F
 
 spark = C.get_spark("edge_months")
 e = (

@@ -1,13 +1,12 @@
 """Where does the ingest CPU go? Two months of one layout each, adding one thing at a time, discarded sink, then a real scratch table."""
 
-import glob
 import sys
 import time
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-import ingest_events as I  # noqa: E402
-from pyspark.sql import functions as F  # noqa: E402
+import common as C
+import ingest_events as I
+from pyspark.sql import functions as F
 
 spark = C.get_spark("ingest_profile")
 spark.conf.set("spark.sql.files.maxPartitionBytes", C.INGEST_TASK_BYTES)

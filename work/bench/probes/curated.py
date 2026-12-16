@@ -1,6 +1,6 @@
 """Lean pandas on the live curated parquet files, with dedupe, for the count and revenue columns of curated.promo_report."""
 
-import json, time, csv, sys
+import json, time, csv
 from decimal import Decimal
 import numpy as np, pandas as pd, pyarrow as pa, pyarrow.parquet as pq, pyarrow.compute as pc
 import lean_pandas as L

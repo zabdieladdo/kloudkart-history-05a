@@ -13,9 +13,9 @@ import threading
 import time
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-from ledger import acquire, release  # noqa: E402
-from pyspark.sql import functions as F  # noqa: E402
+import common as C
+from ledger import acquire, release
+from pyspark.sql import functions as F
 
 REAL, NS = "lake.curated.order_lines", "lake.scratch"
 T = {"month": f"{NS}.order_lines_month", "hot": f"{NS}.order_lines_hot"}

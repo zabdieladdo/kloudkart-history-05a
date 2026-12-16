@@ -1,6 +1,6 @@
 """Global distinct event_id over ALL events in pandas/numpy. Hash partition p of --parts is handled per pass, so memory stays bounded."""
 
-import argparse, os, time
+import argparse, time
 import numpy as np, pyarrow as pa
 import inputs as I, lean_pandas as L
 
@@ -43,7 +43,6 @@ print(
 )
 if a.who:
     d = np.concatenate(dup)
-    import pandas as pd
 
     for f in fs:
         m = np.isin(L.hashed(L.read(f, ["event_id"])["event_id"].to_pandas(), 0), d)

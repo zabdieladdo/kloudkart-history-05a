@@ -7,10 +7,9 @@ import argparse
 import sys
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-from curate import curate_events  # noqa: E402
-from ledger import job  # noqa: E402
-from pyspark.sql import functions as F  # noqa: E402
+import common as C
+from curate import curate_events
+from ledger import job
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--month", required=True)

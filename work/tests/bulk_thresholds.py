@@ -7,8 +7,8 @@ curated.bulk_customers is never written here; its snapshot id is checked before 
 import sys
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-from curate import find_bulk  # noqa: E402
+import common as C
+from curate import find_bulk
 
 THRESHOLDS = (1, 100, 1000)
 spark = C.get_spark("bulk_thresholds")

@@ -7,10 +7,10 @@ import sys
 import time
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
-from ledger import job  # noqa: E402
-from midlab_drill import state  # noqa: E402
-from promo_table import promo_is_current  # noqa: E402
+import common as C
+from ledger import job
+from midlab_drill import state
+from promo_table import promo_is_current
 
 OL = "curated.order_lines"
 Q = """SELECT to_date(o.order_ts) AS day, p.category, count(*) AS order_lines, count(DISTINCT o.order_id) AS orders, sum(o.revenue_ghs) AS revenue_ghs

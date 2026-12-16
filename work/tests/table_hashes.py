@@ -3,7 +3,7 @@
 import sys
 
 sys.path.insert(0, "/home/jovyan/work/jobs")
-import common as C  # noqa: E402
+import common as C
 
 spark = C.get_spark("table_hashes")
 for t in C.TABLES:

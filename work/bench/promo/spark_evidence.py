@@ -7,7 +7,7 @@ import statistics
 import sys
 
 sys.path.insert(0, "/home/jovyan/work/bench")
-from stage_report import events, name_of  # noqa: E402
+from stage_report import events, name_of
 
 WANT = [
     f"promo_bench_{s}_{d}"
