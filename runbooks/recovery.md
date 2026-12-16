@@ -1,6 +1,6 @@
 # Kloud Kart — Batch Pipeline Recovery Runbook
 
-**Version:** 1.6.2
+**Version:** 1.6.3
 **Status:** Pre-drill. Built pipeline; commands taken from the code and the facts sheet of 15 December 2026. No production drill has been run yet.
 **Owner:** Data Engineering
 **Scope:** Lab 05A historical batch pipeline (Spark 4.1.2, Iceberg 1.11.0, container 4 CPU / 6 GB)
@@ -95,7 +95,7 @@ The `lake` catalog is a Hadoop catalog. Concurrent writers are not permitted. Th
 Jobs that take the lock: `rebuild.py`, `reprocess_month.py`, `promo_table.py` (build), `reconcile.py`, `maintenance.py` (dry run too).
 Tools that do not: `promo_table.py --check`, `ledger.py`, `orphan_cleanup.py`, `spark-sql`. [Code]
 
-The lock does not protect against `spark-sql` or a second Spark session. The container has 4 CPU and 6 GB. A one-month check run peaked at 5.79 of 6 GiB and the full rebuild at about 5.9 GiB [Observed], so **never start a second Spark application while a job runs**.
+The lock does not protect against `spark-sql` or a second Spark session. The container has 4 CPU and 6 GB. In the Stage 6 runs a one-month run peaked at 4.70 to 5.13 GiB of 6 GiB, reconcile at 5.78 GiB and the full rebuild at 5.90 to 5.98 GiB (the figure includes page cache; see `runtime_report.md`, Section 4) [Observed], so **never start a second Spark application while a job runs**.
 
 ### 2.3 Traps found while reading the code
 
@@ -301,7 +301,7 @@ cp work/out/reconciliation.csv evidence/incidents/reconciliation_before.csv
 $RUN/jobs/reconcile.py
 ```
 
-It takes the lock. Last run: 299.2 s, one cold run, peak 5.73 GiB, 1.79 GB spilled [Observed]; run it alone. It exits 0 when nothing is unexplained and 1 on unexplained rows or an error. Joins (left anti, in both directions):
+It takes the lock. Last run (Stage 6, 16 December): 321.2 s, one cold run, peak 5.78 GiB, 1.787 GB spilled; an earlier cold run took 279.6 s [Observed]; run it alone. It exits 0 when nothing is unexplained and 1 on unexplained rows or an error. Joins (left anti, in both directions):
 
 - `kept` = raw LEFT ANTI quarantine on `(src_file, src_row)`.
 - `kept` LEFT ANTI curated on the key must be 0; curated LEFT ANTI `kept` on the same key must be 0.
@@ -313,7 +313,7 @@ It takes the lock. Last run: 299.2 s, one cold run, peak 5.73 GiB, 1.79 GB spill
 | raw.corrections | curated.corrections_applied | quarantine.corrections | order_id, line_no |
 | raw.events (old and new layout separately) | curated.events | quarantine.events | event_id |
 
-Last run 2026-12-15 16:05 UTC: SUCCEEDED, 113,235,569 raw rows, 0 unexplained. [Observed]
+Last run 2026-12-16 about 11:13 UTC (`reconcile-20261216T111255Z-e89f89`): SUCCEEDED, 113,235,569 raw rows, 0 unexplained. [Observed]
 
 Required outcome: every source row belongs to exactly one outcome (curated, quarantined with a reason, or superseded). Finance corrections are reconciled separately (1,884 applied, 2 repeats, 5 unmatched in the full history).
 
@@ -382,7 +382,7 @@ $RUN/jobs/rebuild.py
 
 - `reprocess_month.py` writes M1–M8 above and ends by refreshing the promo table under the same lock. Exit 0; 1 error; 2 bad or missing argument; 1 also when the lock is held (no ledger row is written then). [Code]
 - `rebuild.py` has no arguments (0 ok, 1 any error). **Full rebuild** here means raw → curated and quarantine → promo table. Reconcile is separate. The order and the `day(order_ts)` note are in `docs/final_rebuild_order.md`.
-- Last measured: month 2025-11 median 77.9 s; full rebuild median 809.7 s [Observed, cold and warm runs in `runtime_report.md`]. The 809.7 s is the warm median of the step 4 rebuild, before the promo refresh was added to rebuild.py; the clean end-to-end figure comes from the Stage 6 rebuild.
+- Last measured (Stage 6, 16 December 2026, promo refresh included): month 2025-11 warm median 137.3 s (cold 136.1 s, slowest 147.1 s); full rebuild warm median 1,018.4 s (cold 1,046.7 s, slowest 1,157.6 s) [Observed, `runtime_report.md`, Section 2]. Earlier figures taken before the promo refresh was added to rebuild.py are not used for recovery planning.
 - Repair after any stop: run the same command again. Both jobs replace data, so nothing is added twice. [Observed: run twice, identical hashes]
 
 If the job exits 1 with `PROMO_STALE`, the promo table is behind curated: run `$RUN/jobs/promo_table.py` and then `--check`.
@@ -448,9 +448,9 @@ Rehearsal evidence (scratch, 14 December 2026): an interrupted scratch-table app
 |---|---|---|
 | Initial diagnosis | 5 to 10 minutes | [Assumption]; metadata queries took 0.1 to 2.7 s on the practice table |
 | Snapshot rollback or undo | about 2 s per table | practice table only; not measured on production tables |
-| One-month reprocess | median 77.9 s; check runs with promo refresh 111.0 s then 86.8 s (refresh 50.1 and 42.7 s) | [Observed]; target under 3 minutes |
-| Full rebuild | median 809.7 s (13.5 min), measured before the promo refresh was added; with promo refresh about 917 s (15.3 min) from the cold runs in `runtime_report.md` [Inference]; to be replaced by the Stage 6 clean rebuild | [Observed]; target under 20 minutes |
-| Reconcile | 299.2 s, one run | [Observed] |
+| One-month reprocess | warm median 137.3 s (2.3 min), slowest 147.1 s, promo refresh included | [Observed, Stage 6]; target under 3 minutes |
+| Full rebuild | warm median 1,018.4 s (17.0 min), cold 1,046.7 s, slowest 1,157.6 s, promo refresh included | [Observed, Stage 6]; target under 20 minutes |
+| Reconcile | 321.2 s, one cold run (earlier cold run 279.6 s) | [Observed, Stage 6]; counted separately from the full rebuild |
 | Isolated monthly recovery (diagnosis + reprocess + reconcile + checks) | 15 to 25 minutes | [Assumption]; replace with the drill measurement |
 
 Measure the real end-to-end recovery time during the drill.
@@ -587,7 +587,7 @@ Within one day, write a blameless post-mortem under `postmortems/`. Label scratc
 - [x] Month job and full rebuild implemented; one month and full rebuild run twice with identical hashes.
 - [x] Run ledger, single-writer lock and stale-lock release implemented.
 - [x] Schema-contract detection tested on a copy of one file (pyarrow only).
-- [x] Reconcile by left anti joins in both directions: 0 unexplained on full history. Ledger job value `reconcile` confirmed (3 SUCCEEDED rows, latest 2026-12-15 16:05:34 UTC).
+- [x] Reconcile by left anti joins in both directions: 0 unexplained on full history. Ledger job value `reconcile` confirmed (latest SUCCEEDED row `reconcile-20261216T111255Z-e89f89`, Stage 6, 0 unexplained).
 - [x] `orphan_cleanup.py` scratch test, 13 of 13 (Section 4, Step 8).
 - [x] Stale promo table detected (`--check`), tested on the dev copy.
 
@@ -614,5 +614,6 @@ Within one day, write a blameless post-mortem under `postmortems/`. Label scratc
 | 1.4 | 2026-12-14 | Retention policy, scratch Action API evidence, quick reference, ledger fallback, reader visibility, schema policy |
 | 1.5 | 2026-12-14 | Pre-drill version with provisional `lake.kk.*` names and pending items |
 | 1.6 | 2026-12-15 | Rewritten against the built pipeline: real table, job and ledger names; write order, commits and interruption table; lock and exit 137; schema-contract behaviour; reconcile joins; traps found in the code; measured timings; open items |
-| 1.6.1 | 2026-12-16 | Full-rebuild estimate aligned with `runtime_report.md` (917 s, withdrawing 880 s); typo and whitespace fixes |
+| 1.6.1 | 2026-12-16 | Full-rebuild estimate aligned with `runtime_report.md` (an estimate, replaced by measured figures in 1.6.3); typo and whitespace fixes |
 | 1.6.2 | 2026-12-16 | Restored from v1.5: orphan-cleanup discover/remove example, manifest approval step (`approved_by`), manifest and log locations, placeholder note |
+| 1.6.3 | 2026-12-16 | Stage 6 measured figures replace the pre-promo-refresh and estimated timings (Section 2.2, Section 4 Steps 2 and 6, Step 9 table, Section 9); reconcile last-run details updated |

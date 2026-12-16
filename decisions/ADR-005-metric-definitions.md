@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-15
-- **Revised:** 2026-12-16 (clean-up of Decisions 6 and 8; observed check-run timings added)
+- **Revised:** 2026-12-16 (clean-up of Decisions 6 and 8; observed check-run timings added; Stage 6 one-month timing added)
 - **Decision owner:** Zabdiel
 - **Lab:** 05A only
 
@@ -58,7 +58,7 @@ The brief asks for lift against comparable ordinary days; the analyst script doe
 ## Consequences
 
 - **What this buys:** comparable views, carts and conversion across the migration; a headline Nana can reconcile to the old script plus named, measured changes.
-- **What this costs:** more columns; the reader must pick `_all` or `_paid`, headline or ex-bulk. The one-month reprocess grows from 77.9 s to about 148 s [Inference: 77.9 s plus the 70.4 s the promo table took on its own, a deliberately high estimate] against the 180 s target. Two check runs of month 2026-03 with the refresh took 111.0 s and 86.8 s (refresh 50.1 s and 42.7 s), peaking at 5.79 of 6 GiB with two runs and hash checks in one process [Observed; check runs, not benchmarks]. The clean end-to-end figure comes from the final rebuild.
+- **What this costs:** more columns; the reader must pick `_all` or `_paid`, headline or ex-bulk. The one-month reprocess grows from 77.9 s (before the refresh) to 137.3 s warm median with the refresh (cold 136.1 s, slowest 147.1 s; Stage 6, month 2025-11) against the 180 s target [Observed, `runtime_report.md`, Section 2]. The earlier estimate of about 148 s (77.9 s plus the 70.4 s the promo table took on its own, deliberately high) was close to the slowest measured run. Two check runs of month 2026-03 with the refresh took 111.0 s and 86.8 s (refresh 50.1 s and 42.7 s), peaking at 5.79 of 6 GiB with two runs and hash checks in one process [Observed; check runs, not benchmarks]. In the Stage 6 full rebuild the promo step took 50.1 s (median of three warm runs; range 45.8 to 58.9 s over four runs).
 - **What it costs the client if I am wrong:** a wrong revenue variant could shift the promotion verdict; all variants are published to prevent a single wrong number.
 - **What would make me revisit this:** Finance's revenue rule; a product cost column; a new event type; Sales explaining the bulk buyer (Q-06); a second bulk customer or a materially different purchasing distribution; a one-month time above 3 minutes (then refresh only the promotions the month touches).
 
