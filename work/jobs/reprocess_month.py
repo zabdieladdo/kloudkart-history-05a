@@ -3,6 +3,7 @@ Running it twice changes nothing.
 
   spark-submit /home/jovyan/work/jobs/reprocess_month.py --month 2025-11
 """
+
 import argparse
 
 import common as C
@@ -17,8 +18,15 @@ def reprocess(month):
         with job("curate", month) as r:
             curate_events(r, lo, hi)
             curate_orders(r, lo, hi)
-        run.rows_in, run.rows_out, run.rows_quarantined, run.snapshots = r.rows_in, r.rows_out, r.rows_quarantined, r.snapshots
-        refresh(run.spark)                  # if this fails, the curated month stays and the job ends as PROMO_STALE
+        run.rows_in, run.rows_out, run.rows_quarantined, run.snapshots = (
+            r.rows_in,
+            r.rows_out,
+            r.rows_quarantined,
+            r.snapshots,
+        )
+        refresh(
+            run.spark
+        )  # if this fails, the curated month stays and the job ends as PROMO_STALE
 
 
 if __name__ == "__main__":
