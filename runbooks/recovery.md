@@ -1,6 +1,6 @@
 # Kloud Kart — Batch Pipeline Recovery Runbook
 
-**Version:** 1.6
+**Version:** 1.6.2
 **Status:** Pre-drill. Built pipeline; commands taken from the code and the facts sheet of 15 December 2026. No production drill has been run yet.
 **Owner:** Data Engineering
 **Scope:** Lab 05A historical batch pipeline (Spark 4.1.2, Iceberg 1.11.0, container 4 CPU / 6 GB)
@@ -10,7 +10,7 @@ Labels: **[Observed]** seen in output; **[Code]** read in the code, not run; **[
 
 ## Quick reference — both drills
 
-Run from the repository root. Job prefix used below:
+Run from the repository root. Commands with `<...>` placeholders must be adapted before execution. Job prefix used below:
 
 ```bash
 RUN="docker compose exec -T spark spark-submit /home/jovyan/work"
@@ -423,6 +423,17 @@ orphan_cleanup.py [-h] --mode {discover,remove} --table TABLE --cutoff-utc CUTOF
 
 Exit 0 success; 1 unexpected error; 2 refused or bad argument. It does not take the writer lock: establish exclusive access first.
 
+Discover (non-deleting). The cutoff is the UTC time just after the failed writer stopped:
+
+```bash
+docker compose exec -T spark spark-submit /home/jovyan/work/tools/orphan_cleanup.py \
+  --mode discover --table lake.<ns>.<table> \
+  --cutoff-utc <YYYY-MM-DDTHH:MM:SSZ> --expected-snapshot <current snapshot id> \
+  --manifest /home/jovyan/work/incidents/<name>.json
+```
+
+Review the manifest on the host at `work/incidents/<name>.json`. Confirm every path belongs to the failed run, then set `approved_by` to your name. Remove with the same arguments and `--mode remove`. Manifests live in `work/incidents/` (git-ignored); logs live in `evidence/incidents/`. After exit 2 or 1, read the message and do not rerun blindly.
+
 Tested as a reusable tool on 14 December 2026 (about 15:54 to 15:56 UTC) on the scratch table `lake.learning.orphan_util_155414`: 13 of 13 checks passed [Observed; output in `work/incidents/orphan_test_run.txt`, which is git-ignored, so the output is not in the repository; the test script is `work/tools/test_orphan_cleanup.sh`]. It found and removed 2 planted files, and refused an unapproved manifest, a wrong snapshot, a future cutoff, an incomplete manifest and a path outside the table. **Not covered:** a pipeline table, a partitioned table, real orphans from a killed write (the planted files were copies) and a clean clone. Use `discover` first on any curated table and review every path.
 
 Procedure: (1) exclusive access, no writers, notebooks or maintenance jobs; (2) record writer stop time, table location, current snapshot, references; (3) routine cleanup uses the approved retention cutoff, exceptional immediate cleanup needs explicit approval and a UTC cutoff just after the writer stopped; (4) `--mode discover` and keep the manifest; (5) review each path for failed-run ownership and approve the list; (6) rediscover and require an exact match, then `--mode remove`; (7) verify snapshot, refs, visible records and reconciliation, and record reclaimed bytes; (8) if deletion fails partway, stop and inspect, do not blindly rerun.
@@ -604,3 +615,4 @@ Within one day, write a blameless post-mortem under `postmortems/`. Label scratc
 | 1.5 | 2026-12-14 | Pre-drill version with provisional `lake.kk.*` names and pending items |
 | 1.6 | 2026-12-15 | Rewritten against the built pipeline: real table, job and ledger names; write order, commits and interruption table; lock and exit 137; schema-contract behaviour; reconcile joins; traps found in the code; measured timings; open items |
 | 1.6.1 | 2026-12-16 | Full-rebuild estimate aligned with `runtime_report.md` (917 s, withdrawing 880 s); typo and whitespace fixes |
+| 1.6.2 | 2026-12-16 | Restored from v1.5: orphan-cleanup discover/remove example, manifest approval step (`approved_by`), manifest and log locations, placeholder note |
