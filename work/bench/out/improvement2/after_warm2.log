@@ -1,0 +1,3 @@
+ Container kloudkart-history-05a-pandas-run-2f8128d08c43 Creating 
+ Container kloudkart-history-05a-pandas-run-2f8128d08c43 Created 
+wrote 74 promotions to /home/jovyan/work/bench/out/improvement2/report_warm2.csv in 8.4s | curated.events snapshot 5366600483348823396, 107,493,310 rows; curated.order_lines snapshot 785952191453043844, 5,089,479 rows; curated.products snapshot 8869480022175171342, 1,200 rows; curated.promotions snapshot 7163307652086819699, 74 rows

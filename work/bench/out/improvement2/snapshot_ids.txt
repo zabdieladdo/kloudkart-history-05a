@@ -1,0 +1,4 @@
+--snapshot curated.events=5366600483348823396
+--snapshot curated.order_lines=785952191453043844
+--snapshot curated.promotions=7163307652086819699
+--snapshot curated.products=8869480022175171342

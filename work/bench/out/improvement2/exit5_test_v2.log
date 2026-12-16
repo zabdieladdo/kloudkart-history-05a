@@ -1,0 +1,20 @@
+=== fresh export | exit code: 0 | traceback lines: 0 | [STOPPED] lines: 0
+[EXPORTED] /home/jovyan/work/exports/throwaway_exit5_v2: 2 files, 23,798 bytes, manifest sha256 e6da0e56a4c8ddf900faa4b0d5855be2b18100760580d2879e63e1a6f0d9ac69
+=== unchanged rerun | exit code: 0 | traceback lines: 0 | [STOPPED] lines: 0
+[UNCHANGED] /home/jovyan/work/exports/throwaway_exit5_v2: 2 files, 23,798 bytes, manifest sha256 e6da0e56a4c8ddf900faa4b0d5855be2b18100760580d2879e63e1a6f0d9ac69
+=== extra file | exit code: 5 | traceback lines: 0 | [STOPPED] lines: 1
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5_v2 holds other files than the snapshots list (1 extra, 0 missing). Nothing was changed.
+=== missing file | exit code: 5 | traceback lines: 0 | [STOPPED] lines: 1
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5_v2 holds other files than the snapshots list (0 extra, 1 missing). Nothing was changed.
+=== changed manifest | exit code: 5 | traceback lines: 0 | [STOPPED] lines: 1
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5_v2/manifest.json does not match these snapshots. Nothing was changed. Choose a new folder.
+=== missing manifest | exit code: 5 | traceback lines: 0 | [STOPPED] lines: 1
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5_v2 exists and has no manifest. Choose a new folder.
+=== damaged data file: one byte changed, same size | exit code: 5 | traceback lines: 0 | [STOPPED] lines: 1
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5_v2/curated.products/00000-30-cc8c03c5-c67a-474c-a100-a08821565a78-0-00001.parquet is not the file the snapshot lists. Export refused.
+=== damaged data file: truncated | exit code: 5 | traceback lines: 0 | [STOPPED] lines: 1
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5_v2/curated.products/00000-30-cc8c03c5-c67a-474c-a100-a08821565a78-0-00001.parquet is not the file the snapshot lists. Export refused.
+=== damaged data file: unreadable (no permission) | exit code: 5 | traceback lines: 0 | [STOPPED] lines: 1
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5_v2/curated.products/00000-30-cc8c03c5-c67a-474c-a100-a08821565a78-0-00001.parquet cannot be read (PermissionError). Export refused.
+=== restored, unchanged rerun | exit code: 0 | traceback lines: 0 | [STOPPED] lines: 0
+[UNCHANGED] /home/jovyan/work/exports/throwaway_exit5_v2: 2 files, 23,798 bytes, manifest sha256 e6da0e56a4c8ddf900faa4b0d5855be2b18100760580d2879e63e1a6f0d9ac69
