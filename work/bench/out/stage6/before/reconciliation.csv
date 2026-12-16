@@ -1,0 +1,12 @@
+Stage,Rows,Delta,Reason
+orders: raw,5310290,,25 export files
+orders: deduped,5089479,-220811,Nov 2025 re-exported on 2026-01-05; later export kept
+corrections: raw,1891,,parsed rows
+corrections: deduped,1889,-2,exact repeated rows
+corrections: valid,1884,-5,no matching order line
+clickstream old: raw,35338244,,source files
+clickstream old: in-window,35338131,-113,event time outside 2024-10-01 to 2026-09-30
+clickstream new: raw,72585144,,source files
+clickstream new: in-window,72584674,-470,event time outside 2024-10-01 to 2026-09-30
+clickstream new: deduped,72155179,-429495,resend file 2026-02-16; first copy kept
+clickstream: curated total,107493310,,old plus new

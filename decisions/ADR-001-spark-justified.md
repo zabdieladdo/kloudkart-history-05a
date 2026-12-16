@@ -1,6 +1,6 @@
 # ADR-001: Use Spark and Iceberg for historical curation and Pandas for reporting
 
-- **Status:** Proposed. Set to Accepted after the Stage 6 clean-run timings (the two Pending rows below) are filled and the evidence is reviewed.
+- **Status:** Accepted on 2026-12-16, after the Stage 6 clean-run timings were filled in and the evidence was reviewed.
 - **Date:** 2026-12-16
 - **Decision owner:** Zabdiel
 - **Lab:** 05A only
@@ -58,6 +58,7 @@ Not shown: that Pandas cannot perform the complete curation workload. Correction
   Tested [Observed]:
   - The delete-file guard was run against a scratch Iceberg table with a real delete file and stopped with exit 4. Plain Parquet would have returned 10 rows instead of 9. The scratch table and its namespace were dropped, and no other table or file changed. No live table has delete files; the `order_lines` folder still holds an old delete file of 1,884 rows from an earlier snapshot.
   - Export: 16.5 s, 229% CPU, 861 MiB peak (4 CPU / 6 GB). A second export took 13.2 s, rewrote no file and gave the same manifest hash (`c1184973c4d47850814665924a9c69badc380fbd415e72edf750afb65370584d`). Neither export added a row to the run ledger.
+  - After the Stage 6 rebuild the live snapshots are 1258444642405507365 (`curated.events`) and 500813223619876342 (`curated.order_lines`). The export in `work/exports/` was made before that rebuild and was not regenerated, so its manifest still records the earlier snapshot ids. That is the stale-copy case under Costs, and the manifest's snapshot ids are how it is detected. The manifest hash and the report timings above are for that earlier export [Observed].
   - The export's row counts equal `count(*)` of the curated tables at the manifest snapshots: 107,493,310 events and 5,089,479 order lines, with 0 difference. The 1,884 rows between 112,582,789 and reconcile's 112,584,673 are `curated.corrections_applied`, which reconcile counts and the export leaves out.
   - `export_curated.py` exit 5 was tested on throwaway folders for an extra file, a missing file, a changed manifest, a missing manifest and a damaged data file (one byte changed, truncated, unreadable). All exit 5 with one message line and no traceback, and an unchanged rerun exits 0. The real export folder was unchanged afterwards.
   - Report on the exported files at 2 CPU / 2 GB: 9.1 s warm median, 350 MiB, 0 of 1,036 values different from `curated.promo_report`.
@@ -106,8 +107,10 @@ Cold run, three warm runs, warm median where available. CPU 100% is one core. Si
 | Global event dedupe, 3x, one pass | Pandas | 4/6 | 323.8M events (322.5M distinct) | 252.3 s | 237.1 s | 107% | 3,709 MiB |
 | Global event dedupe, 1x | Spark | 4/6 | 107.9M events (107.5M distinct) | 152.5 s | 158.1 s | 376% | 4,855 MiB |
 | Global event dedupe, 3x | Spark | 4/6 | 323.8M events (322.5M distinct) | 419.0 s | 404.5 s | 387% | 4,879 MiB |
-| Full rebuild including promo refresh | Spark | 4/6 | Full history | Pending (Stage 6 clean run) | Pending | Pending | Pending |
-| One-month reprocess including promo refresh | Spark | 4/6 | One month | Pending (Stage 6 clean run) | Pending | Pending | Pending |
+| Full rebuild including promo refresh | Spark | 4/6 | 113,235,569 raw rows, 2.16 GB in 9,257 files | 1,046.7 s | 1,018.4 s | 370 to 378% | 6,044 to 6,124 MiB |
+| One-month reprocess including promo refresh (2025-11) | Spark | 4/6 | One month, 5,112,169 rows in | 136.1 s | 137.3 s | 342 to 350% | 4,809 to 5,250 MiB |
+
+The two Spark pipeline rows above are from the Stage 6 clean run of 16 December 2026 (one cold and three warm runs each, all exit 0; `work/bench/out/stage6/summary.md`). Both processing targets are met in every run: the slowest full rebuild took 1,157.6 s against 1,200 s, and the slowest month run 147.1 s against 180 s. The full rebuild plus a separate reconcile (321.2 s cold) adds up to 22.3 minutes, which is over 20 minutes; the definition of full rebuild excludes reconcile (`runtime_report.md`, Sections 1 and 2). Peak memory is the container figure from `docker stats`, which includes page cache; headroom against 6,144 MiB was 20 to 100 MiB for the rebuild (`runtime_report.md`, Section 4). The full rebuild was about 26% slower than the 15 December rebuild, which had no promo refresh; the cause is not established (`runtime_report.md`, Section 2).
 
 The dedupe rows only count distinct event IDs (Pandas compares 64-bit hashes, Spark the full IDs); neither wrote a deduplicated table. At 1x Spark shuffled 804 MB and spilled about 1.1 GB to disk; at 3x (standalone session, cold plus three warm) it shuffled 2.4 GB and spilled 3.5 to 3.7 GB. The 4/6 Pandas runs include about 100 MiB of idle Jupyter.
 
@@ -146,7 +149,7 @@ The earlier estimate of 1.6 billion events is withdrawn: it came from the promot
 
 ## Consequences
 
-**Benefits:** a measured split between reporting and historical curation, data correctness preserved, recovery through Iceberg snapshots, and a laptop report that runs on correct data in about 10 seconds.
+**Benefits:** a measured split between reporting and historical curation, data correctness preserved, recovery through Iceberg snapshots, a laptop report that runs on correct data in about 10 seconds, and a Spark pipeline that meets both processing targets in the Stage 6 clean run (full rebuild 17.0 min, one month 2.3 min, warm medians).
 
 **Costs:** two engines to maintain; an export folder that must be regenerated and recopied after every rebuild or correction, otherwise Adwoa's copy is stale; and the manifest's sha256 values must be checked by hand after each copy, because `laptop_report.py` checks file sizes and row counts but not sha256.
 
@@ -168,7 +171,7 @@ The resent events fall outside every promotion window. Global event deduplicatio
 
 An instructor can repeat the measurements from the recorded resources, data sizes and procedures. Single-run cells and unavailable metrics are labelled. The decision does not claim that unequal-resource runs show an engine-only performance advantage.
 
-## Before this ADR is set to Accepted
+## Conditions at acceptance
 
-- The Stage 6 clean rebuild and one-month timings (the two Pending rows above).
-- A run of `laptop_report.py` on Adwoa's own laptop, if she can do it before submission; otherwise state in the report that it was tested only at the laptop's limits.
+- The Stage 6 clean rebuild and one-month timings: done (the two Spark pipeline rows above).
+- A run of `laptop_report.py` on Adwoa's own laptop: not done. It was tested only at the laptop's limits (2 CPU / 2 GB), and `runtime_report.md` (Section 5) says so. If she runs it before submission, record the result here.

@@ -1,0 +1,2 @@
+ls: cannot access '/home/jovyan/lake/pipeline.lock': No such file or directory
+9257 raw files, 2156991958 bytes

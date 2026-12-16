@@ -1,0 +1,2 @@
+evicted 33991 files
+case=stage6_reconcile | kind=cold | started_utc=2026-12-16T11:12:52Z | seconds=321.2 | exit=0 | rows_in=113235569 | rows_out=11 | rows_quarantined=0 | bytes_read=31652526 | bytes_written=6214 | shuffle_write=3537447891 | disk_spill=1786618750 | cpu_mean_pct=355 | cpu_peak_pct=409 | mem_peak_mib=5923 | samples=160 | command=jobs/reconcile.py | work_s=308.4 | overhead_s=12.8 | other_spark=False | stages=reconcile=308.4

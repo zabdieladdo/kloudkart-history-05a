@@ -1,0 +1,77 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 11:12:29 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+lock: free
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 11:12:30 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 11:12:30 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 11:12:30 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 11:12:30 INFO ResourceUtils: ==============================================================
+26/12/16 11:12:30 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 11:12:30 INFO ResourceUtils: ==============================================================
+26/12/16 11:12:30 INFO SparkContext: Submitted application: ledger
+26/12/16 11:12:30 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 11:12:30 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 11:12:30 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 11:12:30 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 11:12:30 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 11:12:30 INFO Utils: Successfully started service 'sparkDriver' on port 41625.
+26/12/16 11:12:30 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 11:12:30 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 11:12:30 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 11:12:30 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 11:12:30 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 11:12:30 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-8c650adc-3404-4ea8-a667-909e13ed2d9d
+26/12/16 11:12:30 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 11:12:30 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 11:12:31 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 11:12:31 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://d1cda63c072c:41625/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797419550202
+26/12/16 11:12:31 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 11:12:31 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 11:12:31 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 11:12:31 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 11:12:31 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 11:12:31 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 11:12:31 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 11:12:31 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 11:12:31 INFO Executor: Starting executor ID driver on host d1cda63c072c
+26/12/16 11:12:31 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 11:12:31 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 11:12:31 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 11:12:31 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/16 11:12:31 INFO Executor: Fetching spark://d1cda63c072c:41625/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797419550202
+26/12/16 11:12:31 INFO TransportClientFactory: Successfully created connection to d1cda63c072c/172.20.0.2:41625 after 21 ms (0 ms spent in bootstraps)
+26/12/16 11:12:31 INFO Utils: Fetching spark://d1cda63c072c:41625/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-ddc1cf86-d282-462d-a74b-5bf6943e1a80/userFiles-a5f0c752-bd22-4fe7-8de5-28e8723d2bae/fetchFileTemp17596642401606862556.tmp
+26/12/16 11:12:31 INFO Executor: Adding file:/tmp/spark-ddc1cf86-d282-462d-a74b-5bf6943e1a80/userFiles-a5f0c752-bd22-4fe7-8de5-28e8723d2bae/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 11:12:31 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43099.
+26/12/16 11:12:31 INFO NettyBlockTransferService: Server created on d1cda63c072c:43099
+26/12/16 11:12:31 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 11:12:31 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d1cda63c072c, 43099, None)
+26/12/16 11:12:31 INFO BlockManagerMasterEndpoint: Registering block manager d1cda63c072c:43099 with 2.2 GiB RAM, BlockManagerId(driver, d1cda63c072c, 43099, None)
+26/12/16 11:12:31 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d1cda63c072c, 43099, None)
+26/12/16 11:12:31 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d1cda63c072c, 43099, None)
+26/12/16 11:12:31 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797419551200/events_1_local-1797419551200.zstd
++----------------------------------------+----------------+-------+--------------------------+--------------------------+---------+---------+---------+----------------+-----+
+|run_id                                  |job             |args   |started_at                |ended_at                  |status   |rows_in  |rows_out |rows_quarantined|error|
++----------------------------------------+----------------+-------+--------------------------+--------------------------+---------+---------+---------+----------------+-----+
+|promo_table-20261216T111116Z-fae6c5     |promo_table     |full   |2026-12-16 11:11:16.219778|2026-12-16 11:12:06.488883|SUCCEEDED|112582789|74       |0               |NULL |
+|curate-20261216T111006Z-ddc01e          |curate          |2025-11|2026-12-16 11:10:06.659584|2026-12-16 11:11:15.561579|SUCCEEDED|5112169  |4891358  |220811          |NULL |
+|reprocess_month-20261216T110957Z-8a2701 |reprocess_month |2025-11|2026-12-16 11:10:04.50529 |2026-12-16 11:12:06.797762|SUCCEEDED|5112169  |4891358  |220811          |NULL |
+|promo_table-20261216T110902Z-468c85     |promo_table     |full   |2026-12-16 11:09:02.249571|2026-12-16 11:09:52.938259|SUCCEEDED|112582789|74       |0               |NULL |
+|curate-20261216T110748Z-48fd5a          |curate          |2025-11|2026-12-16 11:07:48.367543|2026-12-16 11:09:01.160759|SUCCEEDED|5112169  |4891358  |220811          |NULL |
+|reprocess_month-20261216T110740Z-2c3bf1 |reprocess_month |2025-11|2026-12-16 11:07:46.481496|2026-12-16 11:09:53.238309|SUCCEEDED|5112169  |4891358  |220811          |NULL |
+|promo_table-20261216T110637Z-ed02d0     |promo_table     |full   |2026-12-16 11:06:37.789144|2026-12-16 11:07:32.929727|SUCCEEDED|112582789|74       |0               |NULL |
+|curate-20261216T110518Z-e37cee          |curate          |2025-11|2026-12-16 11:05:18.753627|2026-12-16 11:06:36.844599|SUCCEEDED|5112169  |4891358  |220811          |NULL |
+|reprocess_month-20261216T110510Z-0d5777 |reprocess_month |2025-11|2026-12-16 11:05:16.697644|2026-12-16 11:07:33.595895|SUCCEEDED|5112169  |4891358  |220811          |NULL |
+|promo_table-20261216T110412Z-cbd1b9     |promo_table     |full   |2026-12-16 11:04:12.675184|2026-12-16 11:05:03.713769|SUCCEEDED|112582789|74       |0               |NULL |
+|curate-20261216T110300Z-ba2a74          |curate          |2025-11|2026-12-16 11:03:00.846573|2026-12-16 11:04:11.598015|SUCCEEDED|5112169  |4891358  |220811          |NULL |
+|reprocess_month-20261216T110252Z-50dfd8 |reprocess_month |2025-11|2026-12-16 11:02:58.551284|2026-12-16 11:05:04.289915|SUCCEEDED|5112169  |4891358  |220811          |NULL |
+|promo_table-20261216T110057Z-029ad8     |promo_table     |full   |2026-12-16 11:00:57.330675|2026-12-16 11:01:47.576236|SUCCEEDED|112582789|74       |0               |NULL |
+|curate-20261216T105155Z-e8a51d          |curate          |full   |2026-12-16 10:51:55.798254|2026-12-16 11:00:56.762587|SUCCEEDED|113233678|112582789|650889          |NULL |
+|ingest_events-20261216T104555Z-4a0bdc   |ingest_events   |       |2026-12-16 10:45:55.623843|2026-12-16 10:51:54.969215|SUCCEEDED|107923388|107923388|0               |NULL |
+|ingest_orders-20261216T104513Z-59f130   |ingest_orders   |       |2026-12-16 10:45:13.347258|2026-12-16 10:45:54.887472|SUCCEEDED|5310290  |5310290  |0               |NULL |
+|ingest_reference-20261216T104503Z-4eccab|ingest_reference|       |2026-12-16 10:45:03.838122|2026-12-16 10:45:11.797682|SUCCEEDED|3165     |3165     |0               |NULL |
+|rebuild-20261216T104454Z-af2d34         |rebuild         |full   |2026-12-16 10:45:01.728402|2026-12-16 11:01:48.095738|SUCCEEDED|113236843|112582789|650889          |NULL |
+|promo_table-20261216T104400Z-3fe389     |promo_table     |full   |2026-12-16 10:44:00.632214|2026-12-16 10:44:46.619396|SUCCEEDED|112582789|74       |0               |NULL |
+|curate-20261216T103550Z-fb4fcf          |curate          |full   |2026-12-16 10:35:50.15892 |2026-12-16 10:43:59.980371|SUCCEEDED|113233678|112582789|650889          |NULL |
++----------------------------------------+----------------+-------+--------------------------+--------------------------+---------+---------+---------+----------------+-----+
+only showing top 20 rows
