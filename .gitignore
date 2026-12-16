@@ -15,3 +15,10 @@ work/diagnosis/out/read_tests6.txt
 
 # Exported curated data for the laptop report (about 1.6 GB)
 work/exports/
+
+# Handbook baseline
+.env.*
+!.env.example
+.venv/
+.pytest_cache/
+.DS_Store

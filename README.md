@@ -2,30 +2,30 @@
 
 Two years of Kloud Kart clickstream and order exports, curated into Iceberg tables with PySpark, so that the analyst's promotion report runs reliably and Nana Adjei gets numbers she can trust.
 
-The report as supplied could not be trusted. For 43 of 74 promotions it counted no views or cart adds, the app's order clock ran an hour ahead for 14 months, and November 2025 revenue was counted twice. The pipeline fixes or flags each of these and accounts for every source row: 113,235,569 raw rows in, 112,584,673 curated, 650,896 removed with a stated reason, 0 unexplained. Timings are in `runtime_report.md`.
+The report as supplied could not be trusted. For 43 of 74 promotions it counted no views or cart adds, the app's order clock ran an hour ahead for 14 months, and November 2025 revenue was counted twice. The pipeline fixes or flags each of these and accounts for every source row: 113,235,569 raw rows in, 112,584,673 curated, 650,896 removed with a stated reason, 0 unexplained. Measured on the supplied 4 CPU / 6 GB container with the full two-year history, the full rebuild takes 17.0 minutes and one month 2.3 minutes (warm medians), against targets of 20 and 3 minutes. Cold runs, CPU, memory and the open questions are in [runtime_report.md](runtime_report.md).
 
 ## Read in this order
 
 | Question | File |
 |---|---|
-| What is wrong with the data, and what does it do to the report? | `data_findings.md` |
-| Why was each design choice made? | `decisions/` (six ADRs, below) |
-| What does Nana need to know? | `client_memo.md` |
-| How fast is it, and does it meet the targets? | `runtime_report.md` |
-| What was added beyond the brief? | `improvement.md` |
-| What do I do when a job fails or a source file changes? | `runbooks/recovery.md`, `postmortems/` |
-| What is still unanswered, and who must answer it? | `docs/questions.md` |
+| What is wrong with the data, and what does it do to the report? | [data_findings.md](data_findings.md) |
+| Why was each design choice made? | [decisions/](decisions/) (six ADRs, below) |
+| What does Nana need to know? | [client_memo.md](client_memo.md) |
+| How fast is it, and does it meet the targets? | [runtime_report.md](runtime_report.md) |
+| What was added beyond the brief? | [improvement.md](improvement.md) |
+| What do I do when a job fails or a source file changes? | [runbooks/recovery.md](runbooks/recovery.md), [postmortems/](postmortems/) |
+| What is still unanswered, and who must answer it? | [docs/questions.md](docs/questions.md) |
 
 ### Decisions
 
 | ADR | Decision |
 |---|---|
-| `ADR-001-spark-justified.md` | Spark and Iceberg for curation, pandas for reporting; the single-machine alternative was run; flip point stated |
-| `ADR-002-read-design-and-formats.md` | How the two source layouts are read and stored |
-| `ADR-003-duplicates-and-versions.md` | Resent events and the twice-exported month |
-| `ADR-004-time-window-gap-and-app-clock.md` | Time window, the migration gap and the app clock fix |
-| `ADR-005-metric-definitions.md` | How each promotion metric is defined |
-| `ADR-006-corrections-as-replacements.md` | Finance corrections applied as idempotent replacements |
+| [ADR-001-spark-justified.md](decisions/ADR-001-spark-justified.md) | Spark and Iceberg for curation, pandas for reporting; the single-machine alternative was run; flip point stated |
+| [ADR-002-read-design-and-formats.md](decisions/ADR-002-read-design-and-formats.md) | How the two source layouts are read and stored |
+| [ADR-003-duplicates-and-versions.md](decisions/ADR-003-duplicates-and-versions.md) | Resent events and the twice-exported month |
+| [ADR-004-time-window-gap-and-app-clock.md](decisions/ADR-004-time-window-gap-and-app-clock.md) | Time window, the migration gap and the app clock fix |
+| [ADR-005-metric-definitions.md](decisions/ADR-005-metric-definitions.md) | How each promotion metric is defined |
+| [ADR-006-corrections-as-replacements.md](decisions/ADR-006-corrections-as-replacements.md) | Finance corrections applied as idempotent replacements |
 
 ## Pipeline at a glance
 
@@ -43,9 +43,9 @@ reconcile.py checks every source row against curated and quarantine (left anti j
 - `promo_table.py --check` exits 0 when the promo table matches the curated tables and 3 when it is stale.
 - Every source file is checked against a schema contract before it reaches a table. A changed file stops the run; nothing is skipped silently.
 
-## Run it
+## Setup and run
 
-Needs Docker Desktop (or Docker Engine with Compose v2), about 8 GB of free RAM and about 12 GB of free disk.
+**Prerequisites:** Docker Desktop (or Docker Engine with Compose v2), about 8 GB of free RAM and about 12 GB of free disk. The supplied image `quay.io/jupyter/pyspark-notebook:2026-07-13` holds Python, Spark and the tools the jobs need, so there is nothing else to install.
 
 ```bash
 cp .env.example .env            # set COHORT and a JUPYTER_TOKEN of your own; never commit .env
@@ -76,6 +76,10 @@ $RUN/jobs/ledger.py                           # who holds the lock, recent runs
 `rebuild.py` and `reconcile.py` have no argument parser. `--help` starts the real job, so do not use it.
 
 Adwoa's laptop report (a lean copy of the report that runs inside her 2 CPU / 2 GB limit) needs Python with pandas and pyarrow. The export and report commands, the manual sha256 check and the tested limits are in `improvement.md`.
+
+### Tests
+
+The tests are in `work/tests/`. The first lines of each file give its `spark-submit` command. Run them one at a time and never while another job is running, because the container has only 6 GB and the lock covers the whole catalog.
 
 Stop the stack with `docker compose down`. `docker compose down -v` also deletes the generated data and the warehouse; do not use it unless you mean to regenerate everything.
 
@@ -110,3 +114,19 @@ Stop the stack with `docker compose down`. `docker compose down -v` also deletes
 - Iceberg 1.11.0. The supplied Spark image is 4.1.2, while the module text says 4.1.3; the difference is recorded in `runtime_report.md`. Spark documentation for the version in use: https://spark.apache.org/docs/4.1.2/
 - Raw exports and landed files are read-only evidence; nothing in this repository edits them.
 - Timelines, drills and open items are in `runtime_report.md` (sections 7 and 8) and `docs/questions.md`.
+
+## Tested on
+
+- **Timings:** 16 December 2026, the supplied container (Spark 4.1.2, Iceberg 1.11.0, 4 CPU / 6 GB). The Stage 6 runs started from commit `d378edd`; the code in `work/jobs`, `work/tests`, `work/tools`, `work/bench/measure.py` and `work/laptop_report.py` is identical in the final commit (`git diff` of those paths is empty).
+- **Laptop report:** tested under the laptop's limits (2 CPU / 2 GB), not on Adwoa's own machine.
+
+## Submission checks
+
+A scripted scan of the repository was run before submission and every real finding was fixed. Findings left as they are, with the reason:
+
+- **No dependency file.** The lab bundle supplies none; everything runs in the supplied container image, which is pinned to a dated tag. The laptop report's package needs are described in `improvement.md`.
+- **ADR headers** (`- **Status:**`, `- **Date:**`, `- **Decision owner:**`) follow the supplied house template.
+- **The word "pending"** is an order status in the data, not a placeholder.
+- **Acceptance tests read the real tables** because the brief's checks are about the real history.
+- **`.env`** holds the lab's own local token; it is git-ignored and not in the history.
+- **One early merge commit** has a non-conventional message; history was not rewritten.
