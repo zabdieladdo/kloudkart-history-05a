@@ -117,7 +117,8 @@ Stop the stack with `docker compose down`. `docker compose down -v` also deletes
 
 ## Tested on
 
-- **Timings:** 16 December 2026, the supplied container (Spark 4.1.2, Iceberg 1.11.0, 4 CPU / 6 GB). The Stage 6 runs started from commit `d378edd`; the code in `work/jobs`, `work/tests`, `work/tools`, `work/bench/measure.py` and `work/laptop_report.py` is identical in the final commit (`git diff` of those paths is empty).
+- **Timings:** 16 December 2026, the supplied container (Spark 4.1.2, Iceberg 1.11.0, 4 CPU / 6 GB). The Stage 6 runs started from commit `d378edd`, and the job code did not change during them. Afterwards the Python files were reformatted with `ruff format` (ruff 0.17.7) and unused imports and comments were removed from tests, probes and diagnosis scripts. The files in `work/jobs` changed in layout and comments only, and their syntax trees were checked identical. The timings were not repeated.
+- **Code under test:** commit `55f77d6` on `main`, the last commit that changed code. Later commits change documents only.
 - **Laptop report:** tested under the laptop's limits (2 CPU / 2 GB), not on Adwoa's own machine.
 
 ## Submission checks
@@ -126,7 +127,10 @@ A scripted scan of the repository was run before submission and every real findi
 
 - **No dependency file.** The lab bundle supplies none; everything runs in the supplied container image, which is pinned to a dated tag. The laptop report's package needs are described in `improvement.md`.
 - **ADR headers** (`- **Status:**`, `- **Date:**`, `- **Decision owner:**`) follow the supplied house template.
-- **The word "pending"** is an order status in the data, not a placeholder.
+- **Order status words** such as those in `data_findings.md` and the ADRs are values in the data, not placeholders.
 - **Acceptance tests read the real tables** because the brief's checks are about the real history.
 - **`.env`** holds the lab's own local token; it is git-ignored and not in the history.
-- **One early merge commit** has a non-conventional message; history was not rewritten.
+- **Linter findings.** `ruff format` was applied to the project's own Python files. Rule findings that remain are strict-rule items in benchmark and probe scripts, and the two supplied bundle files were not edited; the pipeline code in `work/jobs` is clean for unused imports, unused variables and empty f-strings.
+- **`work/learning/`** holds module exercises, two of which use UDFs on purpose. The pipeline does not use or import them.
+- **`docker-compose.yml`** is the supplied file, with no healthchecks and the supplied limits (4 CPU / 6 GB). It was not changed.
+- **One early merge commit** has a non-conventional message, and one unmerged branch, `docs/data-findings`, holds an earlier draft of the recovery runbook; the current runbook is on `main`.
