@@ -1,0 +1,36 @@
+A13 reprocess twice, month 2025-11, prefix ''
+PASS lake.curated.events: run 1 4670547:-12066732067812646588610:-5519237834067310462 == run 2 4670547:-12066732067812646588610:-5519237834067310462
+     run 2 snapshot: added-records=4670547, deleted-records=4670547, total-records=107493310, changed-partition-count=1, total-data-files=165
+PASS lake.curated.events: run 2 removed as many rows as it added
+PASS lake.curated.events: month run equals the same month from the earlier build
+PASS lake.quarantine.events: run 1 0:None:None == run 2 0:None:None
+     run 2 snapshot: added-records=None, deleted-records=None, total-records=430078, changed-partition-count=0, total-data-files=3
+PASS lake.quarantine.events: run 2 removed as many rows as it added
+PASS lake.quarantine.events: month run equals the same month from the earlier build
+PASS lake.curated.order_lines: run 1 220811:700063232351866124980:7100787131662857806 == run 2 220811:700063232351866124980:7100787131662857806
+     run 2 snapshot: added-records=220811, deleted-records=220811, total-records=5089479, changed-partition-count=1, total-data-files=24
+PASS lake.curated.order_lines: run 2 removed as many rows as it added
+PASS lake.curated.order_lines: month run equals the same month from the earlier build
+PASS lake.quarantine.orders: run 1 220811:2172402397084855401078:-9060605124792115792 == run 2 220811:2172402397084855401078:-9060605124792115792
+     run 2 snapshot: added-records=220811, deleted-records=220811, total-records=220811, changed-partition-count=1, total-data-files=1
+PASS lake.quarantine.orders: run 2 removed as many rows as it added
+PASS lake.quarantine.orders: month run equals the same month from the earlier build
+PASS lake.curated.corrections_applied: run 1 0:None:None == run 2 0:None:None
+     run 2 snapshot: added-records=None, deleted-records=None, total-records=1884, changed-partition-count=0, total-data-files=1
+PASS lake.curated.corrections_applied: run 2 removed as many rows as it added
+PASS lake.curated.corrections_applied: month run equals the same month from the earlier build
+PASS lake.quarantine.corrections: run 1 7:-2208544818358950989:3333950911711639283 == run 2 7:-2208544818358950989:3333950911711639283
+     run 2 snapshot: added-records=7, deleted-records=7, total-records=7, changed-partition-count=1, total-data-files=4
+PASS lake.quarantine.corrections: run 2 removed as many rows as it added
+PASS lake.quarantine.corrections: month run equals the same month from the earlier build
+PASS lake.curated.promo_report: run 1 74:-72583421483413121323:-525904344225346785 == run 2 74:-72583421483413121323:-525904344225346785
+     run 2 snapshot: added-records=74, deleted-records=74, total-records=74, changed-partition-count=1, total-data-files=1
+PASS lake.curated.promo_report: run 2 removed as many rows as it added
+PASS lake.curated.promo_report: month run equals the same month from the earlier build
+PASS promo_is_current after run 2: built from (1258444642405507365, 500813223619876342); live (1258444642405507365, 500813223619876342)
+PASS lake.curated.events: files of other months untouched (158)
+PASS lake.quarantine.events: files of other months untouched (3)
+PASS lake.curated.order_lines: files of other months untouched (23)
+PASS lake.quarantine.orders: files of other months untouched (0)
+PASS lake.curated.corrections_applied: files of other months untouched (1)
+RESULT PASS

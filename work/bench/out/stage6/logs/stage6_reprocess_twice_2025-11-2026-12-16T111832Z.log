@@ -1,0 +1,119 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 11:18:34 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 11:18:36 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 11:18:36 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 11:18:36 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 11:18:36 INFO ResourceUtils: ==============================================================
+26/12/16 11:18:36 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 11:18:36 INFO ResourceUtils: ==============================================================
+26/12/16 11:18:36 INFO SparkContext: Submitted application: reprocess_twice
+26/12/16 11:18:36 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 11:18:36 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 11:18:36 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 11:18:36 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 11:18:36 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 11:18:36 INFO Utils: Successfully started service 'sparkDriver' on port 46109.
+26/12/16 11:18:36 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 11:18:36 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 11:18:36 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 11:18:36 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 11:18:36 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 11:18:37 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-39303162-d39a-41c6-9d12-e845a681b895
+26/12/16 11:18:37 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 11:18:37 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 11:18:37 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 11:18:37 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://d1cda63c072c:46109/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797419916385
+26/12/16 11:18:37 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 11:18:37 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 11:18:37 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 11:18:37 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 11:18:37 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 11:18:37 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 11:18:37 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 11:18:37 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 11:18:37 INFO Executor: Starting executor ID driver on host d1cda63c072c
+26/12/16 11:18:37 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 11:18:37 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 11:18:37 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 11:18:37 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/16 11:18:37 INFO Executor: Fetching spark://d1cda63c072c:46109/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797419916385
+26/12/16 11:18:37 INFO TransportClientFactory: Successfully created connection to d1cda63c072c/172.20.0.2:46109 after 26 ms (0 ms spent in bootstraps)
+26/12/16 11:18:37 INFO Utils: Fetching spark://d1cda63c072c:46109/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-57ca8002-783a-49a2-974a-1f1c52196339/userFiles-ac3c14a2-9582-48f6-befe-54809cf8fe55/fetchFileTemp12251121782188794783.tmp
+26/12/16 11:18:38 INFO Executor: Adding file:/tmp/spark-57ca8002-783a-49a2-974a-1f1c52196339/userFiles-ac3c14a2-9582-48f6-befe-54809cf8fe55/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 11:18:38 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42419.
+26/12/16 11:18:38 INFO NettyBlockTransferService: Server created on d1cda63c072c:42419
+26/12/16 11:18:38 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 11:18:38 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d1cda63c072c, 42419, None)
+26/12/16 11:18:38 INFO BlockManagerMasterEndpoint: Registering block manager d1cda63c072c:42419 with 2.2 GiB RAM, BlockManagerId(driver, d1cda63c072c, 42419, None)
+26/12/16 11:18:38 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d1cda63c072c, 42419, None)
+26/12/16 11:18:38 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d1cda63c072c, 42419, None)
+26/12/16 11:18:38 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797419917621/events_1_local-1797419917621.zstd
+   wrote lake.curated.events: 4,670,547 rows, snapshot 7703025816775519323
+   wrote lake.quarantine.events: 0 rows, snapshot 5859740600850862095
+   wrote lake.curated.order_lines: 220,811 rows, snapshot 4318774117431212238
+   wrote lake.quarantine.orders: 220,811 rows, snapshot 2356082897513577375
+   wrote lake.curated.corrections_applied: 0 rows, snapshot 5345718856945346080
+   wrote lake.quarantine.corrections: 7 rows, snapshot 3799007512947463554
+[TIME] inner curate work_seconds=67.8
+[DONE] curate 2025-11 run_id=curate-20261216T111856Z-00860c rows_in=5,112,169 rows_out=4,891,358 rows_quarantined=220,811 seconds=68.5
+   wrote lake.ops.coverage_gaps: 2 rows, snapshot 5261788271906038241
+   suspect lines: promo table ANTI flag = 0, flag ANTI promo table = 0, different GHS = 0
+   wrote lake.curated.promo_report: 74 rows, snapshot 7061826692251355047
+   /home/jovyan/work/out/promo_report.csv
+[TIME] inner promo_table work_seconds=51.2
+[DONE] promo_table full run_id=promo_table-20261216T112004Z-177f3c rows_in=112,582,789 rows_out=74 rows_quarantined=0 seconds=51.8
+[TIME] outer reprocess_month work_seconds=120.3
+[DONE] reprocess_month 2025-11 run_id=reprocess_month-20261216T111855Z-a26c58 rows_in=5,112,169 rows_out=4,891,358 rows_quarantined=220,811 seconds=121.2
+   wrote lake.curated.events: 4,670,547 rows, snapshot 1258444642405507365
+   wrote lake.quarantine.events: 0 rows, snapshot 4828434140683736838
+   wrote lake.curated.order_lines: 220,811 rows, snapshot 500813223619876342
+   wrote lake.quarantine.orders: 220,811 rows, snapshot 3677251155450859999
+   wrote lake.curated.corrections_applied: 0 rows, snapshot 7419986696356629752
+   wrote lake.quarantine.corrections: 7 rows, snapshot 3348212267753423255
+[TIME] inner curate work_seconds=48.6
+[DONE] curate 2025-11 run_id=curate-20261216T112102Z-bd0397 rows_in=5,112,169 rows_out=4,891,358 rows_quarantined=220,811 seconds=49.0
+   wrote lake.ops.coverage_gaps: 2 rows, snapshot 7438082316844544921
+   suspect lines: promo table ANTI flag = 0, flag ANTI promo table = 0, different GHS = 0
+   wrote lake.curated.promo_report: 74 rows, snapshot 1759479656527253164
+   /home/jovyan/work/out/promo_report.csv
+[TIME] inner promo_table work_seconds=41.5
+[DONE] promo_table full run_id=promo_table-20261216T112151Z-0202c2 rows_in=112,582,789 rows_out=74 rows_quarantined=0 seconds=41.9
+[TIME] outer reprocess_month work_seconds=91.0
+[DONE] reprocess_month 2025-11 run_id=reprocess_month-20261216T112102Z-d242bc rows_in=5,112,169 rows_out=4,891,358 rows_quarantined=220,811 seconds=91.3
+A13 reprocess twice, month 2025-11, prefix ''
+PASS lake.curated.events: run 1 4670547:-12066732067812646588610:-5519237834067310462 == run 2 4670547:-12066732067812646588610:-5519237834067310462
+     run 2 snapshot: added-records=4670547, deleted-records=4670547, total-records=107493310, changed-partition-count=1, total-data-files=165
+PASS lake.curated.events: run 2 removed as many rows as it added
+PASS lake.curated.events: month run equals the same month from the earlier build
+PASS lake.quarantine.events: run 1 0:None:None == run 2 0:None:None
+     run 2 snapshot: added-records=None, deleted-records=None, total-records=430078, changed-partition-count=0, total-data-files=3
+PASS lake.quarantine.events: run 2 removed as many rows as it added
+PASS lake.quarantine.events: month run equals the same month from the earlier build
+PASS lake.curated.order_lines: run 1 220811:700063232351866124980:7100787131662857806 == run 2 220811:700063232351866124980:7100787131662857806
+     run 2 snapshot: added-records=220811, deleted-records=220811, total-records=5089479, changed-partition-count=1, total-data-files=24
+PASS lake.curated.order_lines: run 2 removed as many rows as it added
+PASS lake.curated.order_lines: month run equals the same month from the earlier build
+PASS lake.quarantine.orders: run 1 220811:2172402397084855401078:-9060605124792115792 == run 2 220811:2172402397084855401078:-9060605124792115792
+     run 2 snapshot: added-records=220811, deleted-records=220811, total-records=220811, changed-partition-count=1, total-data-files=1
+PASS lake.quarantine.orders: run 2 removed as many rows as it added
+PASS lake.quarantine.orders: month run equals the same month from the earlier build
+PASS lake.curated.corrections_applied: run 1 0:None:None == run 2 0:None:None
+     run 2 snapshot: added-records=None, deleted-records=None, total-records=1884, changed-partition-count=0, total-data-files=1
+PASS lake.curated.corrections_applied: run 2 removed as many rows as it added
+PASS lake.curated.corrections_applied: month run equals the same month from the earlier build
+PASS lake.quarantine.corrections: run 1 7:-2208544818358950989:3333950911711639283 == run 2 7:-2208544818358950989:3333950911711639283
+     run 2 snapshot: added-records=7, deleted-records=7, total-records=7, changed-partition-count=1, total-data-files=4
+PASS lake.quarantine.corrections: run 2 removed as many rows as it added
+PASS lake.quarantine.corrections: month run equals the same month from the earlier build
+PASS lake.curated.promo_report: run 1 74:-72583421483413121323:-525904344225346785 == run 2 74:-72583421483413121323:-525904344225346785
+     run 2 snapshot: added-records=74, deleted-records=74, total-records=74, changed-partition-count=1, total-data-files=1
+PASS lake.curated.promo_report: run 2 removed as many rows as it added
+PASS lake.curated.promo_report: month run equals the same month from the earlier build
+PASS promo_is_current after run 2: built from (1258444642405507365, 500813223619876342); live (1258444642405507365, 500813223619876342)
+PASS lake.curated.events: files of other months untouched (158)
+PASS lake.quarantine.events: files of other months untouched (3)
+PASS lake.curated.order_lines: files of other months untouched (23)
+PASS lake.quarantine.orders: files of other months untouched (0)
+PASS lake.curated.corrections_applied: files of other months untouched (1)
+RESULT PASS

@@ -1,0 +1,2 @@
+case=stage6_promo_check | kind=warm | started_utc=2026-12-16T11:18:14Z | seconds=16.8 | exit=0 | rows_in= | rows_out= | rows_quarantined= | bytes_read=18440 | bytes_written=0 | shuffle_write=68 | disk_spill=0 | cpu_mean_pct=182 | cpu_peak_pct=239 | mem_peak_mib=871 | samples=9 | command=jobs/promo_table.py --check | work_s=0 | overhead_s=16.8 | other_spark=False | stages=
+MEDIAN stage6_promo_check warm of 1: 16.8 s

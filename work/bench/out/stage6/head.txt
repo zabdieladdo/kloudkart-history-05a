@@ -1,0 +1,2 @@
+HEAD d378eddeb1688141e6dc83c028fa70e21eaf4c6c (chore/tidy-baseline-evidence); code identical to 302c39d: yes
+Spark 4.1.2, Iceberg 1.11.0
