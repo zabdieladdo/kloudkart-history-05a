@@ -272,7 +272,7 @@ def r2():
     def stages(nm, counts):
         prev = None
         for st, n in counts:
-            rows.append([f"{nm}: {st}", n, 0 if prev is None else n - prev, "TODO(learner)"])
+            rows.append([f"{nm}: {st}", n, 0 if prev is None else n - prev, "reasons: see work/out/reconciliation.csv"])
             prev = n
 
     o1 = orders.where(inwin("order_ts"))
