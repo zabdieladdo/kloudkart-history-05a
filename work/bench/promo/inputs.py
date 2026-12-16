@@ -3,11 +3,12 @@
 N months = event folders dated from the start of the history up to month N (old layout: folder month; new layout: ingest_date month), and the
 order exports that were on disk one month later (export for month M is dated M+1). Folder choice only picks the input size: neither engine
 filters rows by month, as the analyst's script does not. `full` = every file. `3x` = the full list three times (SYNTHETIC)."""
+
 import glob
 import os
 
 DATA = os.environ.get("KK_DATA", "/home/jovyan/data/history")
-FIRST = 2024 * 12 + 9                               # 2024-10 as a month number
+FIRST = 2024 * 12 + 9  # 2024-10 as a month number
 SIZES = ("1", "3", "6", "12", "24", "full", "3x")
 
 
@@ -17,7 +18,7 @@ def _month(text):
 
 def files(size):
     """(event files, order files, copies)"""
-    last = 10 ** 6 if size in ("full", "3x") else FIRST + int(size) - 1
+    last = 10**6 if size in ("full", "3x") else FIRST + int(size) - 1
     ev, od = [], []
     for f in sorted(glob.glob(f"{DATA}/clickstream/**/*.parquet", recursive=True)):
         if "ingest_date=" in f:
@@ -36,8 +37,12 @@ def files(size):
 def write_report(path, promos, counts, orders):
     """Same columns as the analyst's report. counts: code -> (views, carts, buys); orders: code -> (distinct orders, revenue in pesewas)."""
     with open(path, "w") as out:
-        out.write("promo_code,category,starts_at,views,cart_adds,purchases,orders,revenue_ghs,view_to_buy\n")
+        out.write(
+            "promo_code,category,starts_at,views,cart_adds,purchases,orders,revenue_ghs,view_to_buy\n"
+        )
         for code, cat, start in promos:
             v, c, b = counts.get(code, (0, 0, 0))
             n, p = orders.get(code, (0, 0))
-            out.write(f"{code},{cat},{start},{v},{c},{b},{n},{p / 100:.2f},{round(b / v, 4) if v else ''}\n")
+            out.write(
+                f"{code},{cat},{start},{v},{c},{b},{n},{p / 100:.2f},{round(b / v, 4) if v else ''}\n"
+            )

@@ -14,6 +14,7 @@ Run inside the spark container with no other Spark application running:
 
 Exit codes: 0 success, 2 refused, 1 unexpected error.
 """
+
 import argparse
 import json
 import os
@@ -46,16 +47,21 @@ def inside(path, location):
 
 def parse_cutoff(text):
     try:
-        cutoff = datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        cutoff = datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=timezone.utc
+        )
     except ValueError:
         raise Refused("cutoff must look like 2026-12-14T15:09:47Z (UTC)")
     if cutoff > utc_now():
-        raise Refused("cutoff is in the future; use a time just after the failed writer stopped")
+        raise Refused(
+            "cutoff is in the future; use a time just after the failed writer stopped"
+        )
     return cutoff
 
 
 class Collector:
     """Records candidate paths; deletes nothing."""
+
     def __init__(self):
         self.paths = set()
         self.lock = Lock()
@@ -70,6 +76,7 @@ class Collector:
 
 class Deleter:
     """Deletes only approved, unreferenced paths inside the table location."""
+
     def __init__(self, file_io, approved, referenced, location):
         self.file_io = file_io
         self.approved = approved
@@ -83,7 +90,11 @@ class Deleter:
         raw = str(path)
         p = canon(raw)
         with self.lock:
-            if p not in self.approved or p in self.referenced or not inside(p, self.location):
+            if (
+                p not in self.approved
+                or p in self.referenced
+                or not inside(p, self.location)
+            ):
                 self.blocked.add(p)
                 return
             self.file_io.deleteFile(raw)
@@ -138,11 +149,15 @@ def run(args, spark):
     jvm = spark._jvm
     ensure_callback_server_started(spark.sparkContext._gateway)
 
-    table = jvm.org.apache.iceberg.spark.Spark3Util.loadIcebergTable(spark._jsparkSession, args.table)
+    table = jvm.org.apache.iceberg.spark.Spark3Util.loadIcebergTable(
+        spark._jsparkSession, args.table
+    )
     location = canon(table.location())
     snapshot = current_snapshot(table)
     if snapshot != args.expected_snapshot:
-        raise Refused(f"current snapshot {snapshot} != expected {args.expected_snapshot}")
+        raise Refused(
+            f"current snapshot {snapshot} != expected {args.expected_snapshot}"
+        )
 
     referenced = referenced_files(spark, args.table)
 
@@ -172,7 +187,9 @@ def run(args, spark):
         print("Candidates:", len(candidates))
         print("Candidate bytes:", total)
         print("Manifest written:", args.manifest)
-        print("Nothing was deleted. Review the manifest and set approved_by before using --mode remove.")
+        print(
+            "Nothing was deleted. Review the manifest and set approved_by before using --mode remove."
+        )
         return
 
     # remove
@@ -185,7 +202,9 @@ def run(args, spark):
     if manifest.get("cutoff_utc") != args.cutoff_utc:
         raise Refused("manifest cutoff does not match --cutoff-utc")
     if not manifest.get("approved_by"):
-        raise Refused("manifest is not approved: set approved_by after reviewing the candidates")
+        raise Refused(
+            "manifest is not approved: set approved_by after reviewing the candidates"
+        )
     approved = {canon(c["path"]) for c in manifest.get("candidates", [])}
     if not approved:
         raise Refused("manifest has no candidates")
@@ -209,9 +228,13 @@ def run(args, spark):
     deleter = Deleter(table.io(), approved, referenced, location)
     action(spark, jvm, table, cutoff_ms, deleter)
     if deleter.blocked:
-        raise Refused(f"blocked paths: {sorted(deleter.blocked)}; {len(deleter.deleted)} already removed; inspect before any rerun")
+        raise Refused(
+            f"blocked paths: {sorted(deleter.blocked)}; {len(deleter.deleted)} already removed; inspect before any rerun"
+        )
     if deleter.deleted != approved:
-        raise Refused(f"incomplete deletion: {len(deleter.deleted)} of {len(approved)} removed; inspect before any rerun")
+        raise Refused(
+            f"incomplete deletion: {len(deleter.deleted)} of {len(approved)} removed; inspect before any rerun"
+        )
 
     if current_snapshot(table) != args.expected_snapshot:
         raise Refused("snapshot changed after cleanup")
@@ -232,9 +255,13 @@ def run(args, spark):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--mode", required=True, choices=["discover", "remove"])
-    ap.add_argument("--table", required=True, help="three-part name, e.g. lake.kk.curated_orders")
+    ap.add_argument(
+        "--table", required=True, help="three-part name, e.g. lake.kk.curated_orders"
+    )
     ap.add_argument("--cutoff-utc", required=True)
     ap.add_argument("--expected-snapshot", required=True, type=int)
     ap.add_argument("--manifest", required=True)
@@ -246,6 +273,7 @@ def main():
         if not re.fullmatch(r"[A-Za-z0-9_]+\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+", args.table):
             raise Refused("table must be a three-part name: catalog.namespace.table")
         from pyspark.sql import SparkSession
+
         spark = SparkSession.builder.appName("orphan_cleanup").getOrCreate()
         spark.sparkContext.setLogLevel("WARN")
         stamp(f"started mode={args.mode} table={args.table}")

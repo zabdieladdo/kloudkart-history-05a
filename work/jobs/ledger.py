@@ -4,6 +4,7 @@ The catalog is a file-system one and is not safe for two writers, so every job t
 fails at once if it is held. A killed job leaves its lock behind on purpose; after checking, release it with:
   spark-submit /home/jovyan/work/jobs/ledger.py --release-stale
 """
+
 import argparse
 import json
 import os
@@ -15,12 +16,20 @@ from pyspark.sql import functions as F
 
 import common as C
 
-LOCK = f"{C.LAKE_ROOT}/pipeline.lock"       # one lock for the whole catalog, test prefixes included
+LOCK = f"{C.LAKE_ROOT}/pipeline.lock"  # one lock for the whole catalog, test prefixes included
 
 
 def lit(v):
     """SQL literal. Bound parameters (spark.sql(..., args=)) fail here with UNBOUND_SQL_PARAMETER once the Iceberg extensions are loaded."""
-    return "NULL" if v is None else str(v) if isinstance(v, int) else "'" + str(v).replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ") + "'"
+    return (
+        "NULL"
+        if v is None
+        else str(v)
+        if isinstance(v, int)
+        else "'"
+        + str(v).replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ")
+        + "'"
+    )
 
 
 class WriterBusy(Exception):
@@ -29,6 +38,7 @@ class WriterBusy(Exception):
 
 class PromoStale(Exception):
     """The curated tables were written but the promotion table was not refreshed. The job fails with this status in the ledger."""
+
     ledger_status = "PROMO_STALE"
 
 
@@ -55,15 +65,24 @@ def acquire(run_id):
     st = lock_state()
     if st and st[1] and st[0]["pid"] == os.getpid():
         return False
-    me = {"run_id": run_id, "pid": os.getpid(), "start_ticks": _start_ticks(os.getpid()), "since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    me = {
+        "run_id": run_id,
+        "pid": os.getpid(),
+        "start_ticks": _start_ticks(os.getpid()),
+        "since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
     tmp = f"{LOCK}.{os.getpid()}"
     with open(tmp, "w") as f:
         json.dump(me, f)
     try:
-        os.link(tmp, LOCK)                  # atomic: fails if the lock exists, and is never seen half-written
+        os.link(
+            tmp, LOCK
+        )  # atomic: fails if the lock exists, and is never seen half-written
     except FileExistsError:
         d, alive = lock_state() or ({}, False)
-        raise WriterBusy(f"lock held by {d} ({'running' if alive else 'process gone: check the tables, then ledger.py --release-stale'})") from None
+        raise WriterBusy(
+            f"lock held by {d} ({'running' if alive else 'process gone: check the tables, then ledger.py --release-stale'})"
+        ) from None
     finally:
         os.unlink(tmp)
     return True
@@ -100,22 +119,36 @@ def job(name, args=""):
         spark = C.get_spark(name)
         C.ensure_table(spark, "ops.run_ledger")
         led = C.table("ops.run_ledger")
-        spark.sql(f"INSERT INTO {led} VALUES ({lit(run_id)}, {lit(name)}, {lit(args)}, current_timestamp(), NULL, 'RUNNING', NULL, NULL, NULL, NULL, NULL)")
+        spark.sql(
+            f"INSERT INTO {led} VALUES ({lit(run_id)}, {lit(name)}, {lit(args)}, current_timestamp(), NULL, 'RUNNING', NULL, NULL, NULL, NULL, NULL)"
+        )
         run = Run(spark, run_id)
 
         def close(status, err=None):
-            spark.sql(f"UPDATE {led} SET ended_at = current_timestamp(), status = {lit(status)}, rows_in = {run.rows_in}, rows_out = {run.rows_out}, "
-                      f"rows_quarantined = {run.rows_quarantined}, snapshot_ids = {lit(json.dumps(run.snapshots))}, error = {lit(err)} WHERE run_id = {lit(run_id)}")
+            spark.sql(
+                f"UPDATE {led} SET ended_at = current_timestamp(), status = {lit(status)}, rows_in = {run.rows_in}, rows_out = {run.rows_out}, "
+                f"rows_quarantined = {run.rows_quarantined}, snapshot_ids = {lit(json.dumps(run.snapshots))}, error = {lit(err)} WHERE run_id = {lit(run_id)}"
+            )
+
         t1 = time.time()
         try:
             yield run
         except BaseException as e:
-            close(getattr(e, "ledger_status", "FAILED"), f"{type(e).__name__}: {str(e)[:500]}")
+            close(
+                getattr(e, "ledger_status", "FAILED"),
+                f"{type(e).__name__}: {str(e)[:500]}",
+            )
             raise
-        print(f"[TIME] {'outer' if outer else 'inner'} {name} work_seconds={time.time() - t1:.1f}", flush=True)
+        print(
+            f"[TIME] {'outer' if outer else 'inner'} {name} work_seconds={time.time() - t1:.1f}",
+            flush=True,
+        )
         close("SUCCEEDED")
-        print(f"[DONE] {name} {args} run_id={run_id} rows_in={run.rows_in:,} rows_out={run.rows_out:,} "
-              f"rows_quarantined={run.rows_quarantined:,} seconds={time.time() - t0:.1f}", flush=True)
+        print(
+            f"[DONE] {name} {args} run_id={run_id} rows_in={run.rows_in:,} rows_out={run.rows_out:,} "
+            f"rows_quarantined={run.rows_quarantined:,} seconds={time.time() - t0:.1f}",
+            flush=True,
+        )
     finally:
         if outer:
             release(run_id)
@@ -135,6 +168,10 @@ if __name__ == "__main__":
     s = C.get_spark("ledger")
     if s.catalog.tableExists(C.table("ops.run_ledger")):
         if a.release_stale and st:
-            s.sql(f"UPDATE {C.table('ops.run_ledger')} SET status = 'INTERRUPTED', ended_at = current_timestamp() WHERE status = 'RUNNING' AND run_id = {lit(st[0]['run_id'])}")
-        s.table(C.table("ops.run_ledger")).orderBy(F.desc("started_at")).drop("snapshot_ids").show(20, False)
+            s.sql(
+                f"UPDATE {C.table('ops.run_ledger')} SET status = 'INTERRUPTED', ended_at = current_timestamp() WHERE status = 'RUNNING' AND run_id = {lit(st[0]['run_id'])}"
+            )
+        s.table(C.table("ops.run_ledger")).orderBy(F.desc("started_at")).drop(
+            "snapshot_ids"
+        ).show(20, False)
     s.stop()
