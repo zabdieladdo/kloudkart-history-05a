@@ -8,7 +8,7 @@ Adwoa's original reporting script exceeds the memory available on her 2 CPU / 2 
 
 ## Attempt 1 (rejected): project only the key columns in reconcile.py
 
-**Prediction (before the run):** I expected projecting only the required columns before the left anti joins to reduce shuffle volume, memory consumption and disk spill, resulting in faster reconciliation without changing its output. The idea was proposed by Claude and I adopted it without first checking the query plan; this is recorded in the AI-use log.
+**Prediction (before the run):** I expected projecting only the required columns before the left anti joins to reduce shuffle volume, memory consumption and disk spill, resulting in faster reconciliation without changing its output. The idea was proposed by Claude and I adopted it without first checking the query plan.
 
 **Change:** Two lines in `trace()`: select only the join keys and the reason before each left anti join.
 
