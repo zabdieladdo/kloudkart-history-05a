@@ -14,7 +14,10 @@ from pyspark.sql import functions as F
 import common as C
 from ledger import acquire, release
 
-SNAPSHOT_DAYS = 7                                  # [Assumption] TODO(learner): how far back must a rollback or a Finance audit reach?
+# 7 days, at least 5 snapshots. Raw is read-only and a rebuild takes about 15 min, so snapshots serve rollback and drill evidence, not audit
+# (curated.corrections_applied serves Finance audit). Indefinite retention is rejected: every rebuild rewrites whole tables, so storage grows without
+# bound. Expiry stays off on full tables until drill 1 is over. Record snapshot ids in each post-mortem before they expire.
+SNAPSHOT_DAYS = 7
 KEEP_SNAPSHOTS = 5                                 # [Assumption] never fewer than this per table
 ORPHAN_DAYS = 3                                    # Iceberg's default; 1.11.0 refuses less than 24 hours
 SMALL_FILE_BYTES = 384 * 1024 * 1024               # 75% of the 512 MB target, the size below which rewrite_data_files picks a file
