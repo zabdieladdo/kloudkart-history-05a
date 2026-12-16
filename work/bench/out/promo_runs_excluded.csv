@@ -1,0 +1,9 @@
+config,size,dedupe,kind,run,started_utc,seconds,work_s,exit,oom_kill,cpu_mean_pct,anon_peak_mib,mem_peak_mib,mem_idle_mib,rss_peak_mib,other_cpu_pct,samples,report_sha,why
+pandas_2cpu_2gb,24,yes,cold,1,2026-12-15T18:59:58Z,25.7,25.2,0,0,103,389,465,7,439,51,256,7841a004bb,laptop slept during one run of this case; whole case rerun
+pandas_2cpu_2gb,24,yes,warm,1,2026-12-15T19:00:25Z,20.6,19.9,0,0,120,367,373,7,439,55,205,7841a004bb,laptop slept during one run of this case; whole case rerun
+pandas_2cpu_2gb,24,yes,warm,2,2026-12-15T19:00:48Z,290.1,289.1,0,0,11,363,368,7,441,6,260,7841a004bb,laptop slept during one run of this case; whole case rerun
+pandas_2cpu_2gb,24,yes,warm,3,2026-12-15T19:05:40Z,19.5,18.9,0,0,120,374,380,7,440,60,194,7841a004bb,laptop slept during one run of this case; whole case rerun
+spark_4cpu_6gb,24,yes,cold,1,2026-12-15T19:07:37Z,51.7,49.1,0,0,353,2494,2710,198,2182,50,512,7841a004bb,laptop slept during one run of this case; whole case rerun
+spark_4cpu_6gb,24,yes,warm,1,2026-12-15T19:08:29Z,52.6,49.8,0,0,352,2618,4115,298,2321,45,521,7841a004bb,laptop slept during one run of this case; whole case rerun
+spark_4cpu_6gb,24,yes,warm,2,2026-12-15T19:09:22Z,51.5,48.4,0,0,351,2234,3730,1574,1939,41,510,7841a004bb,laptop slept during one run of this case; whole case rerun
+spark_4cpu_6gb,24,yes,warm,3,2026-12-15T19:10:14Z,1897.5,1894.0,0,0,13,2845,4342,1574,2538,0,665,7841a004bb,laptop slept during one run of this case; whole case rerun

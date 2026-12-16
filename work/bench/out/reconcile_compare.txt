@@ -1,0 +1,10 @@
+before vs after reconciliation.csv
+rows (with header): 12 / 12
+byte-identical
+identical after sorting all rows on all columns
+7202238a3067a82ef7f46d9975420f90b1926d6ecd978846595bc742b7a63e42  work/bench/out/reconciliation_before.csv
+7202238a3067a82ef7f46d9975420f90b1926d6ecd978846595bc742b7a63e42  work/out/reconciliation.csv
+186492164c9bff135b36f710dcd198e5901a090a47ac14a64206abcb5c02063a  work/bench/probes/reconcile_before.py
+cb154aeea1a732e5ce70fb92c05196dc2f7409661877ab65fcf8603afd668fa7  work/jobs/reconcile.py
+raw 113,235,569 = curated 112,584,673 (orders 5,089,479, corrections 1,884, events 107,493,310) + removed with a reason 650,896; unexplained 0
+The tested after version (sha256 cb154aeea1a732e5ce70fb92c05196dc2f7409661877ab65fcf8603afd668fa7) is saved as work/bench/probes/reconcile_after_attempt.py; work/jobs/reconcile.py was reverted to the before version.

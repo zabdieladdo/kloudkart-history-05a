@@ -1,0 +1,50 @@
+## file list
+[FILES] curated.events snapshot=5366600483348823396 data=163 delete=0 rows=107,493,310 bytes=1,462,196,610
+[FILES] curated.order_lines snapshot=785952191453043844 data=54 delete=0 rows=5,089,479 bytes=115,017,828
+[FILES] curated.promotions snapshot=7163307652086819699 data=1 delete=0 rows=74 bytes=3,873
+[FILES] curated.products snapshot=8869480022175171342 data=1 delete=0 rows=1,200 bytes=19,925
+[CURRENT] promo_report True built from (5366600483348823396, 785952191453043844); live (5366600483348823396, 785952191453043844)
+[SILENCE >=30min] curated.events 2025-07-12 00:35:57 2025-07-13 23:16:45 46.68 h
+[SILENCE >=30min] curated.order_lines 2025-07-11 23:59:38 2025-07-14 00:00:20 48.01 h
+[SILENCE >=30min] curated.order_lines 2024-11-10 03:49:34 2024-11-10 04:30:23 0.68 h
+[SILENCE >=30min] curated.order_lines 2026-01-09 03:30:17 2026-01-09 04:06:09 0.60 h
+[SILENCE >=30min] curated.order_lines 2025-10-12 03:47:09 2025-10-12 04:21:01 0.56 h
+[SILENCE >=30min] curated.order_lines 2026-01-03 03:33:38 2026-01-03 04:07:16 0.56 h
+[SILENCE >=30min] curated.order_lines 2025-07-03 02:58:10 2025-07-03 03:31:25 0.55 h
+[SILENCE >=30min] curated.order_lines 2025-08-25 03:31:48 2025-08-25 04:04:58 0.55 h
+[SILENCE >=30min] curated.order_lines 2024-10-15 02:54:21 2024-10-15 03:25:47 0.52 h
+evicted 29309 files
+## access_cold 2026-12-16T03:01:34Z
+events=107,493,310 order_lines=5,089,479 ids_held=13,348,898 work_s=16.1 promos=74 cells_compared=1036 different=0 []
+totals over 74 promotions: {'views_all': '5548101', 'cart_adds_all': '761842', 'purchases_all': '372519', 'orders': '201990', 'revenue_ghs_provisional': '462415401.78', 'revenue_ghs_provisional_ex_bulk': '300452082.13'}
+{"seconds": 16.8, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 121, "mem_peak_mib": 603, "anon_peak_mib": 590, "mem_idle_mib": 6, "rss_peak_mib": 654, "samples": 167}
+## access_warm1 2026-12-16T03:01:51Z
+events=107,493,310 order_lines=5,089,479 ids_held=13,348,898 work_s=16.2 promos=74 cells_compared=1036 different=0 []
+totals over 74 promotions: {'views_all': '5548101', 'cart_adds_all': '761842', 'purchases_all': '372519', 'orders': '201990', 'revenue_ghs_provisional': '462415401.78', 'revenue_ghs_provisional_ex_bulk': '300452082.13'}
+{"seconds": 16.9, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 136, "mem_peak_mib": 622, "anon_peak_mib": 616, "mem_idle_mib": 6, "rss_peak_mib": 678, "samples": 168}
+## access_warm2 2026-12-16T03:02:09Z
+events=107,493,310 order_lines=5,089,479 ids_held=13,348,898 work_s=14.3 promos=74 cells_compared=1036 different=0 []
+totals over 74 promotions: {'views_all': '5548101', 'cart_adds_all': '761842', 'purchases_all': '372519', 'orders': '201990', 'revenue_ghs_provisional': '462415401.78', 'revenue_ghs_provisional_ex_bulk': '300452082.13'}
+{"seconds": 14.9, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 133, "mem_peak_mib": 593, "anon_peak_mib": 587, "mem_idle_mib": 7, "rss_peak_mib": 650, "samples": 148}
+## access_warm3 2026-12-16T03:02:25Z
+events=107,493,310 order_lines=5,089,479 ids_held=13,348,898 work_s=14.5 promos=74 cells_compared=1036 different=0 []
+totals over 74 promotions: {'views_all': '5548101', 'cart_adds_all': '761842', 'purchases_all': '372519', 'orders': '201990', 'revenue_ghs_provisional': '462415401.78', 'revenue_ghs_provisional_ex_bulk': '300452082.13'}
+{"seconds": 15.1, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 132, "mem_peak_mib": 594, "anon_peak_mib": 588, "mem_idle_mib": 7, "rss_peak_mib": 647, "samples": 150}
+## access_plain 2026-12-16T03:02:41Z
+events=107,493,310 order_lines=5,089,479 ids_held=0 work_s=10.7 promos=74 cells_compared=1036 different=0 []
+totals over 74 promotions: {'views_all': '5548101', 'cart_adds_all': '761842', 'purchases_all': '372519', 'orders': '201990', 'revenue_ghs_provisional': '462415401.78', 'revenue_ghs_provisional_ex_bulk': '300452082.13'}
+{"seconds": 11.3, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 142, "mem_peak_mib": 469, "anon_peak_mib": 464, "mem_idle_mib": 6, "rss_peak_mib": 533, "samples": 113}
+## access_folder_plain 2026-12-16T03:02:54Z
+folder curated.events: files=960 listed_in_snapshot=163 without_the_needed_columns=0 bytes=8,526,424,603
+folder curated.order_lines: files=260 listed_in_snapshot=54 without_the_needed_columns=1 bytes=667,154,047
+events=631,825,692 order_lines=29,441,641 ids_held=0 work_s=72.2 promos=74 cells_compared=1036 different=888 [('BLACKFRI24', 'views_all', '208228', '1041140'), ('BLACKFRI24', 'views_paid', '207256', '1036280'), ('BLACKFRI24', 'cart_adds_all', '28283', '141415'), ('BLACKFRI24', 'cart_adds_paid', '27929', '139645'), ('BLACKFRI24', 'purchases_all', '13104', '65520')]
+totals over 74 promotions: {'views_all': '35662049', 'cart_adds_all': '4893182', 'purchases_all': '2381291', 'orders': '201990', 'revenue_ghs_provisional': '2901714418.49', 'revenue_ghs_provisional_ex_bulk': '1889287544.83'}
+{"seconds": 72.9, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 130, "mem_peak_mib": 832, "anon_peak_mib": 783, "mem_idle_mib": 6, "rss_peak_mib": 904, "samples": 725}
+## access_folder_dedupe 2026-12-16T03:04:08Z
+folder curated.events: files=960 listed_in_snapshot=163 without_the_needed_columns=0 bytes=8,526,424,603
+folder curated.order_lines: files=260 listed_in_snapshot=54 without_the_needed_columns=1 bytes=667,154,047
+events=631,825,692 order_lines=29,441,641 ids_held=85,755,868 work_s=82.6 promos=74 cells_compared=1036 different=0 []
+totals over 74 promotions: {'views_all': '5548101', 'cart_adds_all': '761842', 'purchases_all': '372519', 'orders': '201990', 'revenue_ghs_provisional': '462415401.78', 'revenue_ghs_provisional_ex_bulk': '300452082.13'}
+{"seconds": 83.2, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 128, "mem_peak_mib": 1467, "anon_peak_mib": 1460, "mem_idle_mib": 7, "rss_peak_mib": 1574, "samples": 828}
+## sleep check since 2026-12-16 03:01:06
+END

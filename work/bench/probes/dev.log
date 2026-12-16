@@ -1,0 +1,50 @@
+Error response from daemon: mount /run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/b607f90b6ec07b80408c0ef493376e062451b2ca61311a2b159832d1af028673:/var/lib/docker/tmp/docker-containerfs-963756108, flags: 0x5000: no such file or directory
+## 4 io
+evicted 29309 files
+wall=0.11s cpu=0.12s io_stall=0.00s | old: files=6 rows=443,222 read_s=0.02 ms_per_file=2.70 disk_MB=0 | orders: files=6 rows=20,709 read_s=0.01 ms_per_file=1.59 disk_MB=0 | everything else=0.08s
+   [io_6_cold] {"seconds": 0.6, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 122, "mem_peak_mib": 80, "anon_peak_mib": 76, "mem_idle_mib": 6, "rss_peak_mib": 147, "samples": 6}
+wall=0.10s cpu=0.11s io_stall=0.00s | old: files=6 rows=443,222 read_s=0.01 ms_per_file=2.31 disk_MB=0 | orders: files=6 rows=20,709 read_s=0.01 ms_per_file=1.41 disk_MB=0 | everything else=0.08s
+   [io_6_warm] {"seconds": 0.7, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 131, "mem_peak_mib": 79, "anon_peak_mib": 74, "mem_idle_mib": 7, "rss_peak_mib": 147, "samples": 6}
+evicted 29309 files
+wall=8.09s cpu=8.31s io_stall=0.00s | new: files=7584 rows=212,001 read_s=6.15 ms_per_file=0.81 disk_MB=0 | old: files=10 rows=713,521 read_s=0.02 ms_per_file=2.14 disk_MB=0 | orders: files=12 rows=43,550 read_s=0.02 ms_per_file=1.25 disk_MB=0 | everything else=1.90s
+   [io_12_cold] {"seconds": 8.6, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 110, "mem_peak_mib": 86, "anon_peak_mib": 81, "mem_idle_mib": 7, "rss_peak_mib": 150, "samples": 86}
+wall=8.60s cpu=8.84s io_stall=0.00s | new: files=7584 rows=212,001 read_s=6.54 ms_per_file=0.86 disk_MB=0 | old: files=10 rows=713,521 read_s=0.02 ms_per_file=2.48 disk_MB=0 | orders: files=12 rows=43,550 read_s=0.02 ms_per_file=1.87 disk_MB=0 | everything else=2.01s
+   [io_12_warm] {"seconds": 9.2, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 109, "mem_peak_mib": 82, "anon_peak_mib": 78, "mem_idle_mib": 7, "rss_peak_mib": 150, "samples": 92}
+evicted 29309 files
+wall=10.85s cpu=11.29s io_stall=0.00s | new: files=9185 rows=1,450,945 read_s=8.18 ms_per_file=0.89 disk_MB=0 | old: files=10 rows=713,521 read_s=0.02 ms_per_file=2.44 disk_MB=0 | orders: files=25 rows=106,023 read_s=0.04 ms_per_file=1.55 disk_MB=0 | everything else=2.62s
+   [io_24_cold] {"seconds": 11.5, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 111, "mem_peak_mib": 83, "anon_peak_mib": 78, "mem_idle_mib": 7, "rss_peak_mib": 150, "samples": 114}
+wall=10.56s cpu=10.89s io_stall=0.00s | new: files=9185 rows=1,450,945 read_s=7.96 ms_per_file=0.87 disk_MB=0 | old: files=10 rows=713,521 read_s=0.03 ms_per_file=2.64 disk_MB=0 | orders: files=25 rows=106,023 read_s=0.04 ms_per_file=1.41 disk_MB=0 | everything else=2.53s
+   [io_24_warm] {"seconds": 11.2, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 110, "mem_peak_mib": 82, "anon_peak_mib": 77, "mem_idle_mib": 7, "rss_peak_mib": 150, "samples": 111}
+## 1 memory: plain but event_id also read
+   [readid_1] {"seconds": 10.5, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 112, "mem_peak_mib": 96, "anon_peak_mib": 91, "mem_idle_mib": 7, "rss_peak_mib": 164, "samples": 105}
+   [readid_2] {"seconds": 10.5, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 111, "mem_peak_mib": 95, "anon_peak_mib": 90, "mem_idle_mib": 7, "rss_peak_mib": 163, "samples": 105}
+   [readid_3] {"seconds": 10.5, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 112, "mem_peak_mib": 95, "anon_peak_mib": 90, "mem_idle_mib": 6, "rss_peak_mib": 163, "samples": 104}
+## 1 distinct full
+size=full parts=1 rows=2,165,073 nulls=0 distinct=2,156,831 removed=8,242 duplicates_inside_one_file=0 duplicates_across_files=8,242 seconds=11
+   ingest_date=2026-02-10/part-00000.parquet rows with a twin: 2086 event_ts 2026-02-09 23:45:25+00:00 to 2026-02-10 23:47:08+00:00
+   ingest_date=2026-02-11/part-00000.parquet rows with a twin: 2854 event_ts 2026-02-10 07:51:53+00:00 to 2026-02-11 23:36:07+00:00
+   ingest_date=2026-02-12/part-00000.parquet rows with a twin: 2895 event_ts 2026-02-09 23:56:29+00:00 to 2026-02-12 23:36:36+00:00
+   ingest_date=2026-02-13/part-00000.parquet rows with a twin: 334 event_ts 2026-02-10 12:46:34+00:00 to 2026-02-12 23:54:18+00:00
+   ingest_date=2026-02-14/part-00000.parquet rows with a twin: 64 event_ts 2026-02-11 09:40:10+00:00 to 2026-02-12 22:21:41+00:00
+   ingest_date=2026-02-15/part-00000.parquet rows with a twin: 9 event_ts 2026-02-12 10:43:47+00:00 to 2026-02-12 23:27:24+00:00
+   ingest_date=2026-02-16/part-00001-resend.parquet rows with a twin: 8242 event_ts 2026-02-09 23:45:25+00:00 to 2026-02-12 23:54:18+00:00
+   [distinct_full] {"seconds": 30.6, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 107, "mem_peak_mib": 177, "anon_peak_mib": 173, "mem_idle_mib": 7, "rss_peak_mib": 244, "samples": 305}
+## 2 unsalted 3x must collapse to full
+   [unsalted] {"seconds": 31.5, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 110, "mem_peak_mib": 148, "anon_peak_mib": 143, "mem_idle_mib": 7, "rss_peak_mib": 215, "samples": 314}
+/tmp/claude-1000/s/430863817791/scratchpad/chk/out/unsalted.csv work/bench/out/promo_results/pandas_2cpu_2gb_full_dedupe.csv differ: byte 121, line 2
+## 2 distinct 3x
+size=3x parts=3 rows=6,495,219 nulls=0 distinct=6,470,493 removed=24,726 duplicates_inside_one_file=0 duplicates_across_files=24,726 seconds=95
+   [distinct_3x] {"seconds": 95.8, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 107, "mem_peak_mib": 251, "anon_peak_mib": 245, "mem_idle_mib": 7, "rss_peak_mib": 312, "samples": 955}
+## 1+2 spark distinct
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chk/s.json'
+cat: /tmp/chk/s.json: No such file or directory
+   
+## 7 live files
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chk/s.json'
+cat: /tmp/chk/s.json: No such file or directory
+   
+Error response from daemon: mount /run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/b607f90b6ec07b80408c0ef493376e062451b2ca61311a2b159832d1af028673:/var/lib/docker/tmp/docker-containerfs-3627930497, flags: 0x5000: no such file or directory
+Error response from daemon: mount /run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/b607f90b6ec07b80408c0ef493376e062451b2ca61311a2b159832d1af028673:/var/lib/docker/tmp/docker-containerfs-550558683, flags: 0x5000: no such file or directory
+## 6 spark 3 months plain
+## sleep check
+END

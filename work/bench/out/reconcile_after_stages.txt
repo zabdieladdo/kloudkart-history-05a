@@ -1,0 +1,94 @@
+## run 1 of 4
+log eventlog_v2_local-1797395297628
+stage | wall_s | tasks | task_s | longest_task_s | gc_s | shuffle_read_MB | shuffle_write_MB | spill_disk_MB | spill_mem_MB | out_MB | peak_exec_MB | name
+18 | 5 | 5 | 19 | 5 | 0 | 91 | 0 | 0 | 0 | 0 | 320 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+28 | 4 | 4 | 14 | 4 | 0 | 91 | 0 | 0 | 0 | 0 | 320 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+75 | 6 | 36 | 24 | 2 | 1 | 0 | 259 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+76 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+77 | 10 | 37 | 39 | 2 | 1 | 0 | 258 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+80 | 23 | 9 | 83 | 11 | 1 | 517 | 0 | 347 | 2,048 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+85 | 6 | 36 | 24 | 1 | 1 | 0 | 259 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+86 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+87 | 8 | 37 | 32 | 2 | 1 | 0 | 258 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+90 | 24 | 9 | 88 | 11 | 1 | 517 | 0 | 347 | 2,048 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+111 | 12 | 71 | 48 | 2 | 1 | 0 | 535 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+112 | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+113 | 19 | 64 | 74 | 3 | 2 | 0 | 545 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+116 | 46 | 19 | 174 | 11 | 1 | 1,080 | 0 | 505 | 4,096 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+121 | 13 | 71 | 51 | 2 | 1 | 0 | 535 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+122 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+123 | 21 | 64 | 83 | 3 | 3 | 0 | 545 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+126 | 47 | 19 | 176 | 11 | 1 | 1,080 | 0 | 505 | 4,096 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+132 | 6 | 64 | 25 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+## run 2 of 4
+log eventlog_v2_local-1797395585525
+stage | wall_s | tasks | task_s | longest_task_s | gc_s | shuffle_read_MB | shuffle_write_MB | spill_disk_MB | spill_mem_MB | out_MB | peak_exec_MB | name
+13 | 3 | 16 | 12 | 2 | 1 | 0 | 46 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+14 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+18 | 5 | 5 | 21 | 5 | 0 | 91 | 0 | 0 | 0 | 0 | 320 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+28 | 4 | 4 | 15 | 4 | 0 | 91 | 0 | 0 | 0 | 0 | 320 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+75 | 6 | 36 | 22 | 1 | 1 | 0 | 259 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+76 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+77 | 9 | 37 | 32 | 2 | 1 | 0 | 258 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+80 | 24 | 9 | 86 | 11 | 1 | 517 | 0 | 347 | 2,048 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+85 | 6 | 36 | 22 | 1 | 0 | 0 | 259 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+86 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+87 | 9 | 37 | 32 | 2 | 2 | 0 | 258 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+90 | 22 | 9 | 82 | 11 | 1 | 517 | 0 | 347 | 2,048 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+111 | 11 | 71 | 44 | 2 | 1 | 0 | 535 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+112 | 11 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+113 | 18 | 64 | 73 | 3 | 2 | 0 | 545 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+116 | 51 | 19 | 192 | 15 | 1 | 1,080 | 0 | 505 | 4,096 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+121 | 12 | 71 | 49 | 2 | 1 | 0 | 535 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+122 | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+123 | 19 | 64 | 75 | 3 | 3 | 0 | 545 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+126 | 47 | 19 | 176 | 12 | 1 | 1,080 | 0 | 505 | 4,096 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+132 | 7 | 64 | 26 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+## run 3 of 4
+log eventlog_v2_local-1797395874338
+stage | wall_s | tasks | task_s | longest_task_s | gc_s | shuffle_read_MB | shuffle_write_MB | spill_disk_MB | spill_mem_MB | out_MB | peak_exec_MB | name
+13 | 3 | 16 | 10 | 1 | 1 | 0 | 46 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+18 | 6 | 4 | 22 | 6 | 1 | 91 | 0 | 0 | 0 | 0 | 320 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+28 | 4 | 4 | 16 | 4 | 0 | 91 | 0 | 0 | 0 | 0 | 320 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+75 | 7 | 36 | 26 | 1 | 1 | 0 | 259 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+76 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+77 | 8 | 37 | 30 | 2 | 1 | 0 | 258 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+80 | 22 | 9 | 78 | 10 | 1 | 517 | 0 | 347 | 2,048 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+85 | 5 | 36 | 20 | 1 | 0 | 0 | 259 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+86 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+87 | 8 | 37 | 30 | 2 | 1 | 0 | 258 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+90 | 22 | 9 | 78 | 10 | 0 | 517 | 0 | 347 | 2,048 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+111 | 12 | 71 | 47 | 2 | 2 | 0 | 535 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+112 | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+113 | 19 | 64 | 73 | 3 | 2 | 0 | 545 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+116 | 45 | 19 | 170 | 11 | 1 | 1,080 | 0 | 505 | 4,096 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+121 | 13 | 71 | 50 | 2 | 2 | 0 | 535 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+122 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+123 | 19 | 64 | 73 | 3 | 2 | 0 | 545 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+126 | 47 | 19 | 178 | 11 | 1 | 1,080 | 0 | 505 | 4,096 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+132 | 7 | 64 | 27 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+## run 4 of 4
+log eventlog_v2_local-1797396155037
+stage | wall_s | tasks | task_s | longest_task_s | gc_s | shuffle_read_MB | shuffle_write_MB | spill_disk_MB | spill_mem_MB | out_MB | peak_exec_MB | name
+13 | 3 | 16 | 11 | 1 | 1 | 0 | 46 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+14 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+18 | 5 | 4 | 19 | 5 | 0 | 91 | 0 | 0 | 0 | 0 | 320 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+28 | 4 | 5 | 15 | 4 | 0 | 91 | 0 | 0 | 0 | 0 | 320 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+75 | 6 | 36 | 24 | 1 | 1 | 0 | 259 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+76 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+77 | 8 | 37 | 31 | 2 | 1 | 0 | 258 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+80 | 22 | 9 | 78 | 10 | 0 | 517 | 0 | 347 | 2,048 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+85 | 6 | 36 | 21 | 1 | 0 | 0 | 259 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+86 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+87 | 8 | 37 | 30 | 2 | 1 | 0 | 258 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+90 | 23 | 9 | 84 | 12 | 1 | 517 | 0 | 347 | 2,048 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+96 | 3 | 37 | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+111 | 13 | 71 | 51 | 2 | 2 | 0 | 535 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+112 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+113 | 19 | 64 | 74 | 3 | 2 | 0 | 545 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+116 | 46 | 19 | 174 | 11 | 1 | 1,080 | 0 | 505 | 4,096 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+121 | 12 | 71 | 46 | 2 | 2 | 0 | 535 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+122 | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+123 | 19 | 64 | 75 | 3 | 2 | 0 | 545 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+126 | 45 | 19 | 168 | 10 | 1 | 1,080 | 0 | 505 | 4,096 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+132 | 6 | 64 | 24 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
