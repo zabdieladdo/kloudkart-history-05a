@@ -1,0 +1,84 @@
+2147483648 0 200000 100000 (laptop memory.max, swap.max, cpu.max)
+# BEFORE
+evicted 29453 files
+## before_raw_history 2026-12-16T04:58:41Z
+exit 137
+events read 9,261,911
+events read 9,263,485
+events read 9,265,060
+{"seconds": 22.7, "exit": 137, "oom_kill": 1, "cpu_mean_pct": 150, "mem_peak_mib": 2045, "anon_peak_mib": 2033, "mem_idle_mib": 7, "rss_peak_mib": 2105, "samples": 226}
+## before_s0032 2026-12-16T04:59:05Z
+exit 137
+events read 3,285,763
+events read 3,410,701
+events read 3,463,179
+{"seconds": 37.7, "exit": 137, "oom_kill": 1, "cpu_mean_pct": 136, "mem_peak_mib": 2046, "anon_peak_mib": 2027, "mem_idle_mib": 7, "rss_peak_mib": 2104, "samples": 375}
+# AFTER
+--snapshot curated.events=5366600483348823396
+--snapshot curated.order_lines=785952191453043844
+--snapshot curated.promotions=7163307652086819699
+--snapshot curated.products=8869480022175171342
+evicted 29453 files
+## export_1 2026-12-16T05:00:08Z
+exit 0
+   curated.events snapshot 5366600483348823396 (current): 163 data files, 0 delete files
+   curated.order_lines snapshot 785952191453043844 (current): 54 data files, 0 delete files
+   curated.promotions snapshot 7163307652086819699 (current): 1 data files, 0 delete files
+   curated.products snapshot 8869480022175171342 (current): 1 data files, 0 delete files
+   curated.events: 163 files, 107,493,310 rows, 1,462,196,610 bytes
+   curated.order_lines: 54 files, 5,089,479 rows, 115,017,828 bytes
+   curated.promotions: 1 files, 74 rows, 3,873 bytes
+   curated.products: 1 files, 1,200 rows, 19,925 bytes
+[EXPORTED] /home/jovyan/work/exports/curated_e5366600483348823396_o785952191453043844: 219 files, 1,577,238,236 bytes, manifest sha256 c1184973c4d47850814665924a9c69badc380fbd415e72edf750afb65370584d
+{"seconds": 16.5, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 229, "mem_peak_mib": 1091, "anon_peak_mib": 861, "mem_idle_mib": 218, "rss_peak_mib": 653, "samples": 164}
+c1184973c4d47850814665924a9c69badc380fbd415e72edf750afb65370584d  work/exports/curated_e5366600483348823396_o785952191453043844/manifest.json
+## export_2 2026-12-16T05:00:25Z
+exit 0
+   curated.events snapshot 5366600483348823396 (current): 163 data files, 0 delete files
+   curated.order_lines snapshot 785952191453043844 (current): 54 data files, 0 delete files
+   curated.promotions snapshot 7163307652086819699 (current): 1 data files, 0 delete files
+   curated.products snapshot 8869480022175171342 (current): 1 data files, 0 delete files
+   curated.events: 163 files, 107,493,310 rows, 1,462,196,610 bytes
+   curated.order_lines: 54 files, 5,089,479 rows, 115,017,828 bytes
+   curated.promotions: 1 files, 74 rows, 3,873 bytes
+   curated.products: 1 files, 1,200 rows, 19,925 bytes
+[UNCHANGED] /home/jovyan/work/exports/curated_e5366600483348823396_o785952191453043844: 219 files, 1,577,238,236 bytes, manifest sha256 c1184973c4d47850814665924a9c69badc380fbd415e72edf750afb65370584d
+{"seconds": 13.2, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 238, "mem_peak_mib": 3996, "anon_peak_mib": 848, "mem_idle_mib": 327, "rss_peak_mib": 633, "samples": 131}
+c1184973c4d47850814665924a9c69badc380fbd415e72edf750afb65370584d  work/exports/curated_e5366600483348823396_o785952191453043844/manifest.json
+second export: no file in the folder was rewritten
+files 219, parquet bytes 1577238236
+## curated.promo_report through Spark, for the comparison
+[CURRENT] promo_report True built from (5366600483348823396, 785952191453043844); live (5366600483348823396, 785952191453043844)
+evicted 220 files of /home/jovyan/work/exports
+## after_cold 2026-12-16T05:01:03Z
+exit 0
+wrote 74 promotions to /home/jovyan/work/bench/out/improvement2/report_cold.csv in 11.0s | curated.events snapshot 5366600483348823396, 107,493,310 rows; curated.order_lines snapshot 785952191453043844, 5,089,479 rows; curated.products snapshot 8869480022175171342, 1,200 rows; curated.promotions snapshot 7163307652086819699, 74 rows
+{"seconds": 11.6, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 122, "mem_peak_mib": 359, "anon_peak_mib": 350, "mem_idle_mib": 7, "rss_peak_mib": 412, "samples": 115}
+promotions 74 / 74; columns 14; values compared 1,036; different 0 []
+totals: {'views_all': '5548101', 'cart_adds_all': '761842', 'purchases_all': '372519', 'orders': '201990', 'revenue_ghs_provisional': '462415401.78', 'revenue_ghs_provisional_ex_bulk': '300452082.13'}
+## after_warm1 2026-12-16T05:01:15Z
+exit 0
+wrote 74 promotions to /home/jovyan/work/bench/out/improvement2/report_warm1.csv in 8.2s | curated.events snapshot 5366600483348823396, 107,493,310 rows; curated.order_lines snapshot 785952191453043844, 5,089,479 rows; curated.products snapshot 8869480022175171342, 1,200 rows; curated.promotions snapshot 7163307652086819699, 74 rows
+{"seconds": 8.8, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 131, "mem_peak_mib": 348, "anon_peak_mib": 343, "mem_idle_mib": 7, "rss_peak_mib": 407, "samples": 88}
+promotions 74 / 74; columns 14; values compared 1,036; different 0 []
+totals: {'views_all': '5548101', 'cart_adds_all': '761842', 'purchases_all': '372519', 'orders': '201990', 'revenue_ghs_provisional': '462415401.78', 'revenue_ghs_provisional_ex_bulk': '300452082.13'}
+## after_warm2 2026-12-16T05:01:25Z
+exit 0
+wrote 74 promotions to /home/jovyan/work/bench/out/improvement2/report_warm2.csv in 8.4s | curated.events snapshot 5366600483348823396, 107,493,310 rows; curated.order_lines snapshot 785952191453043844, 5,089,479 rows; curated.products snapshot 8869480022175171342, 1,200 rows; curated.promotions snapshot 7163307652086819699, 74 rows
+{"seconds": 9.1, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 132, "mem_peak_mib": 336, "anon_peak_mib": 330, "mem_idle_mib": 6, "rss_peak_mib": 395, "samples": 90}
+promotions 74 / 74; columns 14; values compared 1,036; different 0 []
+totals: {'views_all': '5548101', 'cart_adds_all': '761842', 'purchases_all': '372519', 'orders': '201990', 'revenue_ghs_provisional': '462415401.78', 'revenue_ghs_provisional_ex_bulk': '300452082.13'}
+## after_warm3 2026-12-16T05:01:36Z
+exit 0
+wrote 74 promotions to /home/jovyan/work/bench/out/improvement2/report_warm3.csv in 8.6s | curated.events snapshot 5366600483348823396, 107,493,310 rows; curated.order_lines snapshot 785952191453043844, 5,089,479 rows; curated.products snapshot 8869480022175171342, 1,200 rows; curated.promotions snapshot 7163307652086819699, 74 rows
+{"seconds": 9.2, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 131, "mem_peak_mib": 350, "anon_peak_mib": 345, "mem_idle_mib": 7, "rss_peak_mib": 410, "samples": 92}
+promotions 74 / 74; columns 14; values compared 1,036; different 0 []
+totals: {'views_all': '5548101', 'cart_adds_all': '761842', 'purchases_all': '372519', 'orders': '201990', 'revenue_ghs_provisional': '462415401.78', 'revenue_ghs_provisional_ex_bulk': '300452082.13'}
+b8222b2f95538683c8145dd88432e1d744dcd47644bd3a295751253f5d0f3456  work/bench/out/improvement2/report_cold.csv
+b8222b2f95538683c8145dd88432e1d744dcd47644bd3a295751253f5d0f3456  work/bench/out/improvement2/report_warm1.csv
+b8222b2f95538683c8145dd88432e1d744dcd47644bd3a295751253f5d0f3456  work/bench/out/improvement2/report_warm2.csv
+b8222b2f95538683c8145dd88432e1d744dcd47644bd3a295751253f5d0f3456  work/bench/out/improvement2/report_warm3.csv
+## real tables
+unchanged since before the guard test
+## sleep check since 2026-12-16 04:58:33
+END

@@ -1,0 +1,60 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 05:00:10 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 05:00:11 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 05:00:11 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 05:00:11 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 05:00:11 INFO ResourceUtils: ==============================================================
+26/12/16 05:00:11 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 05:00:11 INFO ResourceUtils: ==============================================================
+26/12/16 05:00:11 INFO SparkContext: Submitted application: export_curated
+26/12/16 05:00:11 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 05:00:11 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 05:00:11 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 05:00:11 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 05:00:11 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 05:00:11 INFO Utils: Successfully started service 'sparkDriver' on port 37993.
+26/12/16 05:00:12 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 05:00:12 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 05:00:12 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 05:00:12 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 05:00:12 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 05:00:12 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-4ec274f9-7093-4598-9eaf-fe58ef92a35f
+26/12/16 05:00:12 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 05:00:12 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 05:00:12 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 05:00:12 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://d1cda63c072c:37993/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797397211664
+26/12/16 05:00:12 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 05:00:12 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 05:00:12 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 05:00:12 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 05:00:12 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 05:00:12 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 05:00:12 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 05:00:12 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 05:00:12 INFO Executor: Starting executor ID driver on host d1cda63c072c
+26/12/16 05:00:12 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 05:00:12 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 05:00:12 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 05:00:12 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/16 05:00:12 INFO Executor: Fetching spark://d1cda63c072c:37993/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797397211664
+26/12/16 05:00:12 INFO TransportClientFactory: Successfully created connection to d1cda63c072c/172.20.0.2:37993 after 24 ms (0 ms spent in bootstraps)
+26/12/16 05:00:12 INFO Utils: Fetching spark://d1cda63c072c:37993/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-70845675-1a30-460b-8cf9-baa8fa0e3e49/userFiles-bea7ed09-d399-45e5-9ce7-6a731f3ea91d/fetchFileTemp15667092788575321078.tmp
+26/12/16 05:00:12 INFO Executor: Adding file:/tmp/spark-70845675-1a30-460b-8cf9-baa8fa0e3e49/userFiles-bea7ed09-d399-45e5-9ce7-6a731f3ea91d/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 05:00:12 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38347.
+26/12/16 05:00:12 INFO NettyBlockTransferService: Server created on d1cda63c072c:38347
+26/12/16 05:00:12 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 05:00:12 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d1cda63c072c, 38347, None)
+26/12/16 05:00:12 INFO BlockManagerMasterEndpoint: Registering block manager d1cda63c072c:38347 with 2.2 GiB RAM, BlockManagerId(driver, d1cda63c072c, 38347, None)
+26/12/16 05:00:12 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d1cda63c072c, 38347, None)
+26/12/16 05:00:12 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d1cda63c072c, 38347, None)
+26/12/16 05:00:13 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797397212412/events_1_local-1797397212412.zstd
+   curated.events snapshot 5366600483348823396 (current): 163 data files, 0 delete files
+   curated.order_lines snapshot 785952191453043844 (current): 54 data files, 0 delete files
+   curated.promotions snapshot 7163307652086819699 (current): 1 data files, 0 delete files
+   curated.products snapshot 8869480022175171342 (current): 1 data files, 0 delete files
+   curated.events: 163 files, 107,493,310 rows, 1,462,196,610 bytes
+   curated.order_lines: 54 files, 5,089,479 rows, 115,017,828 bytes
+   curated.promotions: 1 files, 74 rows, 3,873 bytes
+   curated.products: 1 files, 1,200 rows, 19,925 bytes
+[EXPORTED] /home/jovyan/work/exports/curated_e5366600483348823396_o785952191453043844: 219 files, 1,577,238,236 bytes, manifest sha256 c1184973c4d47850814665924a9c69badc380fbd415e72edf750afb65370584d

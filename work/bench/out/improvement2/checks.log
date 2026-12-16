@@ -1,0 +1,17 @@
+[COUNT] curated.events 5366600483348823396 count(*)=107,493,310 export=107,493,310 diff=0 | files data=163 delete=0 export=163
+[COUNT] curated.order_lines 785952191453043844 count(*)=5,089,479 export=5,089,479 diff=0 | files data=54 delete=0 export=54
+[COUNT] curated.products 8869480022175171342 count(*)=1,200 export=1,200 diff=0 | files data=1 delete=0 export=1
+[COUNT] curated.promotions 7163307652086819699 count(*)=74 export=74 diff=0 | files data=1 delete=0 export=1
+[CORR] corrections_applied rows 1,884 | columns ['order_id', 'line_no', 'order_ts', 'discount_ghs_original', 'correct_discount_ghs', 'reason', 'raised_on']
+[CORR] matched to live order_lines: 1884 1884 ['FS2603A'] ['app'] 2026-03-17 18:00:03 2026-03-17 19:59:59
+[CORR] without an order line: 0
+[OLD DELETE FILE] 1 00000-43-e79ee9ab-b1c7-4a65-8b84-84fd083d2ec1-00001-deletes.parquet 1884
+   entry snapshot 2696344991974387847 status added
+   entry snapshot 4225359713056175563 status deleted
+   snapshot 2696344991974387847 2026-12-15 15:13:49.933000 overwrite 1884
+   snapshot 4225359713056175563 2026-12-15 15:15:25.620000 overwrite 233853
+   data files it points at: 1 | keys found 1884 | also in corrections_applied 1884 | live once in order_lines 1884
+[LEDGER] rows started since 04:50 UTC: [] | newest: ('reconcile-20261216T044233Z-84c4f0', datetime.datetime(2026, 12, 16, 4, 42, 39, 900118))
+[NS] before {'ops': 2, 'raw': 5, 'dev_quarantine': 5, 'curated': 7, 'drift_quarantine': 0, 'dev_curated': 7, 'dev_ops': 2, 'drift_ops': 0, 'learning': 5, 'quarantine': 5, 'dev_raw': 5, 'scratch_guard': 0}
+[NS] after  {'ops': 2, 'raw': 5, 'dev_quarantine': 5, 'curated': 7, 'drift_quarantine': 0, 'dev_curated': 7, 'dev_ops': 2, 'drift_ops': 0, 'learning': 5, 'quarantine': 5, 'dev_raw': 5}
+[NS] every other namespace and table list identical: True

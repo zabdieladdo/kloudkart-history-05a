@@ -1,0 +1,25 @@
+## real tables before (path, size and time of every data and metadata file)
+curated files=3286 sha256=7bc833234c7a5d238c3084dbf0cbff5e48c6d2e96ac03d079bd21c815a460668
+raw files=2334 sha256=b4ed70d7a562404e17b0c53b9e82de5cea6e2797db6e6fcd501d0080a2341f3a
+quarantine files=750 sha256=2a98c899e209cd6b4ff78f42897e4a8fa30d19f1a8becafdedfa8a73fe4b14f1
+ops files=1282 sha256=fc3257fcd35d89724159e1a6da9165cd3b3d9314447bcd60adf4f0119d6bb57c
+## create scratch table with a row-level delete
+[SCRATCH] content 0 rows 10 00000-0-0ca7da47-db3b-45ef-ad57-29ae0ce6ef53-0-00001.parquet
+[SCRATCH] content 1 rows 1 00000-4-fe4d31b4-ce3a-4110-a04b-22879b6cda86-00001-deletes.parquet
+[SCRATCH] rows by Iceberg 9 | rows by plain parquet 10
+[IDS] 5133946349898337245 9120904980476857767
+## export snapshot 9120904980476857767 (current, has a delete file)
+exit code 4
+[STOPPED] lake.scratch_guard.t snapshot 9120904980476857767 has 1 delete file(s) covering 1 row(s). Plain Parquet would return the deleted rows. Rewrite the data files first, then export the new snapshot. Nothing was exported.
+## export snapshot 5133946349898337245 (older clean one, but the current one has a delete file)
+exit code 4
+[STOPPED] lake.scratch_guard.t snapshot 9120904980476857767 has 1 delete file(s) covering 1 row(s). Plain Parquet would return the deleted rows. Rewrite the data files first, then export the new snapshot. Nothing was exported.
+## nothing written: ls: cannot access 'work/exports': No such file or directory
+## refuses the lake as output
+export_curated.py: error: --out must be outside /home/jovyan/lake
+## drop
+[DROPPED] lake.scratch_guard.t exists now: False | tables left in scratch_guard: 0
+/home/jovyan/lake/warehouse/scratch_guard
+## real tables after
+IDENTICAL: no file of curated, raw, quarantine or ops was added, removed or changed
+ls: cannot access '/home/jovyan/lake/pipeline.lock': No such file or directory

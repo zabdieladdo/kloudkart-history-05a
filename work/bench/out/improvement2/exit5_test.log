@@ -1,0 +1,62 @@
+=== 0 fresh export
+   curated.promotions snapshot 7163307652086819699 (current): 1 data files, 0 delete files
+   curated.products snapshot 8869480022175171342 (current): 1 data files, 0 delete files
+   curated.promotions: 1 files, 74 rows, 3,873 bytes
+   curated.products: 1 files, 1,200 rows, 19,925 bytes
+[EXPORTED] /home/jovyan/work/exports/throwaway_exit5: 2 files, 23,798 bytes, manifest sha256 e6da0e56a4c8ddf900faa4b0d5855be2b18100760580d2879e63e1a6f0d9ac69
+exit code: 0
+=== 1 rerun, unchanged
+   curated.promotions snapshot 7163307652086819699 (current): 1 data files, 0 delete files
+   curated.products snapshot 8869480022175171342 (current): 1 data files, 0 delete files
+   curated.promotions: 1 files, 74 rows, 3,873 bytes
+   curated.products: 1 files, 1,200 rows, 19,925 bytes
+[UNCHANGED] /home/jovyan/work/exports/throwaway_exit5: 2 files, 23,798 bytes, manifest sha256 e6da0e56a4c8ddf900faa4b0d5855be2b18100760580d2879e63e1a6f0d9ac69
+exit code: 0
+work/exports/throwaway_exit5:
+total 12
+drwxr-xr-x 2 zabdieladdo users 4096 Dec 16 05:33 curated.products
+drwxr-xr-x 2 zabdieladdo users 4096 Dec 16 05:33 curated.promotions
+-rw-r--r-- 1 zabdieladdo users  794 Dec 16 05:33 manifest.json
+
+work/exports/throwaway_exit5/curated.products:
+total 20
+-rw-r--r-- 1 zabdieladdo users 19925 Dec 16 05:33 00000-30-cc8c03c5-c67a-474c-a100-a08821565a78-0-00001.parquet
+
+work/exports/throwaway_exit5/curated.promotions:
+total 4
+-rw-r--r-- 1 zabdieladdo users 3873 Dec 16 05:33 00000-27-7dab65e5-1c90-40ea-974f-7f6e3ca4c4bc-0-00001.parquet
+=== 2 extra file
+   curated.promotions snapshot 7163307652086819699 (current): 1 data files, 0 delete files
+   curated.products snapshot 8869480022175171342 (current): 1 data files, 0 delete files
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5 holds other files than the snapshots list (1 extra, 0 missing). Nothing was changed.
+exit code: 5
+=== 3 changed manifest
+   curated.promotions snapshot 7163307652086819699 (current): 1 data files, 0 delete files
+   curated.products snapshot 8869480022175171342 (current): 1 data files, 0 delete files
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5/manifest.json does not match these snapshots. Nothing was changed. Choose a new folder.
+exit code: 5
+=== 4 missing manifest
+   curated.promotions snapshot 7163307652086819699 (current): 1 data files, 0 delete files
+   curated.products snapshot 8869480022175171342 (current): 1 data files, 0 delete files
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5 exists and has no manifest. Choose a new folder.
+exit code: 5
+=== 5 tampered data file
+    raise self._exception
+  File "/opt/conda/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/jovyan/work/jobs/export_curated.py", line 62, in take
+    raise ValueError(f"{dst} is not the file the snapshot lists")
+ValueError: /home/jovyan/work/exports/throwaway_exit5/curated.promotions/00000-27-7dab65e5-1c90-40ea-974f-7f6e3ca4c4bc-0-00001.parquet is not the file the snapshot lists
+exit code: 1
+=== 6 missing data file
+   curated.promotions snapshot 7163307652086819699 (current): 1 data files, 0 delete files
+   curated.products snapshot 8869480022175171342 (current): 1 data files, 0 delete files
+[STOPPED] /home/jovyan/work/exports/throwaway_exit5 holds other files than the snapshots list (0 extra, 1 missing). Nothing was changed.
+exit code: 5
+=== 7 restored copy
+   curated.promotions snapshot 7163307652086819699 (current): 1 data files, 0 delete files
+   curated.products snapshot 8869480022175171342 (current): 1 data files, 0 delete files
+   curated.promotions: 1 files, 74 rows, 3,873 bytes
+   curated.products: 1 files, 1,200 rows, 19,925 bytes
+[UNCHANGED] /home/jovyan/work/exports/throwaway_exit5: 2 files, 23,798 bytes, manifest sha256 e6da0e56a4c8ddf900faa4b0d5855be2b18100760580d2879e63e1a6f0d9ac69
+exit code: 0
