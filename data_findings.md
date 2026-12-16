@@ -1,10 +1,10 @@
-# Data findings: Kloud Kart (DRAFT for owner to edit; Lab 05A)
+# Data findings: Kloud Kart (Lab 05A)
 
-All figures [Observed] from the diagnosis runs (read_tests.py to read_tests8.py, outputs in work/diagnosis/out/). Diagnosis counts, not benchmarks. Data: 2.1 GB, 107,923,388 clickstream rows, 5,310,290 order lines.
+All figures are [Observed] from the diagnosis runs unless marked [Assumption] or [Inference] (read_tests.py to read_tests8.py, outputs in work/diagnosis/out/). Diagnosis counts, not benchmarks. Data: 2.1 GB, 107,923,388 clickstream rows, 5,310,290 order lines.
 
 ## Summary
 
-Several problems change the numbers in the promotion report (F-01 to F-08) and two more change how they should be read (F-04, F-05). The report cannot be trusted as it stands: for 43 of 74 promotions it counts no views or cart adds, the app's order clock is an hour ahead for 14 months, and November 2025 revenue is counted twice. The original total looks closer to right than it is because the clock error and the double export move revenue in opposite directions. About a third of line value comes from one bulk buyer. Four questions need Finance, Sales or the platform owner and are listed at the end.
+Eight findings change the numbers in the promotion report (F-01 to F-08); two of them, F-04 and F-05, mainly change how the numbers should be read. The report cannot be trusted as it stands: for 43 of 74 promotions it counts no views or cart adds, the app's order clock is an hour ahead for 14 months, and November 2025 revenue is counted twice. The original total looks closer to right than it is because the clock error and the double export move revenue in opposite directions. About a third of line value comes from one bulk buyer. Five questions need Finance, Sales or the platform owner and are listed at the end.
 
 ## Reconciliation
 
@@ -21,6 +21,7 @@ Several problems change the numbers in the promotion report (F-01 to F-08) and t
 | Clickstream new: in window | 72,584,674 | -470 | on or after 2026-10-01 |
 | Clickstream new: deduped | 72,155,179 | -429,495 | resend file 2026-02-16 |
 | Clickstream curated | 107,493,310 | | 107,923,388 minus 583 minus 429,495 |
+| All three sources, raw to curated | 113,235,569 to 112,584,673 | -650,896 | 583 outside the window, 429,495 resent events, 220,811 earlier November lines, 2 repeat corrections, 5 corrections with no order line; 0 unexplained (curated = 107,493,310 events + 5,089,479 order lines + 1,884 corrections) |
 
 ## Findings, ranked by risk
 
