@@ -1,0 +1,17 @@
+cb154aeea1a732e5ce70fb92c05196dc2f7409661877ab65fcf8603afd668fa7  work/jobs/reconcile.py
+evicted 29381 files
+case=reconcile_after | kind=cold | started_utc=2026-12-16T04:28:14Z | seconds=285.6 | exit=0 | rows_in=113235569 | rows_out=11 | rows_quarantined=0 | bytes_read=32080696 | bytes_written=6214 | shuffle_write=3538343513 | disk_spill=1786618750 | cpu_mean_pct=360 | cpu_peak_pct=476 | mem_peak_mib=5851 | samples=143 | command=jobs/reconcile.py | work_s=275.3 | overhead_s=10.3 | other_spark=False | stages=reconcile=275.3
+case=reconcile_after | kind=warm | started_utc=2026-12-16T04:33:01Z | seconds=287.9 | exit=0 | rows_in=113235569 | rows_out=11 | rows_quarantined=0 | bytes_read=32083174 | bytes_written=6214 | shuffle_write=3538252525 | disk_spill=1786618750 | cpu_mean_pct=352 | cpu_peak_pct=402 | mem_peak_mib=5846 | samples=142 | command=jobs/reconcile.py | work_s=274.6 | overhead_s=13.3 | other_spark=False | stages=reconcile=274.6
+case=reconcile_after | kind=warm | started_utc=2026-12-16T04:37:49Z | seconds=279.1 | exit=0 | rows_in=113235569 | rows_out=11 | rows_quarantined=0 | bytes_read=32085652 | bytes_written=6213 | shuffle_write=3538169129 | disk_spill=1786618750 | cpu_mean_pct=357 | cpu_peak_pct=474 | mem_peak_mib=5963 | samples=140 | command=jobs/reconcile.py | work_s=266.6 | overhead_s=12.5 | other_spark=False | stages=reconcile=266.6
+case=reconcile_after | kind=warm | started_utc=2026-12-16T04:42:30Z | seconds=281.1 | exit=0 | rows_in=113235569 | rows_out=11 | rows_quarantined=0 | bytes_read=32088128 | bytes_written=6214 | shuffle_write=3538072345 | disk_spill=1786618750 | cpu_mean_pct=355 | cpu_peak_pct=426 | mem_peak_mib=5858 | samples=141 | command=jobs/reconcile.py | work_s=268.2 | overhead_s=12.9 | other_spark=False | stages=reconcile=268.2
+MEDIAN reconcile_after warm of 3: 281.1 s
+oom/limit events:
+low 0
+high 0
+max 2525013
+oom 0
+oom_kill 0
+oom_group_kill 0
+7202238a3067a82ef7f46d9975420f90b1926d6ecd978846595bc742b7a63e42  work/out/reconciliation.csv
+sleep check since 2026-12-16 04:28:07
+END

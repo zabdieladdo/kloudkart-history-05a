@@ -1,0 +1,37 @@
+limits: cpus=4000000000 mem=6442450944 swap=6442450944
+evicted 29309 files
+## 3x cold 2026-12-16T02:27:44Z
+size=3x parts=1 rows=323,770,164 nulls=0 distinct=322,481,679 removed=1,288,485 duplicates_inside_one_file=0 duplicates_across_files=1,288,485 seconds=252
+{"seconds": 252.3, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 106, "mem_peak_mib": 4591, "anon_peak_mib": 3709, "mem_idle_mib": 172, "rss_peak_mib": 3685, "samples": 2512}
+whole-VM cpu pct during run: 130
+## 3x warm1 2026-12-16T02:31:57Z
+size=3x parts=1 rows=323,770,164 nulls=0 distinct=322,481,679 removed=1,288,485 duplicates_inside_one_file=0 duplicates_across_files=1,288,485 seconds=242
+{"seconds": 242.1, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 107, "mem_peak_mib": 4588, "anon_peak_mib": 3709, "mem_idle_mib": 972, "rss_peak_mib": 3684, "samples": 2411}
+whole-VM cpu pct during run: 130
+## 3x warm2 2026-12-16T02:36:00Z
+size=3x parts=1 rows=323,770,164 nulls=0 distinct=322,481,679 removed=1,288,485 duplicates_inside_one_file=0 duplicates_across_files=1,288,485 seconds=236
+{"seconds": 236.9, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 107, "mem_peak_mib": 4551, "anon_peak_mib": 3674, "mem_idle_mib": 964, "rss_peak_mib": 3633, "samples": 2359}
+whole-VM cpu pct during run: 127
+## 3x warm3 2026-12-16T02:39:58Z
+size=3x parts=1 rows=323,770,164 nulls=0 distinct=322,481,679 removed=1,288,485 duplicates_inside_one_file=0 duplicates_across_files=1,288,485 seconds=237
+{"seconds": 237.1, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 107, "mem_peak_mib": 4553, "anon_peak_mib": 3674, "mem_idle_mib": 964, "rss_peak_mib": 3650, "samples": 2361}
+whole-VM cpu pct during run: 128
+evicted 29309 files
+## full cold 2026-12-16T02:44:02Z
+size=full parts=1 rows=107,923,388 nulls=0 distinct=107,493,893 removed=429,495 duplicates_inside_one_file=0 duplicates_across_files=429,495 seconds=89
+{"seconds": 89.2, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 105, "mem_peak_mib": 2329, "anon_peak_mib": 1900, "mem_idle_mib": 172, "rss_peak_mib": 1885, "samples": 888}
+whole-VM cpu pct during run: 126
+## full warm1 2026-12-16T02:45:32Z
+size=full parts=1 rows=107,923,388 nulls=0 distinct=107,493,893 removed=429,495 duplicates_inside_one_file=0 duplicates_across_files=429,495 seconds=79
+{"seconds": 79.3, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 108, "mem_peak_mib": 2773, "anon_peak_mib": 1901, "mem_idle_mib": 523, "rss_peak_mib": 1884, "samples": 789}
+whole-VM cpu pct during run: 128
+## full warm2 2026-12-16T02:46:52Z
+size=full parts=1 rows=107,923,388 nulls=0 distinct=107,493,893 removed=429,495 duplicates_inside_one_file=0 duplicates_across_files=429,495 seconds=80
+{"seconds": 80.7, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 107, "mem_peak_mib": 2759, "anon_peak_mib": 1884, "mem_idle_mib": 965, "rss_peak_mib": 1870, "samples": 803}
+whole-VM cpu pct during run: 126
+## full warm3 2026-12-16T02:48:13Z
+size=full parts=1 rows=107,923,388 nulls=0 distinct=107,493,893 removed=429,495 duplicates_inside_one_file=0 duplicates_across_files=429,495 seconds=79
+{"seconds": 79.8, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 107, "mem_peak_mib": 2791, "anon_peak_mib": 1916, "mem_idle_mib": 968, "rss_peak_mib": 1893, "samples": 795}
+whole-VM cpu pct during run: 125
+## sleep check since 2026-12-16 02:27:37
+END

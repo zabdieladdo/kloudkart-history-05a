@@ -1,0 +1,15 @@
+case | app | stages | tasks | shuffle_write_MB | spill_disk_MB | gc_pct_of_task_time | longest stage: wall_s, tasks, median_task_s, longest_task_s, skew, input_rows
+promo_bench_1_plain | eventlog_v2_local-1797359543992 | 12 | 25 | 0.1 | 0.0 | 2.4 | 2.0, 5, 1.68, 2.02, 1.2x, 3,209,902
+promo_bench_1_dedupe | eventlog_v2_local-1797359670875 | 14 | 27 | 1.8 | 0.0 | 3.4 | 2.9, 5, 2.76, 2.80, 1.0x, 3,209,902
+promo_bench_3_plain | eventlog_v2_local-1797359799810 | 12 | 27 | 0.5 | 0.0 | 2.7 | 5.7, 7, 3.11, 3.62, 1.2x, 11,655,891
+promo_bench_3_dedupe | eventlog_v2_local-1797359943992 | 14 | 32 | 8.8 | 0.0 | 3.4 | 5.6, 7, 2.42, 4.81, 2.0x, 11,655,891
+promo_bench_6_plain | eventlog_v2_local-1797360070485 | 12 | 30 | 0.8 | 0.0 | 2.9 | 5.2, 8, 2.29, 3.46, 1.5x, 22,047,294
+promo_bench_6_dedupe | eventlog_v2_local-1797360223921 | 14 | 35 | 14.8 | 0.0 | 2.9 | 9.6, 8, 4.58, 5.99, 1.3x, 22,047,294
+promo_bench_12_plain | eventlog_v2_local-1797360487148 | 13 | 148 | 1.4 | 0.0 | 3.6 | 16.2, 47, 0.96, 3.62, 3.8x, 46,073,819
+promo_bench_12_dedupe | eventlog_v2_local-1797360805611 | 15 | 154 | 25.5 | 0.0 | 3.7 | 22.5, 47, 1.09, 5.56, 5.1x, 46,073,819
+promo_bench_24_plain | eventlog_v2_local-1797361149214 | 13 | 538 | 3.3 | 0.0 | 2.1 | 21.7, 70, 1.00, 3.52, 3.5x, 107,898,270
+promo_bench_24_dedupe | eventlog_v2_local-1797366346620 | 15 | 547 | 35.0 | 0.0 | 4.6 | 26.3, 70, 1.03, 4.53, 4.4x, 107,898,270
+promo_bench_full_plain | eventlog_v2_local-1797363986508 | 13 | 541 | 3.3 | 0.0 | 4.1 | 18.3, 70, 0.79, 3.39, 4.3x, 107,923,377
+promo_bench_full_dedupe | eventlog_v2_local-1797364388050 | 15 | 550 | 35.0 | 0.0 | 5.3 | 27.7, 70, 1.09, 4.47, 4.1x, 107,923,377
+promo_bench_3x_plain | eventlog_v2_local-1797365076683 | 15 | 1588 | 9.9 | 0.0 | 4.1 | 42.6, 210, 0.62, 3.20, 5.2x, 323,770,131
+promo_bench_3x_dedupe | eventlog_v2_local-1797365978812 | 17 | 1596 | 104.3 | 0.0 | 3.0 | 58.1, 210, 0.73, 4.61, 6.4x, 323,770,131

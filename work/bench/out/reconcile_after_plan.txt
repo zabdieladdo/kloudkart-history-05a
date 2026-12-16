@@ -1,0 +1,80 @@
+log eventlog_v2_local-1797396155037
+stage | wall_s | tasks | task_s | longest_task_s | gc_s | shuffle_read_MB | shuffle_write_MB | spill_disk_MB | spill_mem_MB | out_MB | peak_exec_MB | name
+13 | 3 | 16 | 11 | 1 | 1 | 0 | 46 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+14 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+18 | 5 | 4 | 19 | 5 | 0 | 91 | 0 | 0 | 0 | 0 | 320 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+28 | 4 | 5 | 15 | 4 | 0 | 91 | 0 | 0 | 0 | 0 | 320 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+75 | 6 | 36 | 24 | 1 | 1 | 0 | 259 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+76 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+77 | 8 | 37 | 31 | 2 | 1 | 0 | 258 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+80 | 22 | 9 | 78 | 10 | 0 | 517 | 0 | 347 | 2,048 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+85 | 6 | 36 | 21 | 1 | 0 | 0 | 259 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+86 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+87 | 8 | 37 | 30 | 2 | 1 | 0 | 258 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+90 | 23 | 9 | 84 | 12 | 1 | 517 | 0 | 347 | 2,048 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+96 | 3 | 37 | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 32 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+111 | 13 | 71 | 51 | 2 | 2 | 0 | 535 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+112 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+113 | 19 | 64 | 74 | 3 | 2 | 0 | 545 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+116 | 46 | 19 | 174 | 11 | 1 | 1,080 | 0 | 505 | 4,096 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+121 | 12 | 71 | 46 | 2 | 2 | 0 | 535 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+122 | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+123 | 19 | 64 | 75 | 3 | 2 | 0 | 545 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+126 | 45 | 19 | 168 | 10 | 1 | 1,080 | 0 | 505 | 4,096 | 0 | 576 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+132 | 6 | 64 | 24 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java
+== Physical Plan ==
+AdaptiveSparkPlan (50)
++- == Final Plan ==
+   ResultQueryStage (31), Statistics(sizeInBytes=8.0 EiB)
+   +- * HashAggregate (30)
+      +- ShuffleQueryStage (29), Statistics(sizeInBytes=144.0 B, rowCount=9)
+         +- Exchange (28)
+            +- * HashAggregate (27)
+               +- * Project (26)
+                  +- * SortMergeJoin LeftAnti (25)
+                     :- * Sort (8)
+                     :  +- AQEShuffleRead (7)
+                     :     +- ShuffleQueryStage (6), Statistics(sizeInBytes=1002.1 MiB, rowCount=3.53E+7)
+                     :        +- Exchange (5)
+                     :           +- * Project (4)
+                     :              +- * Filter (3)
+                     :                 +- * ColumnarToRow (2)
+                     :                    +- BatchScan lake.curated.events (1)
+                     +- * Sort (24)
+                        +- AQEShuffleRead (23)
+                           +- ShuffleQueryStage (22), Statistics(sizeInBytes=1002.1 MiB, rowCount=3.53E+7)
+                              +- Exchange (21)
+                                 +- * Project (20)
+                                    +- * BroadcastHashJoin LeftAnti BuildRight (19)
+                                       :- * Project (12)
+                                       :  +- * Filter (11)
+                                       :     +- * ColumnarToRow (10)
+                                       :        +- BatchScan lake.raw.events (9)
+                                       +- BroadcastQueryStage (18), Statistics(sizeInBytes=32.0 MiB, rowCount=113)
+                                          +- BroadcastExchange (17)
+                                             +- * Project (16)
+                                                +- * Filter (15)
+                                                   +- * ColumnarToRow (14)
+                                                      +- BatchScan lake.quarantine.events (13)
++- == Initial Plan ==
+   HashAggregate (49)
+   +- Exchange (48)
+      +- HashAggregate (47)
+         +- Project (46)
+            +- SortMergeJoin LeftAnti (45)
+               :- Sort (35)
+               :  +- Exchange (34)
+               :     +- Project (33)
+               :        +- Filter (32)
+               :           +- BatchScan lake.curated.events (1)
+               +- Sort (44)
+                  +- Exchange (43)
+                     +- Project (42)
+                        +- BroadcastHashJoin LeftAnti BuildRight (41)
+                           :- Project (37)
+                           :  +- Filter (36)
+                           :     +- BatchScan lake.raw.events (9)
+                           +- BroadcastExchange (40)
+                              +- Project (39)
+                                 +- Filter (38)
+                                    +- BatchScan lake.quarantine.events (13)

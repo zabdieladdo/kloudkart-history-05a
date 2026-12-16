@@ -1,0 +1,49 @@
+limits: cpus=4000000000 mem=6442450944
+evicted 29309 files
+## cold 2026-12-16T03:06:00Z
+[SPARK] size=3x rows=323,770,164 distinct=322,481,679 max_copies_of_one_id=2 seconds=413
+{"seconds": 419.0, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 387, "mem_peak_mib": 5566, "anon_peak_mib": 4866, "mem_idle_mib": 211, "rss_peak_mib": 4676, "samples": 4165}
+whole-VM cpu pct during run: 435
+## warm1 2026-12-16T03:13:00Z
+[SPARK] size=3x rows=323,770,164 distinct=322,481,679 max_copies_of_one_id=2 seconds=426
+{"seconds": 434.4, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 388, "mem_peak_mib": 5340, "anon_peak_mib": 4843, "mem_idle_mib": 232, "rss_peak_mib": 4652, "samples": 4316}
+whole-VM cpu pct during run: 435
+## warm2 2026-12-16T03:20:15Z
+[SPARK] size=3x rows=323,770,164 distinct=322,481,679 max_copies_of_one_id=2 seconds=387
+{"seconds": 395.2, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 387, "mem_peak_mib": 5589, "anon_peak_mib": 4879, "mem_idle_mib": 225, "rss_peak_mib": 4689, "samples": 3926}
+whole-VM cpu pct during run: 433
+## warm3 2026-12-16T03:26:51Z
+[SPARK] size=3x rows=323,770,164 distinct=322,481,679 max_copies_of_one_id=2 seconds=396
+{"seconds": 404.5, "exit": 0, "oom_kill": 0, "cpu_mean_pct": 385, "mem_peak_mib": 5939, "anon_peak_mib": 4856, "mem_idle_mib": 225, "rss_peak_mib": 4665, "samples": 4019}
+whole-VM cpu pct during run: 431
+## spark ui
+[UI] eventlog_v2_local-1797390363884 stages=6 tasks=1520 input_rows=323,770,164 input_MB=71 shuffle_write_MB=2402 spill_disk_MB=3675 gc_pct=1.2
+   stage 0: wall_s=3.9 tasks=459 median_task_s=0.00 longest_task_s=0.06 skew=0.0x
+   stage 1: wall_s=2.2 tasks=459 median_task_s=0.00 longest_task_s=0.04 skew=0.0x
+   stage 2: wall_s=2.0 tasks=459 median_task_s=0.00 longest_task_s=0.04 skew=0.0x
+   stage 3: wall_s=272.7 tasks=102 median_task_s=2.45 longest_task_s=28.67 skew=11.7x
+   stage 5: wall_s=128.2 tasks=40 median_task_s=12.59 longest_task_s=14.54 skew=1.2x
+   stage 8: wall_s=0.0 tasks=1 median_task_s=0.03 longest_task_s=0.03 skew=1.0x
+[UI] eventlog_v2_local-1797390784591 stages=6 tasks=1520 input_rows=323,770,164 input_MB=71 shuffle_write_MB=2413 spill_disk_MB=3629 gc_pct=1.0
+   stage 0: wall_s=4.8 tasks=459 median_task_s=0.00 longest_task_s=0.07 skew=66.0x
+   stage 1: wall_s=2.3 tasks=459 median_task_s=0.00 longest_task_s=0.04 skew=0.0x
+   stage 2: wall_s=2.0 tasks=459 median_task_s=0.00 longest_task_s=0.04 skew=0.0x
+   stage 3: wall_s=281.0 tasks=102 median_task_s=2.66 longest_task_s=29.75 skew=11.2x
+   stage 5: wall_s=132.3 tasks=40 median_task_s=12.82 longest_task_s=16.81 skew=1.3x
+   stage 8: wall_s=0.0 tasks=1 median_task_s=0.03 longest_task_s=0.03 skew=1.0x
+[UI] eventlog_v2_local-1797391219647 stages=6 tasks=1520 input_rows=323,770,164 input_MB=71 shuffle_write_MB=2425 spill_disk_MB=3484 gc_pct=1.1
+   stage 0: wall_s=4.5 tasks=459 median_task_s=0.00 longest_task_s=0.05 skew=54.0x
+   stage 1: wall_s=2.4 tasks=459 median_task_s=0.00 longest_task_s=0.04 skew=0.0x
+   stage 2: wall_s=1.8 tasks=459 median_task_s=0.00 longest_task_s=0.04 skew=0.0x
+   stage 3: wall_s=240.5 tasks=102 median_task_s=2.84 longest_task_s=27.14 skew=9.5x
+   stage 5: wall_s=133.9 tasks=40 median_task_s=13.11 longest_task_s=15.93 skew=1.2x
+   stage 8: wall_s=0.0 tasks=1 median_task_s=0.03 longest_task_s=0.03 skew=1.0x
+[UI] eventlog_v2_local-1797391615789 stages=6 tasks=1520 input_rows=323,770,164 input_MB=71 shuffle_write_MB=2409 spill_disk_MB=3667 gc_pct=1.0
+   stage 0: wall_s=4.5 tasks=459 median_task_s=0.00 longest_task_s=0.06 skew=62.0x
+   stage 1: wall_s=2.6 tasks=459 median_task_s=0.00 longest_task_s=0.05 skew=0.0x
+   stage 2: wall_s=2.5 tasks=459 median_task_s=0.00 longest_task_s=0.04 skew=0.0x
+   stage 3: wall_s=256.2 tasks=102 median_task_s=2.48 longest_task_s=28.20 skew=11.4x
+   stage 5: wall_s=125.7 tasks=40 median_task_s=12.24 longest_task_s=14.75 skew=1.2x
+   stage 8: wall_s=0.5 tasks=1 median_task_s=0.48 longest_task_s=0.48 skew=1.0x
+## sleep check since 2026-12-16 03:05:53
+END

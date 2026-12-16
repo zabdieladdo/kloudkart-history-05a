@@ -1,0 +1,1 @@
+order_lines /home/jovyan/lake/warehouse/curated/order_lines/data/order_ts_month=2026-03/00000-43-e79ee9ab-b1c7-4a65-8b84-84fd083d2ec1-00001-deletes.parquet ['file_path', 'pos'] 1884

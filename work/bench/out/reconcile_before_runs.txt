@@ -1,0 +1,17 @@
+186492164c9bff135b36f710dcd198e5901a090a47ac14a64206abcb5c02063a  work/jobs/reconcile.py
+evicted 29309 files
+case=reconcile_before | kind=cold | started_utc=2026-12-16T04:09:07Z | seconds=279.6 | exit=0 | rows_in=113235569 | rows_out=11 | rows_quarantined=0 | bytes_read=32070784 | bytes_written=6214 | shuffle_write=3538607076 | disk_spill=1786618750 | cpu_mean_pct=355 | cpu_peak_pct=487 | mem_peak_mib=5841 | samples=140 | command=jobs/reconcile.py | work_s=266.4 | overhead_s=13.2 | other_spark=False | stages=reconcile=266.4
+case=reconcile_before | kind=warm | started_utc=2026-12-16T04:13:48Z | seconds=278.3 | exit=0 | rows_in=113235569 | rows_out=11 | rows_quarantined=0 | bytes_read=32073262 | bytes_written=6214 | shuffle_write=3538368607 | disk_spill=1786618750 | cpu_mean_pct=358 | cpu_peak_pct=402 | mem_peak_mib=5851 | samples=139 | command=jobs/reconcile.py | work_s=266.0 | overhead_s=12.3 | other_spark=False | stages=reconcile=266.0
+case=reconcile_before | kind=warm | started_utc=2026-12-16T04:18:27Z | seconds=279.6 | exit=0 | rows_in=113235569 | rows_out=11 | rows_quarantined=0 | bytes_read=32075740 | bytes_written=6214 | shuffle_write=3538146718 | disk_spill=1786618750 | cpu_mean_pct=355 | cpu_peak_pct=453 | mem_peak_mib=5876 | samples=140 | command=jobs/reconcile.py | work_s=267.1 | overhead_s=12.5 | other_spark=False | stages=reconcile=267.1
+case=reconcile_before | kind=warm | started_utc=2026-12-16T04:23:08Z | seconds=275.8 | exit=0 | rows_in=113235569 | rows_out=11 | rows_quarantined=0 | bytes_read=32078218 | bytes_written=6214 | shuffle_write=3538347896 | disk_spill=1786618750 | cpu_mean_pct=357 | cpu_peak_pct=401 | mem_peak_mib=5905 | samples=138 | command=jobs/reconcile.py | work_s=263.2 | overhead_s=12.6 | other_spark=False | stages=reconcile=263.2
+MEDIAN reconcile_before warm of 3: 278.3 s
+oom/limit events:
+low 0
+high 0
+max 2351478
+oom 0
+oom_kill 0
+oom_group_kill 0
+7202238a3067a82ef7f46d9975420f90b1926d6ecd978846595bc742b7a63e42  work/out/reconciliation.csv
+sleep check since 2026-12-16 04:08:57
+END

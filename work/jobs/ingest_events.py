@@ -2,8 +2,8 @@
 Values stay as delivered (event names, price unit, customer 0); curate.py normalises them. Safe to rerun: it replaces, not appends.
 
 Each folder month is its own read. A task then holds rows of one table partition only, so the write needs no shuffle and no sort.
-The first version read each layout whole: Iceberg shuffled 8.7 GB by month and 30 tasks sorted whole months, spilling 7.2 GB
-(442.5 s, 5.8 GiB peak; see work/bench/stage_report.py)."""
+The first version read each layout whole: Iceberg shuffled 9.08 GB by month and 30 tasks sorted whole months, spilling 7.55 GB
+(442.5 s, 5.8 GiB peak; see work/bench/out/runs.csv)."""
 import glob
 import os
 from functools import reduce

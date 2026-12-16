@@ -9,4 +9,9 @@ work/incidents/
 # Lab 05A: working material, not part of the submission
 docs/_local/
 work/diagnosis/out/RESULTS*.md
+work/diagnosis/out/reconciliation_draft.csv
+work/diagnosis/out/read_tests6.txt
 .env
+
+# Exported curated data for the laptop report (about 1.6 GB)
+work/exports/

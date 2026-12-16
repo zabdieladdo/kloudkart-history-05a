@@ -35,7 +35,11 @@ PESEWAS_PER_CEDI = 100
 # Promotion table, D-16 and ADR-005 decision 6.
 BASELINE_OFFSETS = (-28, -21, -14, -7, 7, 14, 21, 28)   # comparison days: same weekday, same hours
 BASELINE_MIN_DAYS = 4                              # fewer valid days than this: baseline_insufficient
-COVERAGE_GAP_MIN_S = 12 * 3600                     # [Assumption] silence that counts as a gap. Longest normal silence: 41 min in full orders, 8.4 h in the 2% dev copy
+# 12 h. Longest normal silence in the full history is 41 min; any value from 41 min to 46 h finds the same single gap (46.68 h events, 48.01 h order
+# lines). The dev copy's 8.4 h silence is why a tighter value was not chosen. Weakness: an outage shorter than 12 h, including one inside a promotion
+# window, is not flagged. Comparison days that overlap a detected gap are skipped; a gap inside the promotion's own window is flagged window_in_gap
+# only. Change if the client defines a maximum acceptable outage.
+COVERAGE_GAP_MIN_S = 12 * 3600
 BROADCAST_MAX_ROWS = 2_000_000                     # only broadcast a duplicate list below this size
 INGEST_TASK_BYTES = 64 * 1024 * 1024               # raw events: most input one task reads
 INGEST_OPEN_COST_BYTES = 256 * 1024                # raw events: files average about 160 KB, so the 4 MB default would make far too many tasks
