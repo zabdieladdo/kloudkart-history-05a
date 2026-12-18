@@ -208,15 +208,15 @@ The result establishes successful recovery and orphan removal in the isolated pr
 | Correct retention instructions and distinguish routine from exceptional cleanup | Data Engineering | 2026-12-14 | Done in revised guidance, consolidated in v1.4 |
 | Add explicit reader-visibility assessment to the runbook | Data Engineering | 2026-12-14 | Documented in v1.4 |
 | Add recovery fallback when the run ledger is unavailable | Data Engineering | 2026-12-14 | Documented in v1.4 |
-| Document single-writer maintenance requirements | Data Engineering | 2026-12-14 | Documented; enforcement pending |
+| Document single-writer maintenance requirements | Data Engineering | 2026-12-14 | Done: documented; the single-writer lock is implemented (runbook Section 9) |
 | Commit a parameterised `work/tools/orphan_cleanup.py` supporting discovery, approved-candidate removal, UTC cutoff and expected snapshot validation | Data Engineering | 2026-12-15 | Done: 13 of 13 scratch checks |
-| Test the tracked cleanup utility from a clean clone | Data Engineering | 2026-12-15 | Pending |
-| Implement routine orphan maintenance | Data Engineering | 2026-12-16 | Pending |
-| Capture explicit detection and verified completion timestamps during recovery | Data Engineering | 2026-12-17 | Pending |
-| Perform both required recovery drills against the completed pipeline | Data Engineering | 2026-12-17 | Pending |
-| Complete separate postmortems and incorporate drill findings into the runbook | Data Engineering | 2026-12-18 | Pending |
+| Test the tracked cleanup utility from a clean clone | Data Engineering | 2026-12-15 | Open: only the scratch test (13 of 13) has passed; the clean-clone test is listed as open in runbook Section 9 |
+| Implement routine orphan maintenance | Data Engineering | 2026-12-16 | Done as a job (`work/jobs/maintenance.py`); `--apply` is not used on the full tables until the first drill is over |
+| Capture explicit detection and verified completion timestamps during recovery | Data Engineering | 2026-12-17 | Open: to be done in the first graded drill, which has not been received |
+| Perform both required recovery drills against the completed pipeline | Data Engineering | 2026-12-17 | Open: neither graded drill has been received from the instructor |
+| Complete separate postmortems and incorporate drill findings into the runbook | Data Engineering | 2026-12-18 | Open: due within a day of each graded drill |
 
-The follow-up dates are planned engineering targets rather than independently confirmed module deadlines. Statuses are as of 14 December 2026; current status is in `runbooks/recovery.md`, Section 9.
+The follow-up dates are planned engineering targets rather than independently confirmed module deadlines. Statuses are as of 18 December 2026; the detail is in `runbooks/recovery.md`, Section 9.
 
 ## 11. Conclusion
 

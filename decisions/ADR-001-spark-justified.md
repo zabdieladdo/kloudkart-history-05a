@@ -1,6 +1,6 @@
 # ADR-001: Use Spark and Iceberg for historical curation and Pandas for reporting
 
-- **Status:** Accepted on 2026-12-16, after the Stage 6 clean-run timings were filled in and the evidence was reviewed.
+- **Status:** Accepted
 - **Date:** 2026-12-16
 - **Decision owner:** Zabdiel
 - **Lab:** 05A only
@@ -13,9 +13,64 @@ Facts [Observed]: 107,923,388 clickstream rows, 107,493,893 distinct `event_id` 
 
 The supplied baseline script is killed (exit 137) at the 2 GiB limit. On the full history it was killed after 22.7 s having read 9,265,060 events (peak 2,033 MiB, 150% CPU, one run). On a 3,103,474-event test dataset it completed (peak 1.926 GiB, one run); on a 3,463,179-event test dataset it was killed (exit 137) in two runs (peak 2,027 MiB in the second). CPU and cold/warm were not recorded for the Stage 4 runs.
 
-Volume is about 4,000 orders a day, expected to triple [Brief fact].
+Volume is about 4,000 orders a day, expected to triple.
 
-## Prediction (written before any run)
+Targets: a full rebuild under 20 minutes and one month reprocessed under 3 minutes, on the supplied 4 CPU / 6 GB container. There is no cloud budget [Brief fact].
+
+## Decision
+
+I decide to build and maintain the curated tables with Spark and Iceberg, and to produce Adwoa's promotion report with Pandas from an export of the curated files. Spark is not justified for the report and is not justified by volume or speed (at equal resources, 4 CPU / 6 GB, Pandas deduplicated the full history faster and with less memory); it is justified for curation because the brief requires it and because Iceberg provides atomic commits and snapshots for recovery.
+
+The numbers, the flip point and the tests behind this are in the Appendix.
+
+## Alternatives considered
+
+### Alternative A: Leaner Pandas, also for curation
+
+- **How it would work:** Run the work in Pandas at 2 CPU / 2 GB and 4 CPU / 6 GB on raw files, and at 2 CPU / 2 GB on curated data.
+- **Why it is attractive:** Reading tables that Spark has already built, lean Pandas at 2 CPU / 2 GB reproduces `curated.promo_report` exactly (0 of 1,036 compared values differ). A test script that deduplicated again took 15.5 seconds warm and 611 MiB. `laptop_report.py`, which reads the exported, already deduplicated files, takes 9.1 seconds warm and 350 MiB (see Measurements in the Appendix). This is accepted for reporting.
+- **Why rejected (for curation):**
+  1. The brief requires a PySpark and Iceberg pipeline.
+  2. Curation has to run on the larger machine, not on Adwoa's laptop. Global event deduplication is the step that does not fit comfortably in 2 GB: 1,827 of 2,048 MiB in one pass at 1x, and three passes taking 528 seconds at 3x. This is a reason to curate centrally in the 4 CPU / 6 GB environment. It is not a reason for Spark: at those resources Pandas deduplicated faster and with less memory (1x: 79.8 s and 1,916 MiB against Spark's 158.1 s and 4,855 MiB; 3x: 237.1 s and 3,709 MiB against Spark's 404.5 s and 4,879 MiB, with 3.5 to 3.7 GB spilled to disk).
+  3. The curated pipeline provides Finance corrections, bulk-buyer identification, quarantine and reconciliation by anti join. Iceberg provides atomic table commits and snapshots for rollback and recovery-drill evidence. The raw-file report provides none of these.
+  4. Not tested: the whole curation (Finance corrections, quarantine and single-month reprocessing) in Pandas. The decision does not claim that Pandas cannot do it.
+- **Handover to Adwoa (decided):** a handover copy of an export folder, not a mount of the warehouse. The tests are in the Appendix.
+
+### Alternative B: Bigger laptop
+
+- **How it would work:** Adwoa gets a machine of about 4 GiB, which would run the 3x single-pass deduplication [Inference: 3,709 MiB measured peak, including about 100 MiB of idle Jupyter].
+- **Why it is attractive:** Single-pass global deduplication uses 1,827 MiB at 1x, leaving 221 MiB of headroom. A single pass at 3x peaked at 3,709 MiB when run with 6 GB, so it does not fit in 2 GiB; the three-pass version completes at 1,916 MiB with 132 MiB of headroom.
+- **Why rejected:** Not needed as an immediate requirement. Extra hardware is not needed to run the measured reporting workload; it would only remove the need for passes in curation.
+
+### Alternative C: Rented cluster
+
+- **How it would work:** Rent a cluster to run the curation and the report.
+- **Why it is attractive:** Capacity would not be limited to one machine.
+- **Why rejected:** The brief requires ordinary hardware and no cloud budget. The measured reporting results also give no evidence that a multi-machine cluster is needed at current or triple volume.
+
+## Consequences
+
+- **What this buys:** a measured split between reporting and historical curation, data correctness preserved, recovery through Iceberg snapshots, a laptop report that runs on correct data in about 10 seconds, and a Spark pipeline that meets both processing targets in the Stage 6 clean run (full rebuild 17.0 min, one month 2.3 min, warm medians).
+- **What this costs:** two engines to maintain; an export folder that must be regenerated and recopied after every rebuild or correction, otherwise Adwoa's copy is stale; and the manifest's sha256 values must be checked by hand after each copy, because `laptop_report.py` checks file sizes and row counts but not sha256.
+- **What it costs the client if I am wrong:** if the curation could be done in Pandas with less complexity, keeping Spark adds processing and maintenance for nothing. If the Pandas report outgrows the laptop, Adwoa's report needs another execution plan. If the exported copy goes stale unnoticed, the laptop shows old numbers; the manifest's snapshot ids are the way to detect that, because the laptop report itself carries none.
+- **What would make me revisit this:**
+  - global deduplication no longer fits the available resources or time targets;
+  - reporting volume or requirements exceed the demonstrated single-machine capability;
+  - a future consumer needs more than the current reporting workload, including Lab 05B requirements;
+  - a single-machine columnar engine such as DuckDB (not benchmarked here) demonstrates equivalent curation, reconciliation and recovery while meeting both pipeline targets;
+  - Adwoa needs the lift columns on her laptop, which would mean exporting the promotion table or recomputing the baseline there.
+
+## What this survives
+
+- **At 3x volume (323.8M events, synthetic and labelled):** the raw-file report with the old logic ran in Pandas at 2 CPU / 2 GB in 42.4 s warm and 434 MiB, and in Spark at 4 CPU / 6 GB in 76.1 s and 3,084 MiB. Global event deduplication in Pandas at 2 CPU / 2 GB needs three passes (528 s, 1,916 MiB, single run, 132 MiB of headroom); in Spark at 4 CPU / 6 GB it took 404.5 s warm. The exported-files report (`laptop_report.py`) was measured at 1x only (9.1 s warm, 350 MiB).
+- **Not measured, no claim made:** the full Spark rebuild at 3x, and the whole curation in Pandas.
+- **Where the answer flips [Inference]:** Pandas deduplication inside 2 GiB at about 123M events (about 1.2 times today), a step the export route takes off the laptop; the 6 GiB container at about 615M events (about 5.7 times today).
+- **Next requirements:** Adwoa needs the lift columns on her laptop (export the promotion table or recompute the baseline there); the exported copy goes stale after every rebuild or correction and is regenerated and recopied, with the manifest's snapshot ids showing a stale copy; a future consumer, including Lab 05B requirements, may need more than the reporting workload.
+- An instructor can repeat the measurements from the recorded resources, data sizes and procedures. Single-run cells and unavailable metrics are labelled. The decision does not claim that unequal-resource runs show an engine-only performance advantage.
+
+## Appendix: evidence
+
+### Prediction (written before any run) and result
 
 (a) Lean Pandas at 1x peaks at 1.9 to 2.0 GiB; (b) with dedupe at 3x it hits the 2 GiB limit first; (c) Spark at 3x misses 20 minutes first; (d) the decision favours Spark.
 
@@ -23,65 +78,10 @@ Volume is about 4,000 orders a day, expected to triple [Brief fact].
 
 - (a) Closer to right than the first report benchmark suggested. The report itself peaks at 277 MiB, but full-history deduplication peaks at 1,827 MiB (1.78 GiB): it fits, with 221 MiB to spare.
 - (b) Right about the constraint. A single pass at 3x peaks at 3,709 MiB when given 6 GB, so it cannot fit in 2 GiB (the run at 2 GB itself was not done). At 2 GB, three hash-partitioned passes complete at 3x using 1,916 MiB, at a cost in time.
-- (c) Not measured. The full Spark rebuild at 3x was not run, so this prediction is unverified and no claim is made.
+- (c) Not measured as a rebuild. The full Spark rebuild at 3x was not run, so this prediction is unverified and no claim is made. Only parts were measured at 3x: global deduplication (404.5 s warm median, 4 CPU / 6 GB) and the old-logic report (76.1 s); neither is the rebuild.
 - (d) Wrong for the report. I expected Spark to be justified for reporting. Pandas reproduces the curated report on Adwoa's limits. The evidence supports using Pandas for reporting and keeping Spark and Iceberg for curation.
 
-## Decision
-
-**Answer to the brief's question:** Spark is not justified for the report. It is justified for building and maintaining the curated tables, for the reasons below. It is not justified by volume or by speed: at equal resources (4 CPU / 6 GB) Pandas deduplicated the full history faster and with less memory than Spark. The case for Spark and Iceberg rests on the brief and on what Iceberg provides.
-
-**Option (b): split the workloads.**
-
-Do not require Spark for the report. Reading tables that Spark has already built, lean Pandas at 2 CPU / 2 GB reproduces `curated.promo_report` exactly (0 of 1,036 compared values differ). A test script that deduplicated again took 15.5 seconds warm and 611 MiB. `laptop_report.py`, which reads the exported, already deduplicated files, takes 9.1 seconds warm and 350 MiB (see Measurements).
-
-Retain Spark and Iceberg to build and maintain the curated tables for three reasons:
-
-1. The brief requires a PySpark and Iceberg pipeline [Brief fact].
-2. Curation has to run on the larger machine, not on Adwoa's laptop. Global event deduplication is the step that does not fit comfortably in 2 GB: 1,827 of 2,048 MiB in one pass at 1x, and three passes taking 528 seconds at 3x. This is a reason to curate centrally in the 4 CPU / 6 GB environment. It is not a reason for Spark: at those resources Pandas deduplicated faster and with less memory (1x: 79.8 s and 1,916 MiB against Spark's 158.1 s and 4,855 MiB; 3x: 237.1 s and 3,709 MiB against Spark's 404.5 s and 4,879 MiB, with 3.5 to 3.7 GB spilled to disk).
-3. The curated pipeline provides Finance corrections, bulk-buyer identification, quarantine and reconciliation by anti join. Iceberg provides atomic table commits and snapshots for rollback and recovery-drill evidence. The raw-file report provides none of these.
-
-Not shown: that Pandas cannot perform the complete curation workload. Corrections, quarantine and single-month reprocessing were not implemented and benchmarked in Pandas.
-
-## Alternatives considered
-
-### Alternative A: Leaner Pandas
-
-- Run at 2 CPU / 2 GB and 4 CPU / 6 GB on raw files, and at 2 CPU / 2 GB on curated data.
-- Accepted for reporting: it reproduces the compared curated results with lower runtime and memory than Spark.
-- Not selected for the whole curation pipeline: the brief requires Spark and Iceberg, global deduplication has thin memory headroom, and end-to-end curation and recovery were not demonstrated in Pandas.
-- Cost: Adwoa needs a consistent curated dataset. The current snapshots of `curated.events` (163 data files) and `curated.order_lines` (54) have no delete files, so plain Parquet reads work, but only for the files the current snapshot lists: the table folders also hold 797 and 206 Parquet files outside it, and reading a whole folder gives wrong totals.
-
-  Tested [Observed]: reading only the files the current snapshot lists (1,577 MB, 107,493,310 event rows) reproduces `curated.promo_report` with 0 of 1,036 values different, in 15.1 s warm median (16.8 s cold) at 616 MiB, at 2 CPU / 2 GB. Reading the whole folder (631,825,692 event rows) is wrong: 35,662,049 views instead of 5,548,101 and 2,901,714,418 GHS revenue instead of 462,415,402, with 888 values different. Adding dedupe hides the difference today, because the old copies still hold the same report values, but after a correction changes a line it could keep the old value, so it is not a safe fix.
-
-  **How Adwoa gets the files (decided):** a handover copy of an export folder, not a mount of the warehouse. `work/jobs/export_curated.py` copies exactly the data files the current snapshots list (163 events, 54 order lines, 1 promotions, 1 products: 219 files, 1,577,238,236 bytes) into a new folder and writes a manifest with the snapshot ids, file list, sizes, sha256 per file and row counts. It stops with exit 4 if a snapshot has delete files, exits 5 if an existing export folder does not match its manifest, and is safe to run twice. Adwoa runs `python laptop_report.py --export <export folder> --out promo_report_laptop.csv` with Python, pandas and pyarrow, no Spark. The supplied Pandas service has no mount of the warehouse, so a mount is not available without a change [Open question, not pursued].
-
-  Tested [Observed]:
-  - The delete-file guard was run against a scratch Iceberg table with a real delete file and stopped with exit 4. Plain Parquet would have returned 10 rows instead of 9. The scratch table and its namespace were dropped, and no other table or file changed. No live table has delete files; the `order_lines` folder still holds an old delete file of 1,884 rows from an earlier snapshot.
-  - Export: 16.5 s, 229% CPU, 861 MiB peak (4 CPU / 6 GB). A second export took 13.2 s, rewrote no file and gave the same manifest hash (`c1184973c4d47850814665924a9c69badc380fbd415e72edf750afb65370584d`). Neither export added a row to the run ledger.
-  - After the Stage 6 rebuild the live snapshots are 1258444642405507365 (`curated.events`) and 500813223619876342 (`curated.order_lines`). The export in `work/exports/` was made before that rebuild and was not regenerated, so its manifest still records the earlier snapshot ids. That is the stale-copy case under Costs, and the manifest's snapshot ids are how it is detected. The manifest hash and the report timings above are for that earlier export [Observed].
-  - The export's row counts equal `count(*)` of the curated tables at the manifest snapshots: 107,493,310 events and 5,089,479 order lines, with 0 difference. The 1,884 rows between 112,582,789 and reconcile's 112,584,673 are `curated.corrections_applied`, which reconcile counts and the export leaves out.
-  - `export_curated.py` exit 5 was tested on throwaway folders for an extra file, a missing file, a changed manifest, a missing manifest and a damaged data file (one byte changed, truncated, unreadable). All exit 5 with one message line and no traceback, and an unchanged rerun exits 0. The real export folder was unchanged afterwards.
-  - Report on the exported files at 2 CPU / 2 GB: 9.1 s warm median, 350 MiB, 0 of 1,036 values different from `curated.promo_report`.
-
-  Not tested: the report on a real laptop, and the transfer time of the 1.58 GB copy (no bandwidth figure exists). A source file in the lake that cannot be opened still fails with exit 1 and a traceback; it fails closed.
-
-  Limits of the laptop report: `laptop_report.py` checks file sizes and row counts against the manifest, not sha256; a damaged file with unchanged size and row count would not be caught. It writes 17 of the 67 report columns (promotion id, 14 metrics and two view-to-buy columns). Baseline, lift, gift value, suspected missing discounts, promotion names and dates, coverage flags and snapshot ids come from the main pipeline. The export includes the promotions and products tables, so names and dates can be joined on `promo_id` [Inference, not tested].
-
-### Alternative B: Bigger laptop
-
-Not selected as an immediate requirement.
-
-Single-pass global deduplication uses 1,827 MiB at 1x, leaving 221 MiB of headroom. A single pass at 3x peaked at 3,709 MiB when run with 6 GB, so it does not fit in 2 GiB; the three-pass version completes at 1,916 MiB with 132 MiB of headroom.
-
-A machine with about 4 GiB would run the 3x single pass [Inference: 3,709 MiB measured peak, including about 100 MiB of idle Jupyter]. Extra hardware is not needed to run the measured reporting workload; it would only remove the need for passes in curation.
-
-### Alternative C: Rented cluster
-
-Rejected: the brief requires ordinary hardware and no cloud budget [Brief fact].
-
-The measured reporting results also give no evidence that a multi-machine cluster is needed at current or triple volume.
-
-## Measurements
+### Measurements
 
 Full table: `work/bench/out/adr001_table.md`; 168 runs in `promo_runs.csv`; export and laptop runs in `work/bench/out/improvement2/`.
 
@@ -147,31 +147,34 @@ No scalability flip point is claimed for the curated-data report beyond its meas
 
 The earlier estimate of 1.6 billion events is withdrawn: it came from the promotion-window deduplication on raw files and extrapolated about five times beyond the measured data.
 
-## Consequences
+### Handing the curated files to Adwoa: tests
 
-**Benefits:** a measured split between reporting and historical curation, data correctness preserved, recovery through Iceberg snapshots, a laptop report that runs on correct data in about 10 seconds, and a Spark pipeline that meets both processing targets in the Stage 6 clean run (full rebuild 17.0 min, one month 2.3 min, warm medians).
+- Cost: Adwoa needs a consistent curated dataset. The current snapshots of `curated.events` (163 data files) and `curated.order_lines` (54) have no delete files, so plain Parquet reads work, but only for the files the current snapshot lists: the table folders also hold 797 and 206 Parquet files outside it, and reading a whole folder gives wrong totals.
 
-**Costs:** two engines to maintain; an export folder that must be regenerated and recopied after every rebuild or correction, otherwise Adwoa's copy is stale; and the manifest's sha256 values must be checked by hand after each copy, because `laptop_report.py` checks file sizes and row counts but not sha256.
+  Tested [Observed]: reading only the files the current snapshot lists (1,577 MB, 107,493,310 event rows) reproduces `curated.promo_report` with 0 of 1,036 values different, in 15.1 s warm median (16.8 s cold) at 616 MiB, at 2 CPU / 2 GB. Reading the whole folder (631,825,692 event rows) is wrong: 35,662,049 views instead of 5,548,101 and 2,901,714,418 GHS revenue instead of 462,415,402, with 888 values different. Adding dedupe hides the difference today, because the old copies still hold the same report values, but after a correction changes a line it could keep the old value, so it is not a safe fix.
+
+  **How Adwoa gets the files (decided):** a handover copy of an export folder, not a mount of the warehouse. `work/jobs/export_curated.py` copies exactly the data files the current snapshots list (163 events, 54 order lines, 1 promotions, 1 products: 219 files, 1,577,238,236 bytes) into a new folder and writes a manifest with the snapshot ids, file list, sizes, sha256 per file and row counts. It stops with exit 4 if a snapshot has delete files, exits 5 if an existing export folder does not match its manifest, and is safe to run twice. Adwoa runs `python laptop_report.py --export <export folder> --out promo_report_laptop.csv` with Python, pandas and pyarrow, no Spark. The supplied Pandas service has no mount of the warehouse, so a mount is not available without a change [Open question, not pursued].
+
+  Tested [Observed]:
+  - The delete-file guard was run against a scratch Iceberg table with a real delete file and stopped with exit 4. Plain Parquet would have returned 10 rows instead of 9. The scratch table and its namespace were dropped, and no other table or file changed. No live table has delete files; the `order_lines` folder still holds an old delete file of 1,884 rows from an earlier snapshot.
+  - Export: 16.5 s, 229% CPU, 861 MiB peak (4 CPU / 6 GB). A second export took 13.2 s, rewrote no file and gave the same manifest hash (`c1184973c4d47850814665924a9c69badc380fbd415e72edf750afb65370584d`). Neither export added a row to the run ledger.
+  - After the Stage 6 rebuild the live snapshots are 1258444642405507365 (`curated.events`) and 500813223619876342 (`curated.order_lines`). The export in `work/exports/` was made before that rebuild and was not regenerated, so its manifest still records the earlier snapshot ids. That is the stale-copy case under Costs, and the manifest's snapshot ids are how it is detected. The manifest hash and the report timings above are for that earlier export [Observed].
+  - The export's row counts equal `count(*)` of the curated tables at the manifest snapshots: 107,493,310 events and 5,089,479 order lines, with 0 difference. The 1,884 rows between 112,582,789 and reconcile's 112,584,673 are `curated.corrections_applied`, which reconcile counts and the export leaves out.
+  - `export_curated.py` exit 5 was tested on throwaway folders for an extra file, a missing file, a changed manifest, a missing manifest and a damaged data file (one byte changed, truncated, unreadable). All exit 5 with one message line and no traceback, and an unchanged rerun exits 0. The real export folder was unchanged afterwards.
+  - Report on the exported files at 2 CPU / 2 GB: 9.1 s warm median, 350 MiB, 0 of 1,036 values different from `curated.promo_report`.
+
+  Not tested: the report on a real laptop, and the transfer time of the 1.58 GB copy (no bandwidth figure exists). A source file in the lake that cannot be opened still fails with exit 1 and a traceback; it fails closed.
+
+  Limits of the laptop report: `laptop_report.py` checks file sizes and row counts against the manifest, not sha256; a damaged file with unchanged size and row count would not be caught. It writes 17 of the 67 report columns (promotion id, 14 metrics and two view-to-buy columns). Baseline, lift, gift value, suspected missing discounts, promotion names and dates, coverage flags and snapshot ids come from the main pipeline. The export includes the promotions and products tables, so names and dates can be joined on `promo_id` [Inference, not tested].
+
+### Caveats on the measurements
 
 The 3x dataset is synthetic: the file list is repeated and `event_id` is salted per copy. Repeated reads may be served from cache, so it does not reproduce independently generated future data.
 
 The resent events fall outside every promotion window. Global event deduplication therefore changes no current promotion result but is needed for curated-table integrity and for any future promotion that overlaps a resend.
 
-**Cost if wrong:** if the curation could be done in Pandas with less complexity, keeping Spark adds processing and maintenance for nothing. If the Pandas report outgrows the laptop, Adwoa's report needs another execution plan. If the exported copy goes stale unnoticed, the laptop shows old numbers; the manifest's snapshot ids are the way to detect that, because the laptop report itself carries none.
+### Conditions at acceptance
 
-**Revisit if:**
-
-- global deduplication no longer fits the available resources or time targets;
-- reporting volume or requirements exceed the demonstrated single-machine capability;
-- a future consumer needs more than the current reporting workload, including Lab 05B requirements;
-- a single-machine columnar engine such as DuckDB (not benchmarked here) demonstrates equivalent curation, reconciliation and recovery while meeting both pipeline targets;
-- Adwoa needs the lift columns on her laptop, which would mean exporting the promotion table or recomputing the baseline there.
-
-## What this survives
-
-An instructor can repeat the measurements from the recorded resources, data sizes and procedures. Single-run cells and unavailable metrics are labelled. The decision does not claim that unequal-resource runs show an engine-only performance advantage.
-
-## Conditions at acceptance
 
 - The Stage 6 clean rebuild and one-month timings: done (the two Spark pipeline rows above).
 - A run of `laptop_report.py` on Adwoa's own laptop: not done. It was tested only at the laptop's limits (2 CPU / 2 GB), and `runtime_report.md` (Section 5) says so. If she runs it before submission, record the result here.

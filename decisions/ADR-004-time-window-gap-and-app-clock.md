@@ -6,11 +6,11 @@
 
 ## Context
 
-Window: the brief fixes the history at 1 October 2024 to 30 September 2026 [Brief fact].
+Window: the brief fixes the history at 1 October 2024 to 30 September 2026.
 - Old clickstream folders are not calendar months; 158,061 rows sit in the wrong month's folder. In the new layout 345,611 rows sit in another month's ingest folder (lag up to 7 days).
 - 113 old events fall before the window; 470 new events fall on or after 2026-10-01; 24,637 in-window events are in ingest folders after 2026-09-30 (20,902 + 3,117 + 618). No promotion is within 3 days of a window edge.
 
-App clock [Observed, X1, D5]:
+App clock [Observed]:
 - Every app order with a purchase event between 2025-03-01 00:01:36 and 2026-04-30 23:58:08 (724,621 orders, 1,274,179 raw lines) has `order_ts` 3,605 to 3,659 s after its purchase event; everywhere else the gap is 5 to 59 s. Web and WhatsApp orders are never shifted; every city is shifted in the same proportion, so this is not a Lagos or local-time effect.
 - Among promo-coded lines on shifted orders, 78,378 of 78,833 fall in their promotion window by event time and 42,427 by order time. The event clock matches the calendar.
 - Effect: after dedupe, orders in promotion windows move from 180,135 to 201,990 and revenue by +52.5M GHS across 43 promotions; 636 shifted orders land in a different calendar month; each export from 2025-04-02 to 2026-05-02 holds 60 to 120 app lines from the next month's first hour. After removing the hour those lines and orders are in their own month, and monthly order lines equal purchase events to within 3.
@@ -25,7 +25,7 @@ Coverage gap [Observed]: last old event 2025-07-12 00:35:57; first new event 202
 2. Promo times and all timestamps are treated as UTC (Africa/Accra); the session timezone is pinned to Etc/UTC.
 3. App clock fix by evidence, limited to the observed defect: for each order, offset = `order_ts` minus its purchase event time (same definition as X1). Normal offset is 5 to 59 s. If `channel = 'app'` and the offset is 3,600 s plus a normal offset (3,605 to 3,659 s, built from named constants, not new literals), subtract 3,600 s, keep `order_ts_raw` and set `clock_corrected = true`. Any other offset outside 5 to 59 s is not corrected: the order goes to quarantine with reason `order_ts_inconsistent`. An order with no purchase event keeps its time and is flagged `clock_unverified`. Order of steps: dedupe, clock fix, window, corrections.
 4. Coverage gaps go in `ops.coverage_gaps` (start, end, observed, expected, status `unverified`). Observed rows stay unchanged; nothing is imputed. Promo rows carry `coverage_flag` when the window or a comparison day overlaps a gap.
-5. A month reprocess reads: new-layout events from the ingest folders one day before the month start to 8 days after the month end (event dates one day either side of the month, plus up to 7 days of arrival lag), and the old layout's month folder and the folders either side; orders from all export folders filtered by corrected `order_ts` in the month.
+5. A month reprocess reads: new-layout events from the ingest folders from the month start to 7 days after the month end, and the old layout's month folder and the next, keeping events whose `event_ts` is in the month; purchase events from one day before to one day after the month for the clock check; orders from all export folders whose raw `order_ts` is within one day either side of the month, keeping those whose corrected `order_ts` is in the month.
 ## Alternatives considered
 
 ### Alternative A: window by folder or ingest date
