@@ -1,0 +1,8 @@
+# Python 3.13.14, as shipped in quay.io/jupyter/pyspark-notebook:2026-07-13.
+# The lab runs inside that image; nothing here needs installing in it.
+# Versions read with `python --version` and `pip list` inside the image on 2026-12-18.
+# pyspark is not a pip package in the image: Spark 4.1.2 (supplied) is installed under /usr/local/spark.
+pyspark==4.1.2
+pyarrow==24.0.0
+pandas==2.2.3
+numpy==2.4.6

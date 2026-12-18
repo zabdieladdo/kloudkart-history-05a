@@ -45,7 +45,7 @@ reconcile.py checks every source row against curated and quarantine (left anti j
 
 ## Setup and run
 
-**Prerequisites:** Docker Desktop (or Docker Engine with Compose v2), about 8 GB of free RAM and about 12 GB of free disk. The supplied image `quay.io/jupyter/pyspark-notebook:2026-07-13` holds Python, Spark and the tools the jobs need, so there is nothing else to install.
+**Prerequisites:** Docker Desktop (or Docker Engine with Compose v2), about 8 GB of free RAM and about 12 GB of free disk. The supplied image `quay.io/jupyter/pyspark-notebook:2026-07-13` holds Python, Spark and the tools the jobs need, so there is nothing else to install. [`requirements.txt`](requirements.txt) lists the Python, `pyspark`, `pyarrow`, `pandas` and `numpy` versions that image provides, read from the image on 18 December 2026.
 
 ```bash
 cp .env.example .env            # set COHORT and a JUPYTER_TOKEN of your own; never commit .env
@@ -106,6 +106,7 @@ Stop the stack with `docker compose down`. `docker compose down -v` also deletes
 | `work/bench/` | Benchmarks: `out/` (run logs and tables), `probes/` (Spark vs pandas tests), `promo/` (report benchmarks), `baseline/` (the supplied pandas baseline: run record and memory samples) |
 | `work/out/` | Outputs of pipeline runs and reprocess proofs |
 | `work/laptop_report.py` | The analyst's lean report; it runs on her laptop, not in Spark, so it sits outside `work/jobs/` |
+| `requirements.txt` | Python and package versions of the supplied image, read from the image |
 | `docker-compose.yml`, `spark-defaults.conf`, `generate_history.py`, `analyst_promo_report.py`, `.env.example` | Supplied with the lab bundle |
 
 ## Limits and versions
@@ -118,7 +119,7 @@ Stop the stack with `docker compose down`. `docker compose down -v` also deletes
 ## Tested on
 
 - **Timings:** 16 December 2026, the supplied container (Spark 4.1.2, Iceberg 1.11.0, 4 CPU / 6 GB). The Stage 6 runs started from commit `d378edd`, and the job code did not change during them. Afterwards the Python files were reformatted with `ruff format` (ruff 0.17.7) and unused imports and comments were removed from tests, probes and diagnosis scripts. The files in `work/jobs` changed in layout and comments only, and their syntax trees were checked identical. The timings were not repeated.
-- **Code under test:** commit `55f77d6` on `main`, the last commit that changed code. Later commits change documents only.
+- **Code under test:** commit `55f77d6` on `main`, the last commit that changed code. Later commits change documents and add `requirements.txt`; no job code changed.
 - **Clean clone:** 16 December 2026, commit `67e2b55` cloned into a new folder: all 363 tracked files present, every file named in this README exists, `docker compose config` validates, every Python file compiles, and the repository scan reports no secret. The full data generation and rebuild were not repeated from the clone; the Stage 6 runs used the same job code in the working copy.
 - **Laptop report:** tested under the laptop's limits (2 CPU / 2 GB), not on Adwoa's own machine.
 
@@ -126,12 +127,13 @@ Stop the stack with `docker compose down`. `docker compose down -v` also deletes
 
 A scripted scan of the repository was run before submission and every real finding was fixed. Findings left as they are, with the reason:
 
-- **No dependency file.** The lab bundle supplies none; everything runs in the supplied container image, which is pinned to a dated tag. The laptop report's package needs are described in `improvement.md`.
+- **Dependency file.** The lab bundle supplies none. `requirements.txt` was added from the versions inside the supplied image (Python 3.13.14, pyspark 4.1.2, pyarrow 24.0.0, pandas 2.2.3, numpy 2.4.6). The image is pinned to a dated tag and is what runs. The laptop report's package needs are described in `improvement.md`.
 - **ADR headers** (`- **Status:**`, `- **Date:**`, `- **Decision owner:**`) follow the supplied house template.
 - **Order status words** such as those in `data_findings.md` and the ADRs are values in the data, not placeholders.
 - **Acceptance tests read the real tables** because the brief's checks are about the real history.
 - **`.env`** holds the lab's own local token; it is git-ignored and not in the history.
 - **Linter findings.** `ruff format` was applied to the project's own Python files. Rule findings that remain are strict-rule items in benchmark and probe scripts, and the two supplied bundle files were not edited; the pipeline code in `work/jobs` is clean for unused imports, unused variables and empty f-strings.
+- **Measurement probes.** The scripts in `work/bench/probes/*.sh` use fixed container paths and plain variables. They are kept exactly as they were run for the Stage 6 measurements, so they were not edited. `work/bench/out/stage6/raw_size.txt` shows an `ls` of the lock file that found none, which means no job held the lock at that moment.
 - **`work/learning/`** holds module exercises, two of which use UDFs on purpose. The pipeline does not use or import them.
 - **`docker-compose.yml`** is the supplied file, with no healthchecks and the supplied limits (4 CPU / 6 GB). It was not changed.
 - **One early merge commit** has a non-conventional message, and one unmerged branch, `docs/data-findings`, holds an earlier draft of the recovery runbook; the current runbook is on `main`.
