@@ -9,7 +9,7 @@ from functools import reduce
 from pyspark.sql import SparkSession, functions as F
 
 # ---------------- CONFIG ----------------
-DATA = os.environ.get("DATA", "/home/jovyan/data/history")
+DATA = os.environ.get("KK_DATA") or os.environ.get("DATA", "/home/jovyan/data/history")
 CLICK = f"{DATA}/clickstream"
 ORDERS = f"{DATA}/orders"
 PROMOS = (

@@ -5,10 +5,13 @@ spark-submit /home/jovyan/work/tests/promo_checks.py
 
 import csv
 import datetime as dt
+import os
 import sys
 from decimal import Decimal as D
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs")
+)
 import common as C
 import promo_table as P
 from pyspark.sql import functions as F
@@ -29,14 +32,22 @@ def check(tag, where, what, got, want):
     global bad
     ok = got == want
     bad += not ok
-    f = lambda v: f"{v:,}" if isinstance(v, (int, D)) else str(v)
+
+    def f(v):
+        return f"{v:,}" if isinstance(v, (int, D)) else str(v)
+
     say(
         f"{'PASS' if ok else 'FAIL'} | {tag} | {where} | {what} | expected {f(want)} | observed {f(got)}"
     )
 
 
 rows = {r["promo_code"]: r.asDict() for r in spark.table(PR).collect()}
-tot = lambda c: sum(r[c] for r in rows.values())
+
+
+def tot(c):
+    return sum(r[c] for r in rows.values())
+
+
 live = spark.sql(
     f"SELECT count(*), sum(suspect_unrecorded_discount_ghs) FROM {OL} WHERE suspect_unrecorded_discount"
 ).first()
@@ -83,7 +94,15 @@ if FULL:
         ("revenue_ghs_provisional", D("462415401.78")),
     ):
         check("A10", PR, f"sum of {c}", tot(c), want)
-    with open("/home/jovyan/work/diagnosis/out/d3_report_impact.csv") as f:
+    with open(
+        os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "..",
+            "diagnosis",
+            "out",
+            "d3_report_impact.csv",
+        )
+    ) as f:
         d3 = {d["promo_code"]: d for d in csv.DictReader(f)}
     check(
         "VAR",
@@ -297,7 +316,10 @@ for m in (
 ):
     off = []
     for p in TEST:
-        g = lambda d: float(res.get((p, d), {}).get(m) or 0)
+
+        def g(d):
+            return float(res.get((p, d), {}).get(m) or 0)
+
         base = (
             sum(g(d) for d in valid[p]) / len(valid[p])
             if len(valid[p]) >= C.BASELINE_MIN_DAYS

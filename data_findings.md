@@ -1,6 +1,6 @@
 # Data findings: Kloud Kart (Lab 05A)
 
-All figures are [Observed] from the diagnosis runs unless marked [Assumption] or [Inference] (read_tests.py to read_tests8.py, outputs in work/diagnosis/out/). Diagnosis counts, not benchmarks. Data: 2.1 GB, 107,923,388 clickstream rows, 5,310,290 order lines.
+All figures are [Observed] from the diagnosis runs unless marked [Assumption] or [Inference] (read_tests.py to read_tests8.py, outputs in work/diagnosis/out/). Diagnosis counts, not benchmarks. Labels in brackets are the numbered checks inside the diagnosis scripts: T1 to T7 in `work/diagnosis/read_tests5.py`, X1 to X6 in `read_tests6.py`, D1 to D9 in `read_tests7.py` (search the file for the label); I01 to I29 are rows of `work/diagnosis/out/issues_register.csv`. Data: 2.1 GB, 107,923,388 clickstream rows, 5,310,290 order lines.
 
 ## Summary
 

@@ -18,10 +18,12 @@ Method X  X6 of read_tests6.py, rebuilt on the raw files: counts EVENTS, and ski
 import os
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs")
+)
 from pyspark.sql import SparkSession
 
-DATA = os.environ.get("DATA", "/home/jovyan/data/history")
+DATA = os.environ.get("KK_DATA") or os.environ.get("DATA", "/home/jovyan/data/history")
 NS = os.environ.get("KK_NS_PREFIX", "")
 V1_LAST_EXPORT = "2025-07-02"  # customer_id is a number up to here; not used below, so the two layouts are simply unioned
 TOL = 0.02  # GHS, as X6 and common.PRICE_TOL_GHS

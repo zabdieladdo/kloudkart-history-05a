@@ -1,6 +1,8 @@
+import os
+
 from pyspark.sql import SparkSession, functions as F
 
-BASE = "/home/jovyan/data/history"
+BASE = os.environ.get("KK_DATA", "/home/jovyan/data/history")
 spark = SparkSession.builder.appName("read_tests2").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
 KEYS = ("Caused by", "Failed to merge", "annot be converted", "ncompatible", "Cannot")

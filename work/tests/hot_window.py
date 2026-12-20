@@ -8,11 +8,14 @@
 Category is not a column of order_lines: it comes from a broadcast join to lake.curated.products on product_id.
 """
 
+import os
 import sys
 import threading
 import time
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs")
+)
 import common as C
 from ledger import acquire, release
 from pyspark.sql import functions as F
@@ -24,7 +27,12 @@ HOT = (
     "2026-10-01",
 )  # the last 90 days of the data: 2026-07-03 to 2026-09-30
 SMALL = 1_000_000  # bytes; a file below this counts as small here
-ts = lambda d: f"timestamp'{d}T00:00:00Z'"
+
+
+def ts(d):
+    return f"timestamp'{d}T00:00:00Z'"
+
+
 CG = "/sys/fs/cgroup"
 
 
@@ -77,10 +85,14 @@ def setup(spark):
 def timed(spark, kind):
     t, seen, stop = T[kind], [], threading.Event()
     pid = spark._jvm.java.lang.ProcessHandle.current().pid()
-    io = lambda: {
-        k: int(v)
-        for k, v in (x.split(": ") for x in open(f"/proc/{pid}/io").read().splitlines())
-    }
+
+    def io():
+        return {
+            k: int(v)
+            for k, v in (
+                x.split(": ") for x in open(f"/proc/{pid}/io").read().splitlines()
+            )
+        }
 
     def watch():
         while not stop.is_set():

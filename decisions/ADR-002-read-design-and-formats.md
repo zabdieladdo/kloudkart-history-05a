@@ -11,8 +11,8 @@ The inputs change shape mid-history. Evidence [Observed, read_tests.py to read_t
 - Clickstream old and new differ in `event_ts` (naive timestamp vs timestamp UTC), `price_ghs` double vs `price_pesewas` int64, and `app_version` (new only). Reading the root fails with CONFLICTING_PARTITION_COLUMN_NAMES (year/month vs ingest_date). Reading old files with new column names returns NULL on every row with no error. A mixed read returns one file's schema.
 - Old naive `event_ts` is read correctly only because the session timezone is Etc/UTC.
 - The `event_type` vocabulary differs: old `page_view`/`cart_add`, new `view`/`add_to_cart` (read_tests5 T6).
-- `customer_id` mapping: stripping `C` and leading zeros matches the clickstream value for 2,894,210 of 2,894,210 joined orders (T4). Anonymous is null in the old layout (11,048,623 rows) and 0 in the new (22,725,749 rows).
-- Raw `customer_id` formats make one customer look like two: the bulk customer appears as 100001 and C0100001 until normalised (X3).
+- `customer_id` mapping: stripping `C` and leading zeros matches the clickstream value for 2,894,210 of 2,894,210 joined orders (read_tests5 T4). Anonymous is null in the old layout (11,048,623 rows) and 0 in the new (22,725,749 rows).
+- Raw `customer_id` formats make one customer look like two: the bulk customer appears as 100001 and C0100001 until normalised (read_tests6 X3).
 - Reference inputs are CSV (promotions, Finance corrections); everything else is Parquet.
 
 ## Decision

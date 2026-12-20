@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Scratch-table test for runbooks/tools/orphan_cleanup.py. Run from the repo root.
+# Scratch-table test for work/tools/orphan_cleanup.py (container path /home/jovyan/work/tools/orphan_cleanup.py).
+# Run from the repo root, with the stack up and no other job running:  bash work/tools/test_orphan_cleanup.sh
+# It creates one scratch table in the lake.learning namespace, named with the time and this shell's PID so two runs cannot collide. The name is printed in the first line of output. The table is left in place as evidence.
+# Exit status: 0 if every check passed, 1 otherwise.
 set -u
 PASS=0; FAIL=0
-TS=$(date +%H%M%S)
+TS=$(date +%H%M%S)_$$
 TBL=lake.learning.orphan_util_$TS
 DATA=/home/jovyan/lake/warehouse/learning/orphan_util_$TS/data
 
@@ -35,6 +38,7 @@ SNAP=$(sql "SELECT snapshot_id FROM $TBL.refs WHERE name='main'" | tail -1)
 [ -n "$SNAP" ] || { echo "FAIL: scratch table not created"; exit 1; }
 echo "snapshot: $SNAP"
 docker compose exec -T spark bash -c "cd $DATA && f=\$(ls *.parquet | head -1) && cp \"\$f\" orphan-test-1.parquet && cp \"\$f\" orphan-test-2.parquet"
+# Not a wait for the copies (the cp above has finished): the cutoff must be later than the copied files' modification time, or they would not count as older than it.
 sleep 3
 CUTOFF=$(docker compose exec -T spark date -u +%FT%TZ | tr -d '\r')
 echo "cutoff: $CUTOFF"

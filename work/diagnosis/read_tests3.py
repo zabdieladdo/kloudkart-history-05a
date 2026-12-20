@@ -1,6 +1,8 @@
+import os
+
 from pyspark.sql import SparkSession, functions as F
 
-ROOT = "/home/jovyan/data/history/clickstream"
+ROOT = os.environ.get("KK_DATA", "/home/jovyan/data/history") + "/clickstream"
 spark = SparkSession.builder.appName("read_tests3").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
 KEYS = ("Caused by", "Failed to merge", "annot be converted", "ncompatible", "Cannot")

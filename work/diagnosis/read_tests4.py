@@ -1,6 +1,8 @@
+import os
+
 from pyspark.sql import SparkSession, functions as F
 
-ROOT = "/home/jovyan/data/history"
+ROOT = os.environ.get("KK_DATA", "/home/jovyan/data/history")
 CS = f"{ROOT}/clickstream"
 spark = SparkSession.builder.appName("read_tests4").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
@@ -47,9 +49,12 @@ def adjacent():
         ("2024", "12", "2025", "01"),
         ("2025", "06", "2025", "07"),
     ]
-    ids = lambda y, m: (
-        spark.read.parquet(f"{CS}/year={y}/month={m}").select("event_id").distinct()
-    )
+
+    def ids(y, m):
+        return (
+            spark.read.parquet(f"{CS}/year={y}/month={m}").select("event_id").distinct()
+        )
+
     out = []
     for y1, m1, y2, m2 in pairs:
         out.append(
@@ -92,11 +97,12 @@ attempt("M3 window edges", edges)
 
 
 def orders_anti():
+    # channel is F.min, not F.first: first() on an unordered group can change between runs.
     orders = (
         spark.read.parquet(f"{ROOT}/orders")
         .select("order_id", "order_ts", "channel")
         .groupBy("order_id")
-        .agg(F.min("order_ts").alias("ts"), F.first("channel").alias("channel"))
+        .agg(F.min("order_ts").alias("ts"), F.min("channel").alias("channel"))
     )
     old = (
         spark.read.option("basePath", CS)
