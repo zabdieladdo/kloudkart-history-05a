@@ -5,11 +5,14 @@ Writes work/out/acceptance_stage3.txt and work/out/reconciliation.csv. Expected 
 """
 
 import csv
+import os
 import sys
 
 from pyspark.sql import functions as F
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs")
+)
 import common as C
 from curate import KEY, apply_corrections, corrections, find_bulk
 
@@ -27,7 +30,10 @@ def check(tag, where, what, got, want, ok=None):
     global bad
     ok = got == want if ok is None else ok
     bad += not ok
-    f = lambda v: f"{v:,}" if isinstance(v, int) else str(v)
+
+    def f(v):
+        return f"{v:,}" if isinstance(v, int) else str(v)
+
     lines.append(
         f"{'PASS' if ok else 'FAIL'} | {tag} | {where} | {what} | expected {f(want)} | observed {f(got)}"
     )
@@ -286,9 +292,16 @@ check(
     r[2],
     2_894_210,
 )
-ym = lambda c: (
-    F.from_unixtime(F.unix_seconds(c), "yyyy-MM") if C.SESSION_TZ == "Etc/UTC" else None
-)
+
+
+def ym(c):
+    return (
+        F.from_unixtime(F.unix_seconds(c), "yyyy-MM")
+        if C.SESSION_TZ == "Etc/UTC"
+        else None
+    )
+
+
 a = {x[0]: x[1] for x in ol.groupBy(ym("order_ts")).count().collect()}
 b = {
     x[0]: x[1]
@@ -468,13 +481,23 @@ pr = F.broadcast(
         F.col("promo_code").alias("promo"), "category", "starts_at", "ends_at"
     )
 )
-inp = lambda ts: (
-    (F.col(ts) >= F.col("starts_at"))
-    & (F.col(ts) < F.col("ends_at"))
-    & ((F.col("category") == "ALL") | (F.col("category") == F.col("pc")))
-)
+
+
+def inp(ts):
+    return (
+        (F.col(ts) >= F.col("starts_at"))
+        & (F.col(ts) < F.col("ends_at"))
+        & ((F.col("category") == "ALL") | (F.col("category") == F.col("pc")))
+    )
+
+
 paid = F.col("price_ghs") > 0
-cnt = lambda c: F.sum(F.when(c & paid, 1).otherwise(0))
+
+
+def cnt(c):
+    return F.sum(F.when(c & paid, 1).otherwise(0))
+
+
 e = {
     x["promo"]: x
     for x in ce.join(prod, "product_id")
@@ -518,7 +541,15 @@ check(
     f"{sum(x['revenue_ghs_provisional'] for x in o.values()):,.2f}",
     "462,415,401.78",
 )
-with open("/home/jovyan/work/diagnosis/out/d3_report_impact.csv") as f:
+with open(
+    os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "..",
+        "diagnosis",
+        "out",
+        "d3_report_impact.csv",
+    )
+) as f:
     d3 = {d["promo_code"]: d for d in csv.DictReader(f)}
 p = "all_fixed_abcdef__"
 diff = [
@@ -557,7 +588,10 @@ for d, k, v in (
 ):
     days.setdefault(k, {})[d] = v
 for k in sorted(days):
-    m = lambda ds: sum(days[k].get(f"2025-07-{x:02d}", 0) for x in ds) / len(ds)
+
+    def m(ds):
+        return sum(days[k].get(f"2025-07-{x:02d}", 0) for x in ds) / len(ds)
+
     quiet_b, quiet_a = (
         (1, 2, 3, 4, 7, 8, 10),
         (14, 15, 16, 17, 18, 21, 22),

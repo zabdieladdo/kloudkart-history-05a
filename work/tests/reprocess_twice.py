@@ -8,7 +8,9 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs")
+)
 import common as C
 from promo_table import promo_is_current
 from reprocess_month import reprocess

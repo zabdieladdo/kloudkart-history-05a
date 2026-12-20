@@ -6,11 +6,14 @@ Writes work/out/check_month_<month>.txt.
 
 import argparse
 import csv
+import os
 import sys
 
 from pyspark.sql import functions as F
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs")
+)
 import common as C
 from ingest_events import read_new, read_old
 
@@ -96,7 +99,15 @@ lines.append(
 )
 
 # Promotion numbers against Stage 2 D3, variant a-f (written by read_tests7.py with separate logic).
-with open("/home/jovyan/work/diagnosis/out/d3_report_impact.csv") as fh:
+with open(
+    os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "..",
+        "diagnosis",
+        "out",
+        "d3_report_impact.csv",
+    )
+) as fh:
     d3 = {
         d["promo_code"]: d
         for d in csv.DictReader(fh)
@@ -108,12 +119,20 @@ prod = F.broadcast(
     )
 )
 pr = F.broadcast(spark.table(C.table("curated.promotions")))
-inp = lambda ts: (
-    (F.col(ts) >= F.col("starts_at"))
-    & (F.col(ts) < F.col("ends_at"))
-    & ((F.col("category") == "ALL") | (F.col("category") == F.col("pc")))
-)
-cnt = lambda c: F.sum(F.when(c & ~F.col("is_gift_event"), 1).otherwise(0))
+
+
+def inp(ts):
+    return (
+        (F.col(ts) >= F.col("starts_at"))
+        & (F.col(ts) < F.col("ends_at"))
+        & ((F.col("category") == "ALL") | (F.col("category") == F.col("pc")))
+    )
+
+
+def cnt(c):
+    return F.sum(F.when(c & ~F.col("is_gift_event"), 1).otherwise(0))
+
+
 e = {
     r["promo_code"]: r
     for r in m.join(prod, "product_id")
