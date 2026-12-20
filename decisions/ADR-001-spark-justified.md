@@ -133,7 +133,7 @@ The old-logic rows run without deduplication. A variant that deduplicated only i
 
 The old script ignores the new `view` and `add_to_cart` event names, so views and cart additions are about 2.9 times too low.
 
-Revenue looks close (2.5% apart) only because errors offset [Observed, diagnosis X5, issues I02, I03, I06]. Starting from the raw figure: removing re-exported orders lowers revenue by 40,721,447.91 GHS, applying the app-clock fix raises it by 52,544,285.97, and applying Finance corrections lowers it by 337,039.56. These three add up exactly to the 11,485,798.50 GHS gap between 450,929,603.28 and 462,415,401.78.
+Revenue looks close (2.5% apart) only because errors offset [Observed, read_tests6 X5; rows I02, I03 and I06 of work/diagnosis/out/issues_register.csv]. Starting from the raw figure: removing re-exported orders lowers revenue by 40,721,447.91 GHS, applying the app-clock fix raises it by 52,544,285.97, and applying Finance corrections lowers it by 337,039.56. These three add up exactly to the 11,485,798.50 GHS gap between 450,929,603.28 and 462,415,401.78.
 
 ### Flip point
 
