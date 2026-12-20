@@ -2,8 +2,8 @@ import csv, glob, os
 from collections import defaultdict
 import pyarrow.parquet as pq
 
-BASE = "/home/jovyan/data/history"
-OUT = "/home/jovyan/work/diagnosis/out"
+BASE = os.environ.get("KK_DATA", "/home/jovyan/data/history")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 os.makedirs(OUT, exist_ok=True)
 
 

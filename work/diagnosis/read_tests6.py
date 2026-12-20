@@ -10,14 +10,14 @@ import csv, glob, os, sys, time, traceback
 from pyspark.sql import SparkSession, Window, functions as F
 
 # ---------------- CONFIG ----------------
-DATA = os.environ.get("DATA", "/home/jovyan/data/history")
+DATA = os.environ.get("KK_DATA") or os.environ.get("DATA", "/home/jovyan/data/history")
 CLICK, ORDERS = f"{DATA}/clickstream", f"{DATA}/orders"
 CORR = f"{DATA}/corrections/finance_corrections.csv"
 PRODUCTS, PROMOS = (
     f"{DATA}/reference/products.parquet",
     f"{DATA}/reference/promotions.csv",
 )
-OUT = "/home/jovyan/work/diagnosis/out"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 WIN_LO, WIN_HI = "2024-10-01", "2026-10-01"  # half-open, UTC
 GEN_EVENTS = 107_493_893  # quoted in the brief; the log itself is not on disk
 KEY = ["order_id", "line_no"]
@@ -319,22 +319,31 @@ def c2():
 def c3():
     one = corr.dropDuplicates(KEY).select(*KEY, "correct_discount_ghs")
     base = dedup.join(one, KEY, "left_semi").select(*KEY, "discount_ghs")
-    dec = lambda c: c.cast("decimal(12,2)")
-    rep = lambda d: (
-        d.join(one, KEY, "left")
-        .withColumn(
-            "discount_ghs", dec(F.coalesce("correct_discount_ghs", "discount_ghs"))
+
+    def dec(c):
+        return c.cast("decimal(12,2)")
+
+    def rep(d):
+        return (
+            d.join(one, KEY, "left")
+            .withColumn(
+                "discount_ghs", dec(F.coalesce("correct_discount_ghs", "discount_ghs"))
+            )
+            .drop("correct_discount_ghs")
         )
-        .drop("correct_discount_ghs")
-    )
-    add = lambda d: (
-        d.join(one, KEY, "left")
-        .withColumn(
-            "discount_ghs",
-            dec(F.col("discount_ghs") + F.coalesce("correct_discount_ghs", F.lit(0))),
+
+    def add(d):
+        return (
+            d.join(one, KEY, "left")
+            .withColumn(
+                "discount_ghs",
+                dec(
+                    F.col("discount_ghs") + F.coalesce("correct_discount_ghs", F.lit(0))
+                ),
+            )
+            .drop("correct_discount_ghs")
         )
-        .drop("correct_discount_ghs")
-    )
+
     say(
         "applied for real, one row per key: variant | lines | total discount_ghs | lines changed vs previous pass"
     )
@@ -558,7 +567,9 @@ def r1():
 
 
 def r2():
-    inwin = lambda c: (F.col(c) >= WIN_LO) & (F.col(c) < WIN_HI)
+    def inwin(c):
+        return (F.col(c) >= WIN_LO) & (F.col(c) < WIN_HI)
+
     pid = F.broadcast(products.select("product_id"))
     rows = []
 
@@ -971,11 +982,14 @@ def x5():
             "promo_code", "pcode"
         )
     )
-    hit = lambda ts: (
-        (F.col(ts) >= F.col("s"))
-        & (F.col(ts) < F.col("e"))
-        & ((F.col("category") == "ALL") | (F.col("category") == F.col("pc")))
-    )
+
+    def hit(ts):
+        return (
+            (F.col(ts) >= F.col("s"))
+            & (F.col(ts) < F.col("e"))
+            & ((F.col("category") == "ALL") | (F.col("category") == F.col("pc")))
+        )
+
     e = ev.join(cat, "product_id", "left").join(pr, hit("event_ts")).cache()
     say(
         "events inside promo windows, by layout: what the report counts vs what is there"

@@ -1,6 +1,8 @@
+import os
+
 from pyspark.sql import SparkSession
 
-BASE = "/home/jovyan/data/history"
+BASE = os.environ.get("KK_DATA", "/home/jovyan/data/history")
 spark = SparkSession.builder.appName("read_tests").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
 
@@ -52,6 +54,7 @@ attempt(
         .schema.simpleString()
     ),
 )
+# Hand-typed on purpose: this probe reproduces what happens when old files are read with the new layout's column names. It is not the pipeline's contract (work/jobs/schema_contract.py); do not copy it into pipeline code.
 new_schema = (
     "event_id string, event_ts timestamp, price_pesewas long, app_version string"
 )

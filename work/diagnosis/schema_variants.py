@@ -1,8 +1,9 @@
 import glob
+import os
 from collections import defaultdict
 import pyarrow.parquet as pq
 
-BASE = "/home/jovyan/data/history"
+BASE = os.environ.get("KK_DATA", "/home/jovyan/data/history")
 
 
 def variants(pattern):

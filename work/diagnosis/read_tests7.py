@@ -8,14 +8,14 @@ import csv, glob, os, sys, time, traceback
 from pyspark.sql import SparkSession, Window, functions as F
 
 # ---------------- CONFIG ----------------
-DATA = os.environ.get("DATA", "/home/jovyan/data/history")
+DATA = os.environ.get("KK_DATA") or os.environ.get("DATA", "/home/jovyan/data/history")
 CLICK, ORDERS = f"{DATA}/clickstream", f"{DATA}/orders"
 CORR = f"{DATA}/corrections/finance_corrections.csv"
 PRODUCTS, PROMOS = (
     f"{DATA}/reference/products.parquet",
     f"{DATA}/reference/promotions.csv",
 )
-OUT = "/home/jovyan/work/diagnosis/out"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 TAG = (
     "" if DATA.endswith("/history") else "_" + os.path.basename(DATA)
 )  # test copies never overwrite the history files
@@ -180,7 +180,12 @@ shifted = (F.col("channel") == "app") & F.col("exp").between(SHIFT_FIRST, SHIFT_
 fixed_ts = F.when(shifted, F.col("order_ts") - F.expr("INTERVAL 1 HOUR")).otherwise(
     F.col("order_ts")
 )
-ym = lambda c: F.date_format(c, "yyyy-MM")
+
+
+def ym(c):
+    return F.date_format(c, "yyyy-MM")
+
+
 REEXPORT = {"2026-01-05": "2025-11"}
 
 
@@ -335,7 +340,10 @@ def d3():
     pr = F.broadcast(
         promos.select(F.col("promo_code").alias("pcode"), "category", "s", "e")
     )
-    inw = lambda ts: (ts >= F.col("s")) & (ts < F.col("e"))
+
+    def inw(ts):
+        return (ts >= F.col("s")) & (ts < F.col("e"))
+
     okc = (F.col("category") == "ALL") | (F.col("category") == F.col("pc"))
     e = (
         ev.where(
@@ -486,7 +494,10 @@ def d3():
         "per promo: code | start | flag | views raw>abcd | carts raw>abcd | purchases raw>abcd | orders raw>abcd>abcdef | revenue raw>abcd>abcdef | view_to_buy raw>abcd"
     )
     for r in rows:
-        g = lambda v, m: r[f"{v}__{m}"]
+
+        def g(v, m):
+            return r[f"{v}__{m}"]
+
         say(
             f"{r['promo_code']} | {r['starts_at']} | {r['flag'] or '-'} | "
             + " | ".join(f"{g('raw', m):,}>{g('all_fixed_abcd', m):,}" for m in M[:3])
@@ -833,8 +844,13 @@ def d8():
 # ---------- D9 ----------
 def d9():
     lo, hi = "2025-07-11", "2025-07-15"
-    w = lambda c: (F.col(c) >= lo) & (F.col(c) < hi)
-    hr = lambda c: F.date_format(F.date_trunc("hour", c), "yyyy-MM-dd HH").alias("hour")
+
+    def w(c):
+        return (F.col(c) >= lo) & (F.col(c) < hi)
+
+    def hr(c):
+        return F.date_format(F.date_trunc("hour", c), "yyyy-MM-dd HH").alias("hour")
+
     d = dedup.withColumn("ts2", fixed_ts)
     a = (
         ev.where(w("event_ts"))
